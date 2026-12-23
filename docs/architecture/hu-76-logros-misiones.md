@@ -6,10 +6,10 @@
 
 | Elemento | Referencia |
 | --- | --- |
-| Historia | [HU-76 #61](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/61) — Sistema de logros y reconocimientos (`RF-76`) |
-| Épica | [EPIC-08 #8](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8) — Misiones |
-| Task de diseño | [HU-76.1 #387](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/387) |
-| Tasks que usan este diseño | [HU-76.2 #388](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/388) implementación, [HU-76.3 #389](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/389) perfil en Web y [HU-76.4 #390](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/390) pruebas |
+| Historia | [HU-76 #61](https://github.com/Dabji/Nexus-Battle-Management/issues/61) — Sistema de logros y reconocimientos (`RF-76`) |
+| Épica | [EPIC-08 #8](https://github.com/Dabji/Nexus-Battle-Management/issues/8) — Misiones |
+| Task de diseño | [HU-76.1 #387](https://github.com/Dabji/Nexus-Battle-Management/issues/387) |
+| Tasks que usan este diseño | [HU-76.2 #388](https://github.com/Dabji/Nexus-Battle-Management/issues/388) implementación, [HU-76.3 #389](https://github.com/Dabji/Nexus-Battle-Management/issues/389) perfil en Web y [HU-76.4 #390](https://github.com/Dabji/Nexus-Battle-Management/issues/390) pruebas |
 | Contrato | [hu-76-mission-achievements-v1.md](../contracts/hu-76-mission-achievements-v1.md) y [fixtures](../contracts/hu-76-mission-achievements-fixtures-v1.json) |
 | Diagramas | [casos de uso](../diagrams/hu-76-use-case.puml), [actividad](../diagrams/hu-76-activity.puml), [secuencia](../diagrams/hu-76-sequence.puml) y [dominio](../diagrams/hu-76-domain.puml) |
 | Fuente funcional | Documento del curso, §7.8.11 (logros y reconocimientos) |

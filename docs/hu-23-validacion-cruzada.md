@@ -1,9 +1,9 @@
 # HU-23 — Validación cruzada de la apuesta de créditos (Task #437)
 
-Complementa la validación automatizada de la Task [#437](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/437):
+Complementa la validación automatizada de la Task [#437](https://github.com/Dabji/Nexus-Battle-Management/issues/437):
 qué se probó con servicios reales, qué **no** quedó demostrado de extremo a extremo y por qué el
 plan B lo compensa. Contrato:
-[`hu-23-battle-stake-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-23-battle-stake-v1.md).
+[`hu-23-battle-stake-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-23-battle-stake-v1.md).
 
 ## 1. V1 (E2E cross-service real): intentado y por qué no se entrega
 

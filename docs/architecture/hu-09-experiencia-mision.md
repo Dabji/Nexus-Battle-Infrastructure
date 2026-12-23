@@ -1,7 +1,7 @@
 # HU-09 — Diseño: experiencia por derrota de un rival en misión (JvE)
 
-- **Historia:** [HU-09 #18](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/18) · `RF-09` · [EPIC-01 #1](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/1).
-- **Task de este documento:** [#439](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/439) (HU-09.1).
+- **Historia:** [HU-09 #18](https://github.com/Dabji/Nexus-Battle-Management/issues/18) · `RF-09` · [EPIC-01 #1](https://github.com/Dabji/Nexus-Battle-Management/issues/1).
+- **Task de este documento:** [#439](https://github.com/Dabji/Nexus-Battle-Management/issues/439) (HU-09.1).
 - **Contrato que desarrolla:** [hu-09-experience-reward-v1](../contracts/hu-09-experience-reward-v1.md).
 - **Estado:** **implementado en `develop` y verificado de extremo a extremo; la HU no está aceptada.** Combat (#440), Player-Inventory (#441) y Missions (#442) están entregados; la cadena con las tres piezas reales está en la [evidencia](../evidence/HU-09-experiencia-por-derrota-de-un-rival.md). `P-2` está **cerrada** (redondeo al entero más próximo) y `CA-08` se fijó por **derrota válida de NPC** (§3, contrato §14.1). Este documento nació como diseño previo a la implementación; donde antes decía «no implementado» ahora describe lo entregado.
 - **Equipos:** Team Beta (Missions, dueño funcional de la misión), Team Alfa (Combat y Player/Inventory).

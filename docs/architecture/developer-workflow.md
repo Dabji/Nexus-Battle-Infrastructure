@@ -19,14 +19,14 @@ Management es la **fuente única de verdad**. Los repositorios de código no dup
 Todo Pull Request referencia su Issue central con el **nombre completo del repositorio**:
 
 ```text
-Refs Nexus-Battle-VI/Nexus-Battle-Management#NUMERO
+Refs Dabji/Nexus-Battle-Management#NUMERO
 ```
 
 Nunca `#NUMERO` a secas: desde otro repositorio apuntaría a una Issue local inexistente o equivocada.
 
 `Closes` se emplea **únicamente** cuando el Pull Request completa totalmente una Task, un Bug o una Task subordinada de un Enabler. **Un Pull Request no cierra la Historia de Usuario padre.** La HU permanece abierta hasta que todos los módulos estén integrados, se cumpla la Definition of Done, exista evidencia y el Product Owner acepte el resultado.
 
-Política completa en [cross-repository-traceability.md](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/blob/main/docs/governance/cross-repository-traceability.md) de Management.
+Política completa en [cross-repository-traceability.md](https://github.com/Dabji/Nexus-Battle-Management/blob/main/docs/governance/cross-repository-traceability.md) de Management.
 
 ## Ramas
 
@@ -137,13 +137,13 @@ permissions:
 Los *subjects* inmutables por repositorio, para la política de confianza:
 
 ```text
-repo:Nexus-Battle-VI/Nexus-Battle-Account:environment:prod
-repo:Nexus-Battle-VI/Nexus-Battle-Player-Inventory:environment:prod
-repo:Nexus-Battle-VI/Nexus-Battle-Catalog:environment:prod
-repo:Nexus-Battle-VI/Nexus-Battle-Community:environment:prod
-repo:Nexus-Battle-VI/Nexus-Battle-Commerce:environment:prod
-repo:Nexus-Battle-VI/Nexus-Battle-Notifications:environment:prod
-repo:Nexus-Battle-VI/Nexus-Battle-Web:environment:prod
+repo:Dabji/Nexus-Battle-Account:environment:prod
+repo:Dabji/Nexus-Battle-Player-Inventory:environment:prod
+repo:Dabji/Nexus-Battle-Catalog:environment:prod
+repo:Dabji/Nexus-Battle-Community:environment:prod
+repo:Dabji/Nexus-Battle-Commerce:environment:prod
+repo:Dabji/Nexus-Battle-Notifications:environment:prod
+repo:Dabji/Nexus-Battle-Web:environment:prod
 ```
 
 Emisor: `token.actions.githubusercontent.com`. Audiencia: `sts.amazonaws.com`.

@@ -1,7 +1,7 @@
 schemaVersion: '1'
 decision:
   id: PO-ATTR-01
-  managementIssue: https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/286
+  managementIssue: https://github.com/Dabji/Nexus-Battle-Management/issues/286
   approvedOn: '2026-08-30'
 source:
   document: Proyecto Integrador II

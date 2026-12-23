@@ -1,7 +1,7 @@
 # Contrato HU-53 — Diccionario del chatbot (v1)
 
 - **Estado:** contrato de TASK HU-53.1. Lo implementa `Nexus-Battle-Chatbot`.
-- **Historia:** [HU-53 #83](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/83) · **Task:** [#529](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/529) · Team Alfa.
+- **Historia:** [HU-53 #83](https://github.com/Dabji/Nexus-Battle-Management/issues/83) · **Task:** [#529](https://github.com/Dabji/Nexus-Battle-Management/issues/529) · Team Alfa.
 - **Arquitectura aplicada, sin reabrirla:** [ADR-022](../adr/ADR-022-sprint-3-bounded-contexts.md). El clasificador y el umbral de respuesta no son de esta task: viven en HU-47 y HU-54.
 
 ## 1. Qué es una entrada

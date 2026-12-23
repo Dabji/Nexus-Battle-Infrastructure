@@ -61,7 +61,7 @@ Expected: every command exits 0 and Docker produces the local validation image.
 - [ ] **Step 1: Create the integration PR**
 
 ```powershell
-gh pr create -R Nexus-Battle-VI/Nexus-Battle-Notifications --base main --head develop --title "feat(notifications): integrar HU-04 en main" --body "## Resumen`n- Integra las plantillas de recuperación y SMTP con autenticación de HU-04.`n- Amplía el health check y conserva las pruebas existentes.`n`n## Validación`n- npm ci, formato, lint, tipos, build y Jest`n- construcción Docker local`n`nDespués del merge, develop se reflejará al SHA final de main."
+gh pr create -R Dabji/Nexus-Battle-Notifications --base main --head develop --title "feat(notifications): integrar HU-04 en main" --body "## Resumen`n- Integra las plantillas de recuperación y SMTP con autenticación de HU-04.`n- Amplía el health check y conserva las pruebas existentes.`n`n## Validación`n- npm ci, formato, lint, tipos, build y Jest`n- construcción Docker local`n`nDespués del merge, develop se reflejará al SHA final de main."
 ```
 
 Expected: a new PR URL targeting `main`.
@@ -69,9 +69,9 @@ Expected: a new PR URL targeting `main`.
 - [ ] **Step 2: Wait for required checks and review**
 
 ```powershell
-$pr = gh pr list -R Nexus-Battle-VI/Nexus-Battle-Notifications --base main --head develop --state open --json number --jq '.[0].number'
-gh pr checks -R Nexus-Battle-VI/Nexus-Battle-Notifications $pr --watch
-gh pr view -R Nexus-Battle-VI/Nexus-Battle-Notifications $pr --json reviewDecision,mergeStateStatus,statusCheckRollup
+$pr = gh pr list -R Dabji/Nexus-Battle-Notifications --base main --head develop --state open --json number --jq '.[0].number'
+gh pr checks -R Dabji/Nexus-Battle-Notifications $pr --watch
+gh pr view -R Dabji/Nexus-Battle-Notifications $pr --json reviewDecision,mergeStateStatus,statusCheckRollup
 ```
 
 Expected before merge: all checks successful, `reviewDecision` is `APPROVED`, and `mergeStateStatus` permits merge. Pause for the required human review if approval is absent.
@@ -79,12 +79,12 @@ Expected before merge: all checks successful, `reviewDecision` is `APPROVED`, an
 - [ ] **Step 3: Squash-merge and verify GHCR publication**
 
 ```powershell
-gh pr merge -R Nexus-Battle-VI/Nexus-Battle-Notifications $pr --squash --delete-branch=false
+gh pr merge -R Dabji/Nexus-Battle-Notifications $pr --squash --delete-branch=false
 git fetch origin --prune
 $mainSha = git rev-parse origin/main
-$runId = gh run list -R Nexus-Battle-VI/Nexus-Battle-Notifications --commit $mainSha --workflow CI --limit 1 --json databaseId --jq '.[0].databaseId'
-gh run watch -R Nexus-Battle-VI/Nexus-Battle-Notifications $runId --exit-status
-$publish = gh run view -R Nexus-Battle-VI/Nexus-Battle-Notifications $runId --json jobs --jq '.jobs[] | select(.name == "Publicar imagen en GHCR") | .conclusion'
+$runId = gh run list -R Dabji/Nexus-Battle-Notifications --commit $mainSha --workflow CI --limit 1 --json databaseId --jq '.[0].databaseId'
+gh run watch -R Dabji/Nexus-Battle-Notifications $runId --exit-status
+$publish = gh run view -R Dabji/Nexus-Battle-Notifications $runId --json jobs --jq '.jobs[] | select(.name == "Publicar imagen en GHCR") | .conclusion'
 if ($publish -ne 'success') { throw 'GHCR publication did not succeed' }
 ```
 
@@ -98,7 +98,7 @@ Expected: merged PR, successful CI, and successful GHCR publication job.
 - [ ] **Step 1: Run the guarded mirror operation**
 
 ```powershell
-$repo = 'Nexus-Battle-VI/Nexus-Battle-Notifications'
+$repo = 'Dabji/Nexus-Battle-Notifications'
 $rulesetId = 21879181
 $archive = 'archive/develop-before-sync-2026-08-31'
 git fetch origin --prune

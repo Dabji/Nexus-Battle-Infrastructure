@@ -2,7 +2,7 @@
 
 Versión común: `torneos-hu77-84-78-hu83-v2.0.0`.
 Estado: especificación técnica para implementación local; revisión entre responsables y aceptación funcional pendientes.
-Fuentes vigentes: [HU-77 #467](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/467) y [HU-84 #468](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/468). Propiedad de datos: ADR-022.
+Fuentes vigentes: [HU-77 #467](https://github.com/Dabji/Nexus-Battle-Management/issues/467) y [HU-84 #468](https://github.com/Dabji/Nexus-Battle-Management/issues/468). Propiedad de datos: ADR-022.
 
 ## Decisiones de alcance y cambios frente al prototipo
 

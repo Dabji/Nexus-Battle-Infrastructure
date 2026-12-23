@@ -25,7 +25,7 @@
 
 ```powershell
 git push -u origin docs/multi-repo-main-develop-sync
-gh pr create -R Nexus-Battle-VI/Nexus-Battle-Infrastructure --base main --head docs/multi-repo-main-develop-sync --title "docs(infrastructure): documentar sincronización multirrepositorio" --body "## Resumen`n- Documenta la integración segura de develop hacia main en cinco repositorios.`n- Separa planes ejecutables y restauración de rulesets.`n- Mantiene Terraform, SSM y producción fuera de esta fase.`n`n## Validación`n- auto-revisión de cobertura, ambigüedades y placeholders`n- comandos con leases, respaldos y comprobaciones finales"
+gh pr create -R Dabji/Nexus-Battle-Infrastructure --base main --head docs/multi-repo-main-develop-sync --title "docs(infrastructure): documentar sincronización multirrepositorio" --body "## Resumen`n- Documenta la integración segura de develop hacia main en cinco repositorios.`n- Separa planes ejecutables y restauración de rulesets.`n- Mantiene Terraform, SSM y producción fuera de esta fase.`n`n## Validación`n- auto-revisión de cobertura, ambigüedades y placeholders`n- comandos con leases, respaldos y comprobaciones finales"
 ```
 
 Expected: remote branch and PR URL targeting Infrastructure `main`.
@@ -33,15 +33,15 @@ Expected: remote branch and PR URL targeting Infrastructure `main`.
 - [ ] **Step 2: Wait for CI and required review, then merge**
 
 ```powershell
-$docsPr = gh pr list -R Nexus-Battle-VI/Nexus-Battle-Infrastructure --base main --head docs/multi-repo-main-develop-sync --state open --json number --jq '.[0].number'
-gh pr checks -R Nexus-Battle-VI/Nexus-Battle-Infrastructure $docsPr --watch
-gh pr view -R Nexus-Battle-VI/Nexus-Battle-Infrastructure $docsPr --json reviewDecision,mergeStateStatus,statusCheckRollup
+$docsPr = gh pr list -R Dabji/Nexus-Battle-Infrastructure --base main --head docs/multi-repo-main-develop-sync --state open --json number --jq '.[0].number'
+gh pr checks -R Dabji/Nexus-Battle-Infrastructure $docsPr --watch
+gh pr view -R Dabji/Nexus-Battle-Infrastructure $docsPr --json reviewDecision,mergeStateStatus,statusCheckRollup
 ```
 
 Expected before merge: successful checks and `reviewDecision=APPROVED`. After approval:
 
 ```powershell
-gh pr merge -R Nexus-Battle-VI/Nexus-Battle-Infrastructure $docsPr --squash --delete-branch=false
+gh pr merge -R Dabji/Nexus-Battle-Infrastructure $docsPr --squash --delete-branch=false
 git fetch origin --prune
 ```
 

@@ -6,11 +6,11 @@
 
 | Elemento | Referencia |
 | --- | --- |
-| Historia | [HU-73 #58](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/58) — Encuentro aleatorio con enemigo Máster (`RF-73`) |
-| Épica | [EPIC-08 #8](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8) — Misiones |
-| Task de diseño | [HU-73.1 #376](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/376) |
-| Tasks que usan este diseño | [HU-73.2 #377](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/377) implementación y [HU-73.3 #378](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/378) pruebas |
-| HU de frontera | [HU-32 #79](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/79): acreditar la épica en el inventario |
+| Historia | [HU-73 #58](https://github.com/Dabji/Nexus-Battle-Management/issues/58) — Encuentro aleatorio con enemigo Máster (`RF-73`) |
+| Épica | [EPIC-08 #8](https://github.com/Dabji/Nexus-Battle-Management/issues/8) — Misiones |
+| Task de diseño | [HU-73.1 #376](https://github.com/Dabji/Nexus-Battle-Management/issues/376) |
+| Tasks que usan este diseño | [HU-73.2 #377](https://github.com/Dabji/Nexus-Battle-Management/issues/377) implementación y [HU-73.3 #378](https://github.com/Dabji/Nexus-Battle-Management/issues/378) pruebas |
+| HU de frontera | [HU-32 #79](https://github.com/Dabji/Nexus-Battle-Management/issues/79): acreditar la épica en el inventario |
 | Decisiones de arquitectura | [ADR-019](../adr/ADR-019-sprint-2-bounded-contexts.md) (entregas al inventario con el contrato idempotente de HU-59, abiertas a `missions`) y [ADR-021](../adr/ADR-021-combat-randomness-and-effect-table.md) (aleatoriedad solo en Combat) |
 | Contrato | [hu-73-master-encounter-v1.md](../contracts/hu-73-master-encounter-v1.md) y [fixtures](../contracts/hu-73-master-encounter-fixtures-v1.json) |
 | Diagramas | [casos de uso](../diagrams/hu-73-use-case.puml), [actividad](../diagrams/hu-73-activity.puml), [secuencia](../diagrams/hu-73-sequence.puml) y [dominio](../diagrams/hu-73-domain.puml) |

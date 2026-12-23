@@ -2,7 +2,7 @@
 
 Fija el contrato que HU-43 deberá implementar. **No implementa el proceso de
 tratamiento ni ningún endpoint** — ver la "Decisión de alcance para HU-43" en
-[EN-011 (Management #197)](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197)
+[EN-011 (Management #197)](https://github.com/Dabji/Nexus-Battle-Management/issues/197)
 y el alcance declarado en el PR.
 
 ## Fuente normativa
@@ -22,7 +22,7 @@ servicios solo porque conserven un `subject`. Si en el futuro se identifica
 en otro bounded context un dato formalmente clasificado como personal y
 sujeto a eliminación, su tratamiento requerirá Refinement o decisión
 arquitectónica explícita antes de incorporarse a HU-43. Ver la decisión
-completa en [EN-011 §"Decisión de alcance para HU-43"](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197)
+completa en [EN-011 §"Decisión de alcance para HU-43"](https://github.com/Dabji/Nexus-Battle-Management/issues/197)
 y en [ADR-014 Decisión 5](../adr/ADR-014-privacy-data-governance.md#5-alcance-y-proceso-del-derecho-al-olvido-hu-43-ownership-de-account-sin-orquestación-multi-contexto).
 
 ## Flujo de alto nivel
@@ -123,7 +123,7 @@ cualquier otro dato personal fuera de Account. La regla de retención
 
 ## Alcance dentro de Account (no orquestación entre bounded contexts)
 
-Por decisión de [EN-011 (Management #197)](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197),
+Por decisión de [EN-011 (Management #197)](https://github.com/Dabji/Nexus-Battle-Management/issues/197),
 HU-43 **no coordina** la eliminación en Player/Inventory, Community ni
 Commerce: la mera presencia de un `subject` opaco en esos servicios no los
 hace partícipes del derecho al olvido. Esto no es una limitación pendiente
@@ -182,13 +182,13 @@ diseño no quede desalineado de lo que realmente corre:
 
 | Decisión de implementación | Valor real | Evidencia |
 | --- | --- | --- |
-| Endpoint HTTP de la solicitud | `POST /api/accounts/me/deletion-requests`, sin cuerpo, `200 OK` (idempotente: repetir mientras hay una activa devuelve la MISMA solicitud, no un error) | [Nexus-Battle-Account PR#56](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/pull/56) |
-| Registro de estado dentro de Account | Entidad `AccountDeletionRequest` (`RECEIVED` → `IN_PROGRESS` ⇄ `FAILED` → `CLOSED`), tabla `account_deletion_requests`, índice único parcial por cuenta activa | [Nexus-Battle-Account PR#55](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/pull/55) |
-| Mecanismo de procesamiento durable | Reclamo atómico de la solicitud pendiente más antigua (`claimNextPending`, `SELECT ... FOR UPDATE SKIP LOCKED` en PostgreSQL) ejecutado por un intervalo dentro del propio proceso de Account (`AccountDeletionProcessingScheduler`, apagado por defecto) — el mecanismo concreto quedaba explícitamente como decisión de implementación en [ADR-014 Decisión 5](../adr/ADR-014-privacy-data-governance.md#5-alcance-y-proceso-del-derecho-al-olvido-hu-43-ownership-de-account-sin-orquestación-multi-contexto) | [Nexus-Battle-Account PR#59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/pull/59) |
-| Contrato de la notificación de cierre | `templateId: "account-deletion-closed"`, sin variables, sobre el `NotificationRequestPort` ya existente; solicitada únicamente después de persistir el cierre | [Nexus-Battle-Notifications PR#15](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/15), [Nexus-Battle-Account PR#59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/pull/59) — ver también [event-catalog.md](../contracts/event-catalog.md) |
-| "Confirmación de recepción" vs. "confirmación de cierre" | La recepción es la respuesta HTTP `200` de la solicitud. La confirmación de cierre es el correo de `account-deletion-closed`, asíncrono, entregado por Notifications — no existe ninguna respuesta HTTP síncrona de cierre al titular | [Nexus-Battle-Account PR#59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/pull/59) |
-| Plazo de 30 días | `AccountDeletionRequest.isWithinPolicyDeadline(now)` permite VERIFICAR si una solicitud sigue dentro del plazo (usado como señal de observabilidad al procesar). **No existe ninguna acción de negocio automática al superarlo** — HU-43 no la define y la implementación no la inventa | [Nexus-Battle-Account PR#59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/pull/59) |
-| Interfaz del titular | Bloque "Eliminar mi cuenta" dentro del portal de privacidad ya existente (HU-45.4), con confirmación explícita en dos pasos; consume exactamente el endpoint anterior sin enviar `accountId`/`subject`/`email`; presenta RECEPCIÓN, nunca "cuenta eliminada" | [Nexus-Battle-Web PR#69](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/69) |
+| Endpoint HTTP de la solicitud | `POST /api/accounts/me/deletion-requests`, sin cuerpo, `200 OK` (idempotente: repetir mientras hay una activa devuelve la MISMA solicitud, no un error) | [Nexus-Battle-Account PR#56](https://github.com/Dabji/Nexus-Battle-Account/pull/56) |
+| Registro de estado dentro de Account | Entidad `AccountDeletionRequest` (`RECEIVED` → `IN_PROGRESS` ⇄ `FAILED` → `CLOSED`), tabla `account_deletion_requests`, índice único parcial por cuenta activa | [Nexus-Battle-Account PR#55](https://github.com/Dabji/Nexus-Battle-Account/pull/55) |
+| Mecanismo de procesamiento durable | Reclamo atómico de la solicitud pendiente más antigua (`claimNextPending`, `SELECT ... FOR UPDATE SKIP LOCKED` en PostgreSQL) ejecutado por un intervalo dentro del propio proceso de Account (`AccountDeletionProcessingScheduler`, apagado por defecto) — el mecanismo concreto quedaba explícitamente como decisión de implementación en [ADR-014 Decisión 5](../adr/ADR-014-privacy-data-governance.md#5-alcance-y-proceso-del-derecho-al-olvido-hu-43-ownership-de-account-sin-orquestación-multi-contexto) | [Nexus-Battle-Account PR#59](https://github.com/Dabji/Nexus-Battle-Account/pull/59) |
+| Contrato de la notificación de cierre | `templateId: "account-deletion-closed"`, sin variables, sobre el `NotificationRequestPort` ya existente; solicitada únicamente después de persistir el cierre | [Nexus-Battle-Notifications PR#15](https://github.com/Dabji/Nexus-Battle-Notifications/pull/15), [Nexus-Battle-Account PR#59](https://github.com/Dabji/Nexus-Battle-Account/pull/59) — ver también [event-catalog.md](../contracts/event-catalog.md) |
+| "Confirmación de recepción" vs. "confirmación de cierre" | La recepción es la respuesta HTTP `200` de la solicitud. La confirmación de cierre es el correo de `account-deletion-closed`, asíncrono, entregado por Notifications — no existe ninguna respuesta HTTP síncrona de cierre al titular | [Nexus-Battle-Account PR#59](https://github.com/Dabji/Nexus-Battle-Account/pull/59) |
+| Plazo de 30 días | `AccountDeletionRequest.isWithinPolicyDeadline(now)` permite VERIFICAR si una solicitud sigue dentro del plazo (usado como señal de observabilidad al procesar). **No existe ninguna acción de negocio automática al superarlo** — HU-43 no la define y la implementación no la inventa | [Nexus-Battle-Account PR#59](https://github.com/Dabji/Nexus-Battle-Account/pull/59) |
+| Interfaz del titular | Bloque "Eliminar mi cuenta" dentro del portal de privacidad ya existente (HU-45.4), con confirmación explícita en dos pasos; consume exactamente el endpoint anterior sin enviar `accountId`/`subject`/`email`; presenta RECEPCIÓN, nunca "cuenta eliminada" | [Nexus-Battle-Web PR#69](https://github.com/Dabji/Nexus-Battle-Web/pull/69) |
 | Cognito | **Sin decisión formal que ordene eliminar o deshabilitar la identidad.** No se implementó ninguna llamada a Cognito; sigue como pendiente explícito | Matriz de tratamiento, fila "Contraseña / credencial" |
 | Consentimiento (`terms_accepted`) | Sigue siendo únicamente `accounts.terms_accepted: boolean`, sin versión ni fecha. La categoría permanece **Pendiente decisión** en la matriz de tratamiento: el tratamiento de HU-43.3 no la resuelve, desaparece como consecuencia de la eliminación física de la fila, no por una decisión propia sobre ese campo | [consent-versioning.md](consent-versioning.md), [data-treatment-matrix-v0.3.md](data-treatment-matrix-v0.3.md) |
 

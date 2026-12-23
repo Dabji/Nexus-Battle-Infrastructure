@@ -41,8 +41,8 @@ PyTorch CPU sobre la misma base Node.
 ## 2. Verificar que las imágenes existen con la arquitectura correcta
 
 ```bash
-docker buildx imagetools inspect ghcr.io/nexus-battle-vi/nexus-battle-combat:sha-<corto>
-docker buildx imagetools inspect ghcr.io/nexus-battle-vi/nexus-battle-combat-trainer:sha-<corto>
+docker buildx imagetools inspect ghcr.io/dabji/nexus-battle-combat:sha-<corto>
+docker buildx imagetools inspect ghcr.io/dabji/nexus-battle-combat-trainer:sha-<corto>
 ```
 
 **Comprobación:** ambos manifests deben listar `linux/arm64` (y `linux/amd64`).

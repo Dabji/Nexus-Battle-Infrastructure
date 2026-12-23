@@ -6,10 +6,10 @@
 
 | Elemento | Referencia |
 | --- | --- |
-| Historia | [HU-71 #56](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/56) — Configuración de rotaciones de habilidades (`RF-71`) |
-| Épica | [EPIC-08 #8](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8) — Misiones |
-| Task de diseño | [HU-71.1 #369](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/369) |
-| Tasks que usan este diseño | [HU-71.2 #370](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/370) implementación, [HU-71.3 #371](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/371) editor y [HU-71.4 #372](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/372) pruebas |
+| Historia | [HU-71 #56](https://github.com/Dabji/Nexus-Battle-Management/issues/56) — Configuración de rotaciones de habilidades (`RF-71`) |
+| Épica | [EPIC-08 #8](https://github.com/Dabji/Nexus-Battle-Management/issues/8) — Misiones |
+| Task de diseño | [HU-71.1 #369](https://github.com/Dabji/Nexus-Battle-Management/issues/369) |
+| Tasks que usan este diseño | [HU-71.2 #370](https://github.com/Dabji/Nexus-Battle-Management/issues/370) implementación, [HU-71.3 #371](https://github.com/Dabji/Nexus-Battle-Management/issues/371) editor y [HU-71.4 #372](https://github.com/Dabji/Nexus-Battle-Management/issues/372) pruebas |
 | Decisión de arquitectura | [ADR-019](../adr/ADR-019-sprint-2-bounded-contexts.md): Missions posee las rotaciones; Combat ejecuta las reglas |
 | Contrato | [hu-71-mission-strategy-v1.md](../contracts/hu-71-mission-strategy-v1.md) y [fixtures](../contracts/hu-71-mission-strategy-fixtures-v1.json) |
 | Diagramas | [casos de uso](../diagrams/hu-71-use-case.puml), [decisión por turno](../diagrams/hu-71-turn-decision.puml), [secuencia](../diagrams/hu-71-sequence.puml) y [dominio](../diagrams/hu-71-domain.puml) |

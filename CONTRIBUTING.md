@@ -1,73 +1,31 @@
-# Contribución a Nexus-Battle-Infrastructure
+# 🤝 Cómo contribuir / Contributing
 
-Este es el repositorio de documentación técnica del producto. No contiene código ejecutable. Toda contribución ingresa mediante Pull Request hacia `main` y debe ser trazable hasta una Issue de [Nexus-Battle-Management](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management), que es la fuente única de verdad del Product Backlog.
+---
 
-Este repositorio no tiene Issues ni Project propios. Epics, User Stories, Enablers, Tasks y Bugs se gestionan exclusivamente en Management.
+# 🇪🇸 Español
 
-## Ramas
+Gracias por tu interés. **Nexus Battles VI** fue un proyecto académico de la UPB y su desarrollo principal terminó en octubre de 2026. Aun así, son bienvenidas las correcciones, las mejoras de documentación y las preguntas.
 
-La estrategia es _trunk-based_ liviano. La única rama permanente es `main`.
+## Antes de empezar
 
-No existen ramas `develop`, `qa`, `staging` ni `release/*`. Los entornos `dev`, `test` y `prod` son entornos de despliegue, no ramas.
-
-Cada cambio se realiza en una rama de corta duración creada desde `main`:
-
-```text
-docs/adr-011-orm
-docs/corregir-estimacion-costes
-chore/bootstrap-sprint1-foundation
-ci/cache-dependencias
-docs/diagrama-de-despliegue
-docs/catalogo-de-eventos
-docs/reorganizar-adr
-```
-
-La rama se elimina automáticamente al integrar el Pull Request.
-
-## Commits
-
-Se utiliza Conventional Commits con los tipos `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci` y `build`.
-
-El título del Pull Request es el mensaje del commit de integración, porque `main` solo admite _squash_:
-
-```text
-docs(infrastructure): [EN-12] registrar ADR de estrategia de datos
-docs(infrastructure): [EN-12] corregir la estimacion de costes
-```
-
-## Trazabilidad
-
-Todo Pull Request debe referenciar su Issue central con el nombre completo del repositorio:
-
-```text
-Refs Nexus-Battle-VI/Nexus-Battle-Management#NUMERO
-```
-
-Desde este repositorio no se usa `#NUMERO`, porque apuntaría a una Issue local inexistente o equivocada.
-
-`Closes` se emplea únicamente cuando el Pull Request completa totalmente una Task, un Bug o una Task subordinada de un Enabler. **Un Pull Request no cierra la User Story padre.** La HU permanece abierta hasta que todos los módulos estén integrados, se cumpla la Definition of Done, exista evidencia y el Product Owner acepte el resultado.
+- Para un error o una idea, abre primero un [issue](https://github.com/Dabji/Nexus-Battle-Infrastructure/issues) y cuéntanos el caso.
+- Una vulnerabilidad **no** va en un issue: sigue la [política de seguridad](SECURITY.md).
+- Al participar aceptas el [código de conducta](CODE_OF_CONDUCT.md).
 
 ## Flujo de trabajo
 
-1. Se verifica que la Issue cumple la Definition of Ready.
-2. Se crea la rama desde `main` actualizada.
-3. Se desarrolla siguiendo Red → Green → Refactor.
-4. Se ejecuta la verificación local completa.
-5. Se abre el Pull Request y se completa la plantilla.
-6. Se atiende la revisión del Code Owner.
-7. Se integra mediante _squash_ cuando el pipeline está verde.
-8. Se registra la evidencia desde la Issue central.
+1. Haz un *fork* y crea una rama desde `develop`.
+2. Nombra la rama según el cambio: `feat/…`, `fix/…`, `docs/…`, `test/…` o `refactor/…`.
+3. Escribe los commits con [Conventional Commits](https://www.conventionalcommits.org/es/): `fix(infrastructure): corregir …`.
+4. Abre el Pull Request hacia `develop`, no hacia `main`.
 
-## Verificación local
+## Comprueba tu cambio
 
-Este repositorio no tiene dependencias ni compilación. Antes de abrir un Pull Request se comprueba que:
-
-- los enlaces internos entre documentos resuelven;
-- los diagramas PlantUML abren sin error;
-- el JSON y el YAML son sintácticamente válidos;
-- **lo que se afirma como implementado lo está de verdad**.
-
-CI verifica automáticamente la presencia de los 36 documentos exigidos, que todo ADR declara su estado, que la plantilla de ruleset conserva su placeholder y que no hay secretos.
+```bash
+terraform fmt -check -recursive infra
+terraform -chdir=infra/envs/prod init -backend=false
+terraform -chdir=infra/envs/prod validate
+```
 
 ## Reglas de la documentación
 
@@ -96,10 +54,24 @@ Un ADR sin alternativas consideradas no documenta una decisión: documenta un re
 
 PlantUML en `docs/diagrams`. Cada diagrama de despliegue indica de forma visible si el elemento **existe** o es **futuro**, para que nadie confunda la demo con la arquitectura objetivo.
 
-## Seguridad
+## Qué esperamos de un Pull Request
 
-No se incorporan secretos, credenciales ni tokens al repositorio. La configuración sensible se entrega por variables de entorno y se documenta sin valores reales en `.env.example`. Ver [SECURITY.md](SECURITY.md).
+- Un solo tema, con una descripción de **qué** cambia y **por qué**.
+- Pruebas que fallarían sin tu cambio.
+- Nada presentado como terminado si no lo está.
+- Ni contraseñas, ni claves, ni tokens, ni datos personales.
 
-## Dependencias
+---
+---
 
-Este repositorio no tiene dependencias de npm. Dependabot vigila únicamente las acciones de GitHub usadas en el workflow.
+# 🇺🇸 English
+
+Thanks for your interest. **Nexus Battles VI** was an academic project at UPB and its main development ended in October 2026. Fixes, documentation improvements and questions are still welcome.
+
+1. Open an [issue](https://github.com/Dabji/Nexus-Battle-Infrastructure/issues) first for bugs and ideas. Report vulnerabilities through the [security policy](SECURITY.md) instead.
+2. Fork the repository and branch from `develop`: `feat/…`, `fix/…`, `docs/…`.
+3. Use [Conventional Commits](https://www.conventionalcommits.org/).
+4. Run the checks listed above.
+5. Open the pull request against `develop`. One topic per pull request, with tests that would fail without your change.
+
+By participating you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Never include passwords, keys, tokens or personal data.

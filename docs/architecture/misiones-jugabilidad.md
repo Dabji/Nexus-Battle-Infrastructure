@@ -4,7 +4,7 @@
 
 ## Trazabilidad
 
-- **Épica:** [EPIC-08 — Misiones](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8)
+- **Épica:** [EPIC-08 — Misiones](https://github.com/Dabji/Nexus-Battle-Management/issues/8)
 - **Historias:** HU-70 (tablón y matrícula), HU-71 (rotaciones), HU-72 (simulación), HU-73 (Máster), HU-74 (reporte e historial), HU-75 (dificultad), HU-76 (logros), HU-09 (experiencia)
 - **Fuente funcional:** documento del curso, sección 7.8 (misiones), Tabla 6 (estadísticas de nivel 1) y Tabla 20 (épicas)
 - **Contratos que se extienden:** [HU-70](../contracts/hu-70-mission-enrollment-v1.md), [HU-71](../contracts/hu-71-mission-strategy-v1.md), [HU-72](../contracts/hu-72-mission-simulation-v1.md), [HU-73](../contracts/hu-73-master-encounter-v1.md), [HU-74](../contracts/hu-74-mission-report-v1.md), [HU-75](../contracts/hu-75-mission-difficulty-v1.md), [HU-76](../contracts/hu-76-mission-achievements-v1.md)

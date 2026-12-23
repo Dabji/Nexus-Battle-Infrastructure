@@ -25,7 +25,7 @@ decisiones originales; la sección de estado vigente aclara las diferencias.
 - `ABANDONED` continúa pendiente de una decisión funcional. `VOIDED` sigue
   reservado para anulaciones técnicas.
 
-Trazabilidad: [HU-72 #57](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/57) y [TASK HU-72.1 #373](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/373). Diseño: [hu-72-simulacion-mision.md](../architecture/hu-72-simulacion-mision.md). Parte de la matrícula de [HU-70](hu-70-mission-enrollment-v1.md). Escenarios: [hu-72-mission-simulation-fixtures-v1.json](hu-72-mission-simulation-fixtures-v1.json).
+Trazabilidad: [HU-72 #57](https://github.com/Dabji/Nexus-Battle-Management/issues/57) y [TASK HU-72.1 #373](https://github.com/Dabji/Nexus-Battle-Management/issues/373). Diseño: [hu-72-simulacion-mision.md](../architecture/hu-72-simulacion-mision.md). Parte de la matrícula de [HU-70](hu-70-mission-enrollment-v1.md). Escenarios: [hu-72-mission-simulation-fixtures-v1.json](hu-72-mission-simulation-fixtures-v1.json).
 
 Los ejemplos usan la misión «El Templo Olvidado» del curso (§7.8.14). Donde el curso no da un valor, el ejemplo pone `null`: **no se inventan estadísticas**.
 
