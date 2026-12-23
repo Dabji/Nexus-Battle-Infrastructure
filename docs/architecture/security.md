@@ -129,7 +129,7 @@ Una comprobación en el controlador puede saltarse llegando por otro adaptador. 
 | Aprobación requerida para workflows de contribuciones externas | `all_external_contributors` |
 | Creación y aprobación de PR por el token del workflow | Deshabilitadas |
 | Retención de artefactos | 60 días |
-| Dependabot agrupado, semanal | Configurado; los cambios de versión mayor requieren revisión humana |
+| Dependabot agrupado, mensual | Configurado; los cambios de versión mayor requieren revisión humana |
 | Escaneo de secretos y protección de subida | Ver `docs/governance` |
 | CodeQL | Ver `docs/governance` |
 
