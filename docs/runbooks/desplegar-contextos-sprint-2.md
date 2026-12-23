@@ -10,7 +10,7 @@ el cambio de tipo de instancia sin revisar el `plan` reemplaza el nodo sin aviso
 | Condición | Comprobación |
 | --- | --- |
 | ADR-019 aceptado | Estado `Accepted` en el propio ADR, con evidencia |
-| CI en verde en `main` de los cuatro repositorios | `gh run list -R Nexus-Battle-VI/Nexus-Battle-<Servicio> --branch main --limit 1` |
+| CI en verde en `main` de los cuatro repositorios | `gh run list -R Dabji/Nexus-Battle-<Servicio> --branch main --limit 1` |
 | Imagen publicada y **descargable sin credenciales** | Ver abajo. Un paquete nuevo de GHCR nace privado; el nodo no tiene credenciales de registro y no debe tenerlas |
 
 ```bash

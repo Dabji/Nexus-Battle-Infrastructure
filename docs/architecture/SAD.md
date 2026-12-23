@@ -6,7 +6,7 @@
 
 ## 1. Propósito y alcance
 
-Este documento describe la arquitectura de Nexus Battles VI tal como existe al cierre del Sprint 1. Es la fuente de verdad técnica del sistema; el gobierno del producto, las Issues y el Product Backlog viven en [Nexus-Battle-Management](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management).
+Este documento describe la arquitectura de Nexus Battles VI tal como existe al cierre del Sprint 1. Es la fuente de verdad técnica del sistema; el gobierno del producto, las Issues y el Product Backlog viven en [Nexus-Battle-Management](https://github.com/Dabji/Nexus-Battle-Management).
 
 **Lo que este documento describe es lo que está construido y verificado.** Lo que no está construido se declara como tal, con su motivo y su condición de desbloqueo. Esa distinción es deliberada: un documento de arquitectura que describe intenciones como si fueran hechos es peor que no tenerlo.
 
@@ -74,7 +74,7 @@ nivel actual (1..8)  -> ExperiencePolicy -> umbral del siguiente nivel, o MAX_LE
 xp acumulada         -> ExperiencePolicy -> nivel alcanzado (puede cruzar varios de golpe)
 ```
 
-- **Lo que está**: el diseño, el modelo de dominio, la migración `008-hero-progressions`, los adaptadores y la suite de pruebas (Tasks #188, #189 y #190). Ver [la evidencia de HU-08](../evidence/HU-08-calculo-de-experiencia-requerida-por-nivel.md) y el [diseño](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-08-progresion.md).
+- **Lo que está**: el diseño, el modelo de dominio, la migración `008-hero-progressions`, los adaptadores y la suite de pruebas (Tasks #188, #189 y #190). Ver [la evidencia de HU-08](../evidence/HU-08-calculo-de-experiencia-requerida-por-nivel.md) y el [diseño](https://github.com/Dabji/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-08-progresion.md).
 - La **experiencia solo crece**: subir de nivel no la descuenta, y en el nivel máximo sigue acumulándose sin descartarse. El nivel persistido es la tabla aplicada al acumulado, y esa coherencia se comprueba al leer el documento.
 - **La recompensa no se calcula aquí.** `10 × 1,2^(1d8)` es de Missions y la tirada `1d8` es de Combat ([ADR-021](../adr/ADR-021-combat-randomness-and-effect-table.md)); Player/Inventory recibe un importe entero y lo acredita.
 - El umbral es función del **nivel** y no de las estadísticas: **no** interviene en `computeEffectiveStats` ni en el contrato `equipped-hero`, que sigue sin llevar nivel. Ver las limitaciones correspondientes en §14.
@@ -115,7 +115,7 @@ estado de batalla publicado -> RestriccionEquipamientoEnCombate -> procede | rec
 - **El estado de batalla lo publica Combat**, no Player/Inventory, y llega como un **compromiso** que Player/Inventory guarda y consulta localmente, no como una consulta al vecino en el camino crítico del equipamiento. El diseño no prescribía transporte; la implementación sí tuvo que fijarlo y lo hizo en [`hu-29-battle-commitment-v1`](../contracts/hu-29-battle-commitment-v1.md): `ADR-019` ya había decidido el **QUÉ** —Player/Inventory posee los **compromisos** del héroe (`BATTLE`, `MISSION`, `AUCTION`, `TOURNAMENT`) y Combat publica el compromiso **al iniciar** y lo **libera al terminar**, de forma síncrona y con `operationId`—, y el contrato solo fija el **CÓMO**.
 - **El loadout no se clona.** Como la mutación no se aplica, no hace falta un snapshot que demuestre «sin modificaciones»: una copia sería una segunda versión de la misma verdad.
 - **Sin lock permanente.** No hay nada que «desbloquear»: hay una condición que se cumple mientras dure la batalla.
-- **Estado:** **implementada en `develop` y verificada de extremo a extremo entre los dos servicios reales.** El diseño es la Task [#231](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/231); la implementación es [#232](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/232), mergeada en Player/Inventory ([#26](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/26), matriz de pruebas [#59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/59)) y en Combat ([#55](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/55)), con el contrato [`hu-29-battle-commitment-v1`](../contracts/hu-29-battle-commitment-v1.md) ([#165](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/165)). La verificación de aceptación es [#233](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/233): la matriz P1/P2/P3 unitaria ya estaba mergeada, y la prueba de extremo a extremo entre los dos servicios reales (Combat real → HMAC real → Player/Inventory real → MongoDB real de cada uno) se añadió en Combat PR [#62](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/62) (13 escenarios, en verde, **abierto, sin mergear**). La presentación en Web es PR [#191](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/191) (**abierto, sin mergear**; el PR anterior, Web #90, se cerró sin mergear). «Batalla activa» es la lectura literal `IN_BATTLE` (decisión del PO ya tomada, ver evidencia); el texto del mensaje no tiene un copy oficial fijo porque la HU solo exige que explique el motivo, no una frase normativa. La exclusión cruzada entre propósitos (`MISSION` y `BATTLE` a la vez) sigue sin implementarse y queda declarada como límite fuera de este alcance. La integración es la que `ADR-019` ya había decidido: **compromiso publicado por Combat al iniciar y liberado al terminar**, con `operationId` de idempotencia, y **no** una consulta de Player/Inventory a Combat en el camino crítico del equipamiento. Ver el [diseño](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-29-bloqueo-equipamiento-combate.md) y [la evidencia](../evidence/HU-29-bloqueo-equipamiento-en-combate.md).
+- **Estado:** **implementada en `develop` y verificada de extremo a extremo entre los dos servicios reales.** El diseño es la Task [#231](https://github.com/Dabji/Nexus-Battle-Management/issues/231); la implementación es [#232](https://github.com/Dabji/Nexus-Battle-Management/issues/232), mergeada en Player/Inventory ([#26](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/26), matriz de pruebas [#59](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/59)) y en Combat ([#55](https://github.com/Dabji/Nexus-Battle-Combat/pull/55)), con el contrato [`hu-29-battle-commitment-v1`](../contracts/hu-29-battle-commitment-v1.md) ([#165](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/165)). La verificación de aceptación es [#233](https://github.com/Dabji/Nexus-Battle-Management/issues/233): la matriz P1/P2/P3 unitaria ya estaba mergeada, y la prueba de extremo a extremo entre los dos servicios reales (Combat real → HMAC real → Player/Inventory real → MongoDB real de cada uno) se añadió en Combat PR [#62](https://github.com/Dabji/Nexus-Battle-Combat/pull/62) (13 escenarios, en verde, **abierto, sin mergear**). La presentación en Web es PR [#191](https://github.com/Dabji/Nexus-Battle-Web/pull/191) (**abierto, sin mergear**; el PR anterior, Web #90, se cerró sin mergear). «Batalla activa» es la lectura literal `IN_BATTLE` (decisión del PO ya tomada, ver evidencia); el texto del mensaje no tiene un copy oficial fijo porque la HU solo exige que explique el motivo, no una frase normativa. La exclusión cruzada entre propósitos (`MISSION` y `BATTLE` a la vez) sigue sin implementarse y queda declarada como límite fuera de este alcance. La integración es la que `ADR-019` ya había decidido: **compromiso publicado por Combat al iniciar y liberado al terminar**, con `operationId` de idempotencia, y **no** una consulta de Player/Inventory a Combat en el camino crítico del equipamiento. Ver el [diseño](https://github.com/Dabji/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-29-bloqueo-equipamiento-combate.md) y [la evidencia](../evidence/HU-29-bloqueo-equipamiento-en-combate.md).
 - Diagramas: [caso de uso](../diagrams/hu-29-use-case.puml), [actividad](../diagrams/hu-29-activity.puml), [secuencia](../diagrams/hu-29-sequence.puml), [dominio](../diagrams/hu-29-domain.puml).
 
 ### Drop de piezas equipadas por derrota en Versus (HU-30)
@@ -143,11 +143,11 @@ Battle FINISHED -> reconciliador -> Player-Inventory transfiere la MISMA instanc
   efectivamente equipadas al congelar la instantánea, no todo el inventario histórico.
 - **Estado:** **implementado en Combat, Player-Inventory, Notifications y Catalog, y verificado de
   extremo a extremo entre los servicios reales** (3 corridas consecutivas en verde). Catalog
-  [#69](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/69), Combat
-  [#66](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/66) (incluye el E2E real),
-  Player-Inventory [#71](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/71),
-  Notifications [#44](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/44) y Web
-  [#195](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/195) — **los cinco abiertos, sin
+  [#69](https://github.com/Dabji/Nexus-Battle-Catalog/pull/69), Combat
+  [#66](https://github.com/Dabji/Nexus-Battle-Combat/pull/66) (incluye el E2E real),
+  Player-Inventory [#71](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/71),
+  Notifications [#44](https://github.com/Dabji/Nexus-Battle-Notifications/pull/44) y Web
+  [#195](https://github.com/Dabji/Nexus-Battle-Web/pull/195) — **los cinco abiertos, sin
   mergear**. Torneo queda `SKIPPED`: sin repositorio/servicio local ni integración de justas
   verificada (`ADR-022` sigue `Proposed`). Ver el [contrato](../contracts/hu-30-versus-drop-v1.md) y
   [la evidencia](../evidence/HU-30-drop-por-derrota-en-versus.md).
@@ -333,15 +333,15 @@ Se enumeran juntas porque quien lea este documento necesita conocerlas antes de 
     lista global: es una decisión de mínimo privilegio, no un pendiente. La cadena
     de HU-09 lo ejerce de verdad (`S-05`, `S-06`).
 11. **El bloqueo de equipamiento en combate (HU-29) no impide que un héroe esté comprometido a
-    `MISSION` y a `BATTLE` a la vez.** El backend (Player/Inventory [#26](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/26)/[#59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/59),
-    Combat [#55](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/55)) ya está mergeado y
+    `MISSION` y a `BATTLE` a la vez.** El backend (Player/Inventory [#26](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/26)/[#59](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/59),
+    Combat [#55](https://github.com/Dabji/Nexus-Battle-Combat/pull/55)) ya está mergeado y
     verificado de extremo a extremo entre los dos servicios reales (Combat PR
-    [#62](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/62)); lo que sigue sin
+    [#62](https://github.com/Dabji/Nexus-Battle-Combat/pull/62)); lo que sigue sin
     implementarse, a propósito, es la exclusión cruzada entre los dos propósitos de compromiso
     (`hu-29-battle-commitment-v1` §10). Es una regla de producto distinta, no una condición de
     aceptación de esta HU, y queda declarada como límite. La épica **no** entra en el bloqueo: la HU
     nombra arma, armadura e ítem, y HU-28 excluye `EPICA` de las categorías equipables. Ver el
-    [diseño](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-29-bloqueo-equipamiento-combate.md)
+    [diseño](https://github.com/Dabji/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-29-bloqueo-equipamiento-combate.md)
     y [la evidencia](../evidence/HU-29-bloqueo-equipamiento-en-combate.md).
 
 Ninguna es un descuido. Cada una tiene su motivo registrado y su condición de desbloqueo.

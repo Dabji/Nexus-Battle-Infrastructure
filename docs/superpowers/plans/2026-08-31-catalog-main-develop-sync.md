@@ -24,10 +24,10 @@ $developSha = git rev-parse origin/develop
 if ($mainSha -ne 'be0d70f04c604adf304b6dd6f07fd1898b972332') { throw 'main changed; re-audit required' }
 if ($developSha -ne 'c20c2ef214c6aa775df07eccd858b88b2cdd6e54') { throw 'develop changed; re-audit required' }
 if ((git merge-base origin/main origin/develop) -ne $developSha) { throw 'develop is not an ancestor of main' }
-$run = gh run list -R Nexus-Battle-VI/Nexus-Battle-Catalog --commit $mainSha --workflow CI --limit 1 --json databaseId,status,conclusion | ConvertFrom-Json
+$run = gh run list -R Dabji/Nexus-Battle-Catalog --commit $mainSha --workflow CI --limit 1 --json databaseId,status,conclusion | ConvertFrom-Json
 if ($run.Count -ne 1 -or $run[0].status -ne 'completed' -or $run[0].conclusion -ne 'success') { throw 'main CI is not successful' }
 $runId = $run[0].databaseId
-$publish = gh run view -R Nexus-Battle-VI/Nexus-Battle-Catalog $runId --json jobs --jq '.jobs[] | select(.name == "Publicar imagen en GHCR") | .conclusion'
+$publish = gh run view -R Dabji/Nexus-Battle-Catalog $runId --json jobs --jq '.jobs[] | select(.name == "Publicar imagen en GHCR") | .conclusion'
 if ($publish -ne 'success') { throw 'GHCR publication did not succeed for the audited main SHA' }
 ```
 
@@ -41,7 +41,7 @@ Expected: exit 0; HU-33 main CI and its existing `Publicar imagen en GHCR` job a
 - [ ] **Step 1: Run the guarded mirror operation**
 
 ```powershell
-$repo = 'Nexus-Battle-VI/Nexus-Battle-Catalog'
+$repo = 'Dabji/Nexus-Battle-Catalog'
 $rulesetId = 21879157
 $archive = 'archive/develop-before-sync-2026-08-31'
 $mainSha = git rev-parse origin/main

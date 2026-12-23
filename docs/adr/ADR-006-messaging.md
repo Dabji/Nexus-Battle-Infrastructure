@@ -44,7 +44,7 @@ Una integración es **síncrona** cuando quien llama **no puede continuar** sin 
 
 [ADR-017](ADR-017-catalog-events-sqs.md) adopta SQS Standard exclusivamente
 para `catalog.product.created` desde Catalog hacia Notifications; el Tech Lead
-ya lo aceptó en [EN-027.4 #284](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/284#issuecomment-5519755749).
+ya lo aceptó en [EN-027.4 #284](https://github.com/Dabji/Nexus-Battle-Management/issues/284#issuecomment-5519755749).
 La aceptación cubre el contrato y la arquitectura, no el despliegue: la cola ya
 está provisionada como código Terraform (Infrastructure#93), pero todavía no
 se aplicó, y Catalog no tiene dispatcher que publique el outbox, así que no hay
@@ -53,7 +53,7 @@ transporte productivo hasta que esas Tasks se completen.
 Los cuatro eventos de ciclo de vida de Producto (`suspended`, `reactivated`,
 `inventory.adjusted`, `premium.configured`) no quedan cubiertos por ADR-017.
 [ADR-018](ADR-018-catalog-lifecycle-events-transport.md) (`Accepted`,
-[Management #314](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/314#issuecomment-5562149960))
+[Management #314](https://github.com/Dabji/Nexus-Battle-Management/issues/314#issuecomment-5562149960))
 extiende el mismo patrón a esos cuatro eventos mediante una cola compartida,
 ya provisionada como código Terraform pero todavía sin `terraform apply`.
 

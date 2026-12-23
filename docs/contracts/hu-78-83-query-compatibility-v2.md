@@ -3,7 +3,7 @@
 Versión común: `torneos-hu77-84-78-hu83-v2.0.0`.
 Estado: especificación para implementación local; revisión de consumidores y aceptación funcional pendientes.
 
-La base verificada es [Tournament PR #5](https://github.com/Nexus-Battle-VI/Nexus-Battle-Tournament/pull/5), integrado en `develop` como `21951787de52c47ba29891ada412ff187162f0b5`. Las [HU-78](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/469) y [HU-83](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/465) permanecen abiertas. Los fixtures del PR son evidencia de desarrollo, no un bracket ni un combate reales.
+La base verificada es [Tournament PR #5](https://github.com/Dabji/Nexus-Battle-Tournament/pull/5), integrado en `develop` como `21951787de52c47ba29891ada412ff187162f0b5`. Las [HU-78](https://github.com/Dabji/Nexus-Battle-Management/issues/469) y [HU-83](https://github.com/Dabji/Nexus-Battle-Management/issues/465) permanecen abiertas. Los fixtures del PR son evidencia de desarrollo, no un bracket ni un combate reales.
 
 ## Contrato publicado que se conserva
 

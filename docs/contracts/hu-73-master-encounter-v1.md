@@ -2,7 +2,7 @@
 
 **Estado:** conceptual. **No implementado.** Los fragmentos hacia Combat amplían la **propuesta** de [HU-72](hu-72-mission-simulation-v1.md) para Team Alfa; la entrega de la épica usa un contrato existente de Player/Inventory que todavía no acepta a `missions`.
 
-Trazabilidad: [HU-73 #58](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/58) y [TASK HU-73.1 #376](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/376). Diseño: [hu-73-encuentro-master.md](../architecture/hu-73-encuentro-master.md). Escenarios: [hu-73-master-encounter-fixtures-v1.json](hu-73-master-encounter-fixtures-v1.json).
+Trazabilidad: [HU-73 #58](https://github.com/Dabji/Nexus-Battle-Management/issues/58) y [TASK HU-73.1 #376](https://github.com/Dabji/Nexus-Battle-Management/issues/376). Diseño: [hu-73-encuentro-master.md](../architecture/hu-73-encuentro-master.md). Escenarios: [hu-73-master-encounter-fixtures-v1.json](hu-73-master-encounter-fixtures-v1.json).
 
 El ejemplo es el Máster «Sombra del Olvido» de la misión del curso (§7.8.14). `null` marca lo que el curso no define.
 

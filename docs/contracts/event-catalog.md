@@ -2,9 +2,9 @@
 
 ## Estado
 
-**Ningún evento cruza todavía un transporte real entre procesos distintos -falta `terraform apply`-, pero el wiring de configuración de los dos extremos ya está completo.** Los eventos existentes se emiten dentro de sus agregados y se registran en observabilidad. [ADR-017](../adr/ADR-017-catalog-events-sqs.md) está `Accepted` ([Management #284](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/284#issuecomment-5519755749), merge de [Infrastructure #65](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/65)) para SQS con `catalog.product.created`, su cola y DLQ ya están **Provisioned in IaC** (`infra/modules/catalog_events_queue`, Infrastructure#93). Notifications activa su consumo de forma independiente de su cola general (`CATALOG_QUEUE_DRIVER`, [Notifications#23](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/23)) y Catalog implementa el dispatcher del outbox que publica hacia la cola ([Catalog#51](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/51)); esta Task activa ese productor en el nodo real (`CATALOG_EVENT_DISPATCH_ENABLED=true` en `compose/nodes/app.yml`). Nada de esto equivale a desplegado: no se ejecutó `terraform apply`, así que la cola no existe todavía en AWS.
+**Ningún evento cruza todavía un transporte real entre procesos distintos -falta `terraform apply`-, pero el wiring de configuración de los dos extremos ya está completo.** Los eventos existentes se emiten dentro de sus agregados y se registran en observabilidad. [ADR-017](../adr/ADR-017-catalog-events-sqs.md) está `Accepted` ([Management #284](https://github.com/Dabji/Nexus-Battle-Management/issues/284#issuecomment-5519755749), merge de [Infrastructure #65](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/65)) para SQS con `catalog.product.created`, su cola y DLQ ya están **Provisioned in IaC** (`infra/modules/catalog_events_queue`, Infrastructure#93). Notifications activa su consumo de forma independiente de su cola general (`CATALOG_QUEUE_DRIVER`, [Notifications#23](https://github.com/Dabji/Nexus-Battle-Notifications/pull/23)) y Catalog implementa el dispatcher del outbox que publica hacia la cola ([Catalog#51](https://github.com/Dabji/Nexus-Battle-Catalog/pull/51)); esta Task activa ese productor en el nodo real (`CATALOG_EVENT_DISPATCH_ENABLED=true` en `compose/nodes/app.yml`). Nada de esto equivale a desplegado: no se ejecutó `terraform apply`, así que la cola no existe todavía en AWS.
 
-Los eventos de ciclo de vida (`suspended`/`reactivated`/`inventory.adjusted`/`premium.configured`) ya tienen decisión de transporte: [ADR-018](../adr/ADR-018-catalog-lifecycle-events-transport.md) está `Accepted` ([Management #314](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/314#issuecomment-5562149960)) para una cola SQS compartida entre los cuatro, con su propia DLQ, **distinta** de la de `catalog.product.created` y de la cola general de Notifications. Su cola y DLQ ya están **Provisioned in IaC** (`infra/modules/catalog_lifecycle_events_queue`, módulo Terraform separado del de ADR-017 para no arriesgar esos recursos). Architecture Accepted, wiring de configuración completo en ambos extremos (Notifications#24 desacopló su consumo de la cola general; Catalog#51 implementó el dispatcher; esta Task activa el productor en el nodo real); deployment pendiente: no se ejecutó `terraform apply`.
+Los eventos de ciclo de vida (`suspended`/`reactivated`/`inventory.adjusted`/`premium.configured`) ya tienen decisión de transporte: [ADR-018](../adr/ADR-018-catalog-lifecycle-events-transport.md) está `Accepted` ([Management #314](https://github.com/Dabji/Nexus-Battle-Management/issues/314#issuecomment-5562149960)) para una cola SQS compartida entre los cuatro, con su propia DLQ, **distinta** de la de `catalog.product.created` y de la cola general de Notifications. Su cola y DLQ ya están **Provisioned in IaC** (`infra/modules/catalog_lifecycle_events_queue`, módulo Terraform separado del de ADR-017 para no arriesgar esos recursos). Architecture Accepted, wiring de configuración completo en ambos extremos (Notifications#24 desacopló su consumo de la cola general; Catalog#51 implementó el dispatcher; esta Task activa el productor en el nodo real); deployment pendiente: no se ejecutó `terraform apply`.
 
 El catálogo mezcla contratos internos ya implementados con un contrato externo ya aceptado pero sin transporte desplegado. Cada tabla indica la diferencia; no se presenta el AsyncAPI nuevo como runtime existente.
 
@@ -196,13 +196,13 @@ el contrato exacto que Catalog produce.
 **Estado real de HU-38 (Management #46), auditado al integrar Infrastructure
 con Notifications:**
 
-- **Consumidor implementado:** `Nexus-Battle-VI/Nexus-Battle-Notifications#20`/`#21`/`#22`
+- **Consumidor implementado:** `Dabji/Nexus-Battle-Notifications#20`/`#21`/`#22`
   (mergeadas a `develop`) consumen los cinco eventos anteriores -incluido
   `catalog.product.created`- y generan `CatalogNotification`. `#21` añade la
   resolución real de propietarios contra Player-Inventory para
   `suspended`/`reactivated`; `#22` corrige el tratamiento de sus fallos
   transitorios (reintento/DLQ en vez de pérdida silenciosa).
-- **Productor implementado:** [Catalog#51](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/51)
+- **Productor implementado:** [Catalog#51](https://github.com/Dabji/Nexus-Battle-Catalog/pull/51)
   añade `DispatchProductOutbox`, el proceso que reclama los cinco eventos
   aprobados de la colección `outbox` de MongoDB (allowlist exacta de
   `eventType`; otros eventos, como `catalog.product.stock.depleted`,
@@ -212,7 +212,7 @@ con Notifications:**
   seguro-; esta Task lo activa explícitamente en el nodo real.
 - **Transporte de `catalog.product.created`:** ADR-017 está `Accepted`
   (Management #284, merge de Infrastructure #65) y **Provisioned in
-  IaC**: `infra/modules/catalog_events_queue` ([Infrastructure #93](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/93)) declara la cola Standard y su DLQ con los
+  IaC**: `infra/modules/catalog_events_queue` ([Infrastructure #93](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/93)) declara la cola Standard y su DLQ con los
   parámetros exactos de ADR-017, y el rol del nodo `app` recibe
   `sqs:SendMessage` (Catalog) y `sqs:ReceiveMessage`/`DeleteMessage`/
   `ChangeMessageVisibility`/`GetQueueAttributes` (Notifications). Wiring de
@@ -225,7 +225,7 @@ con Notifications:**
 - **Transporte de los eventos de ciclo de vida: Architecture Accepted,
   Provisioned in IaC, wiring de runtime completo, deployment pendiente.**
   [ADR-018](../adr/ADR-018-catalog-lifecycle-events-transport.md) está
-  `Accepted` ([Management #314](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/314#issuecomment-5562149960))
+  `Accepted` ([Management #314](https://github.com/Dabji/Nexus-Battle-Management/issues/314#issuecomment-5562149960))
   para una cola SQS compartida entre los cuatro eventos, con los mismos
   parámetros que ADR-017 y una DLQ propia, **distinta** de la de
   `catalog.product.created` y de la cola general de Notifications. Su cola y
@@ -235,11 +235,11 @@ con Notifications:**
   Management#314: no modificar ni arriesgar la cola de `created` ya
   existente-. **No Applied/deployed**: ningún `terraform apply` se ejecutó.
 - **Acoplamiento de Notifications, ya corregido:**
-  [Notifications#24](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/24)
+  [Notifications#24](https://github.com/Dabji/Nexus-Battle-Notifications/pull/24)
   desacopló `lifecycleQueue` de `QUEUE_DRIVER` (interruptor de la cola
   GENERAL) mediante `CATALOG_LIFECYCLE_QUEUE_DRIVER` propio, y dejó de
   reenviar a `deadLetterQueueUrl` (DLQ GENERAL) -mismo patrón que
-  [Notifications#23](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/23)
+  [Notifications#23](https://github.com/Dabji/Nexus-Battle-Notifications/pull/23)
   ya aplicó a `catalog.product.created`-.
 - **Consecuencia, resumen del estado real:** `catalog.product.created` tiene
   ADR `Accepted`, cola `Provisioned in IaC` (Infrastructure#93), dispatcher
@@ -273,7 +273,7 @@ alias: Catalog y Notifications ya usan el mismo nombre,
 
 Notifications#22 ya implementaba reintento/DLQ del lado del consumidor
 (`CatalogLifecycleEventsConsumer`: `Retry` reencola, `DeadLetter` va a la cola
-de fallidos), pero hasta [Notifications#24](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/24)
+de fallidos), pero hasta [Notifications#24](https://github.com/Dabji/Nexus-Battle-Notifications/pull/24)
 su configuración (`deadLetterQueueUrl` en `catalog-notifications-application.ts`)
 seguía siendo la **DLQ general** de notificaciones transaccionales.
 Notifications#23 ya había corregido esto para
@@ -281,7 +281,7 @@ Notifications#23 ya había corregido esto para
 patrón a `lifecycleQueue`: ya no reenvía a la DLQ general.
 
 [ADR-018](../adr/ADR-018-catalog-lifecycle-events-transport.md) está
-`Accepted` ([Management #314](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/314#issuecomment-5562149960))
+`Accepted` ([Management #314](https://github.com/Dabji/Nexus-Battle-Management/issues/314#issuecomment-5562149960))
 con exactamente esta topología: una DLQ propia de la cola lifecycle,
 compartida entre los cuatro `eventType` de ciclo de vida pero **distinta** de
 la DLQ de `created` y de la general. Esa DLQ ya está **Provisioned in IaC**

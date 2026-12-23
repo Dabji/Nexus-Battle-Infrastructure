@@ -3,7 +3,7 @@
 Versión común: `torneos-hu77-84-78-hu83-v2.0.0` (sin cambios: HU-85 solo añade rutas y no modifica los contratos publicados).
 Estado: **propuesta técnica para implementación local (HU-85.1, Management#485). Pendiente de revisión por los responsables; no se atribuye aprobación a ningún equipo.** Las decisiones de negocio marcadas «NO APROBADA» no se pueden implementar como reglas.
 
-Fuente vigente: [HU-85 #470](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/470). Depende del bracket publicado ([HU-78](hu-78-tournament-bracket-v2.md)), de las consultas ([HU-83](hu-78-83-query-compatibility-v2.md)) y de las rutas internas de torneo de Combat (`/api/internal/v1/combat/tournament-rooms`).
+Fuente vigente: [HU-85 #470](https://github.com/Dabji/Nexus-Battle-Management/issues/470). Depende del bracket publicado ([HU-78](hu-78-tournament-bracket-v2.md)), de las consultas ([HU-83](hu-78-83-query-compatibility-v2.md)) y de las rutas internas de torneo de Combat (`/api/internal/v1/combat/tournament-rooms`).
 
 ## Alcance
 

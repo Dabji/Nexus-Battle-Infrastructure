@@ -2,9 +2,9 @@
 
 **Estado:** conceptual. **No implementado.** En `develop`, `Nexus-Battle-Missions` no tiene rutas de negocio. Este archivo no autoriza a marcar [service-catalog.md](service-catalog.md) como si las operaciones existieran.
 
-Trazabilidad: [HU-70 #55](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/55) y [TASK HU-70.1 #365](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/365). Diseño: [hu-70-matriculacion-mision.md](../architecture/hu-70-matriculacion-mision.md). Borrador OpenAPI de las rutas públicas: [hu-70-mission-enrollment-v1.openapi.yaml](hu-70-mission-enrollment-v1.openapi.yaml). Escenarios: [hu-70-mission-enrollment-fixtures-v1.json](hu-70-mission-enrollment-fixtures-v1.json).
+Trazabilidad: [HU-70 #55](https://github.com/Dabji/Nexus-Battle-Management/issues/55) y [TASK HU-70.1 #365](https://github.com/Dabji/Nexus-Battle-Management/issues/365). Diseño: [hu-70-matriculacion-mision.md](../architecture/hu-70-matriculacion-mision.md). Borrador OpenAPI de las rutas públicas: [hu-70-mission-enrollment-v1.openapi.yaml](hu-70-mission-enrollment-v1.openapi.yaml). Escenarios: [hu-70-mission-enrollment-fixtures-v1.json](hu-70-mission-enrollment-fixtures-v1.json).
 
-La matrícula es de HU-70. HU-75 la **extiende** con `difficulty`, `400 UNKNOWN_DIFFICULTY` y `422 PROGRESSION_LOCKED` ([Infrastructure#125](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/125)); HU-71 añade `strategyVersion` y `409 STRATEGY_VERSION_MISMATCH` ([contrato de HU-71](hu-71-mission-strategy-v1.md#extensión-de-la-matrícula-de-hu-70)).
+La matrícula es de HU-70. HU-75 la **extiende** con `difficulty`, `400 UNKNOWN_DIFFICULTY` y `422 PROGRESSION_LOCKED` ([Infrastructure#125](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/125)); HU-71 añade `strategyVersion` y `409 STRATEGY_VERSION_MISMATCH` ([contrato de HU-71](hu-71-mission-strategy-v1.md#extensión-de-la-matrícula-de-hu-70)).
 
 Los datos de ejemplo salen de la misión «El Templo Olvidado» del documento del curso (§7.8.14). Son una muestra, no contenido aprobado.
 

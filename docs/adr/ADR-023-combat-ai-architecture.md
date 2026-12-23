@@ -3,7 +3,7 @@
 - **Estado:** Proposed — no existe todavía evidencia registrada de aprobación formal bajo EN-025 (ver «Evidencia de aceptación»)
 - **Fecha:** 2026-10-03
 - **Decide:** Arquitectura, pendiente de validación de Product Owner/Scrum Master conforme a la gobernanza de [ADR-001](ADR-001-repository-strategy.md) y a `EN-025` #204
-- **Relacionado:** [ADR-001](ADR-001-repository-strategy.md), [ADR-002](ADR-002-backend-stack.md), [ADR-005](ADR-005-data-strategy.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-011](ADR-011-deployment-topology.md), [ADR-019](ADR-019-sprint-2-bounded-contexts.md), [ADR-020](ADR-020-realtime-combat.md), [ADR-021](ADR-021-combat-randomness-and-effect-table.md), [ADR-022](ADR-022-sprint-3-bounded-contexts.md), [EN-025 #204](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/204), [EN-035 #554](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/554), [EN-036 #555](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/555), [EN-037 #556](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/556), [HU-93 #553](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/553), [HU-71 #56](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/56), [HU-72 #57](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/57), [EPIC-09 #9](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/9), [TASK EN-035.1 #561](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/561)
+- **Relacionado:** [ADR-001](ADR-001-repository-strategy.md), [ADR-002](ADR-002-backend-stack.md), [ADR-005](ADR-005-data-strategy.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-011](ADR-011-deployment-topology.md), [ADR-019](ADR-019-sprint-2-bounded-contexts.md), [ADR-020](ADR-020-realtime-combat.md), [ADR-021](ADR-021-combat-randomness-and-effect-table.md), [ADR-022](ADR-022-sprint-3-bounded-contexts.md), [EN-025 #204](https://github.com/Dabji/Nexus-Battle-Management/issues/204), [EN-035 #554](https://github.com/Dabji/Nexus-Battle-Management/issues/554), [EN-036 #555](https://github.com/Dabji/Nexus-Battle-Management/issues/555), [EN-037 #556](https://github.com/Dabji/Nexus-Battle-Management/issues/556), [HU-93 #553](https://github.com/Dabji/Nexus-Battle-Management/issues/553), [HU-71 #56](https://github.com/Dabji/Nexus-Battle-Management/issues/56), [HU-72 #57](https://github.com/Dabji/Nexus-Battle-Management/issues/57), [EPIC-09 #9](https://github.com/Dabji/Nexus-Battle-Management/issues/9), [TASK EN-035.1 #561](https://github.com/Dabji/Nexus-Battle-Management/issues/561)
 
 ## Contexto
 
@@ -616,12 +616,12 @@ con SSM antes de afirmar capacidad disponible).
 
 ## Trazabilidad
 
-Refs Nexus-Battle-VI/Nexus-Battle-Management#561
-Refs Nexus-Battle-VI/Nexus-Battle-Management#554
-Refs Nexus-Battle-VI/Nexus-Battle-Management#204
-Refs Nexus-Battle-VI/Nexus-Battle-Management#555
-Refs Nexus-Battle-VI/Nexus-Battle-Management#556
-Refs Nexus-Battle-VI/Nexus-Battle-Management#553
+Refs Dabji/Nexus-Battle-Management#561
+Refs Dabji/Nexus-Battle-Management#554
+Refs Dabji/Nexus-Battle-Management#204
+Refs Dabji/Nexus-Battle-Management#555
+Refs Dabji/Nexus-Battle-Management#556
+Refs Dabji/Nexus-Battle-Management#553
 
 ## Evidencia de aceptación
 

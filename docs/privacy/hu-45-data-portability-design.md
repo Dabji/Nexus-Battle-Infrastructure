@@ -44,7 +44,7 @@ Ver también el diagrama de secuencia:
 Verificado en código, no asumido: `GetOwnAccount.execute(subject: string)`
 llama a `this.accounts.findBySubject(subject)`, donde `subject` es el claim
 del JWT ya verificado, nunca un identificador que el cliente controle
-([`GetOwnAccount.ts`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/blob/main/src/application/use-cases/GetOwnAccount.ts)).
+([`GetOwnAccount.ts`](https://github.com/Dabji/Nexus-Battle-Account/blob/main/src/application/use-cases/GetOwnAccount.ts)).
 `UpdateOwnAccount` replica el mismo patrón. HU-45 debe seguir exactamente
 esta forma en cada bounded context que agregue: el `subject` verificado viaja
 hasta cada servicio (o hasta el agregador, según la decisión de arquitectura
