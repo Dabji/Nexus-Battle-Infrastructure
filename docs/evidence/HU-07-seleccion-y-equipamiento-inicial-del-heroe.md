@@ -1,7 +1,7 @@
 # HU-07 — Evidencia de selección y equipamiento inicial del héroe
 
-- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#16](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/16)
-- **Tasks:** [#114](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/114) (backend), [#115](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/115) (interfaz), [#116](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/116) (pruebas)
+- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#16](https://github.com/Dabji/Nexus-Battle-Management/issues/16)
+- **Tasks:** [#114](https://github.com/Dabji/Nexus-Battle-Management/issues/114) (backend), [#115](https://github.com/Dabji/Nexus-Battle-Management/issues/115) (interfaz), [#116](https://github.com/Dabji/Nexus-Battle-Management/issues/116) (pruebas)
 - **Fecha:** 2026-09-03
 - **Pull Requests:** `Nexus-Battle-VI/Nexus-Battle-Player-Inventory#19`, `Nexus-Battle-VI/Nexus-Battle-Web#73`
 - **Requisito trazado:** `RF-07`
