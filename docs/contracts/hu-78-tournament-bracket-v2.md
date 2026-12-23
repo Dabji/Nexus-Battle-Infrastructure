@@ -3,7 +3,7 @@
 Versión común: `torneos-hu77-84-78-hu83-v2.0.0`.
 Estado: contrato técnico para implementación local. La revisión de la tabla por los responsables y la aceptación funcional están pendientes; no se atribuye aprobación a los equipos.
 
-Fuente vigente: [HU-78 #469](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/469). Extiende [registro y pago](hu-77-84-tournament-registration-v2.md) y conserva las consultas publicadas según [compatibilidad HU-83](hu-78-83-query-compatibility-v2.md). El contrato local anterior v1 no fue publicado y no es la base de migración de HU-83.
+Fuente vigente: [HU-78 #469](https://github.com/Dabji/Nexus-Battle-Management/issues/469). Extiende [registro y pago](hu-77-84-tournament-registration-v2.md) y conserva las consultas publicadas según [compatibilidad HU-83](hu-78-83-query-compatibility-v2.md). El contrato local anterior v1 no fue publicado y no es la base de migración de HU-83.
 
 ## Participantes y publicación
 

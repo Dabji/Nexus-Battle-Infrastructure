@@ -3,7 +3,7 @@
 - **Estado:** Proposed — requiere revisión del Tech Lead antes de pasar a Accepted
 - **Fecha:** 2026-09-01
 - **Decide:** Arquitectura
-- **Relacionado:** [ADR-004](ADR-004-identity-directory.md), [ADR-005](ADR-005-data-strategy.md), [ADR-006](ADR-006-messaging.md), [EN-011](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197), [HU-43](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/37), [HU-45](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/39)
+- **Relacionado:** [ADR-004](ADR-004-identity-directory.md), [ADR-005](ADR-005-data-strategy.md), [ADR-006](ADR-006-messaging.md), [EN-011](https://github.com/Dabji/Nexus-Battle-Management/issues/197), [HU-43](https://github.com/Dabji/Nexus-Battle-Management/issues/37), [HU-45](https://github.com/Dabji/Nexus-Battle-Management/issues/39)
 
 ## Contexto
 
@@ -19,7 +19,7 @@ sustente:
 1. `Account` almacena consentimiento como un booleano sin versión ni fecha
    — ver el gap completo en [consent-versioning.md](../privacy/consent-versioning.md).
 2. HU-43 (eliminación) tiene su alcance ya formalizado en
-   [EN-011 (Management #197)](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197),
+   [EN-011 (Management #197)](https://github.com/Dabji/Nexus-Battle-Management/issues/197),
    sección "Decisión de alcance para HU-43 — Derecho al olvido": **Account es
    el owner de la cuenta y de los datos personales que administra**, y la
    mera presencia de un `subject` opaco en Player/Inventory, Community,
@@ -107,8 +107,8 @@ verificado en código:
 VerifiedIdentity.subject -> findBySubject(...) -> Account
 ```
 
-Verificado en [`GetOwnAccount.ts`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/blob/main/src/application/use-cases/GetOwnAccount.ts)
-y [`UpdateOwnAccount.ts`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/blob/main/src/application/use-cases/UpdateOwnAccount.ts).
+Verificado en [`GetOwnAccount.ts`](https://github.com/Dabji/Nexus-Battle-Account/blob/main/src/application/use-cases/GetOwnAccount.ts)
+y [`UpdateOwnAccount.ts`](https://github.com/Dabji/Nexus-Battle-Account/blob/main/src/application/use-cases/UpdateOwnAccount.ts).
 Ningún bounded context debe aceptar un `accountId`/`customerId`/equivalente
 enviado por Web como fuente de autorización — solo como parámetro de
 presentación después de que la identidad ya esté resuelta desde el `subject`
@@ -135,7 +135,7 @@ HU-43 como un proceso coordinado por Account contra varios bounded contexts
 (Player/Inventory, Community, Commerce), invocando un endpoint de
 eliminación/anonimización en cada uno solo porque conservaban un `subject`.
 Esa arquitectura (Opción B) **contradice el alcance de HU-43 ya formalizado**
-en [EN-011 (Management #197)](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197),
+en [EN-011 (Management #197)](https://github.com/Dabji/Nexus-Battle-Management/issues/197),
 sección "Decisión de alcance para HU-43 — Derecho al olvido" (Opción A), que
 es la fuente de verdad y no se decide ni se reabre en este ADR — este
 documento únicamente la refleja.
@@ -336,7 +336,7 @@ de ningún otro bounded context.
 | Bloquear también HU-45 hasta que ADR-006 se acepte | Descartada: la portabilidad es una agregación de lectura, no requiere transacción distribuida ni compensación; el patrón síncrono ya existe y está probado (`Commerce -> Catalog`) |
 | Dejar que cada implementador de HU-45 decida caso por caso qué es exportable | Descartada: produciría criterios distintos por bounded context y el riesgo de exponer un secreto (hash de respuesta de seguridad, token) por omisión, no por decisión |
 | Fijar el owner de la evidencia de consentimiento en un servicio nuevo en vez de Account | Descartada: Account ya posee `terms_accepted`; separar la evidencia de consentimiento de la cuenta que consintió duplica ownership sin beneficio visible |
-| Adoptar una orquestación general de eliminación sobre Community, Commerce, Player/Inventory, Catalog u otros bounded contexts solo porque conservan un `subject` opaco (versión anterior de esta Decisión 5) | Descartada: contradice el alcance de HU-43 ya formalizado en [EN-011 (Management #197)](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197). Ningún dato personal sujeto a eliminación ha sido identificado ni clasificado fuera de Account; coordinar la eliminación en otros servicios solo por conservar un identificador técnico opaco invertiría exactamente la regla que EN-011 fija: la existencia de `subject` no obliga a participar |
+| Adoptar una orquestación general de eliminación sobre Community, Commerce, Player/Inventory, Catalog u otros bounded contexts solo porque conservan un `subject` opaco (versión anterior de esta Decisión 5) | Descartada: contradice el alcance de HU-43 ya formalizado en [EN-011 (Management #197)](https://github.com/Dabji/Nexus-Battle-Management/issues/197). Ningún dato personal sujeto a eliminación ha sido identificado ni clasificado fuera de Account; coordinar la eliminación en otros servicios solo por conservar un identificador técnico opaco invertiría exactamente la regla que EN-011 fija: la existencia de `subject` no obliga a participar |
 | Que la petición HTTP inicial de eliminación permanezca abierta hasta que el tratamiento dentro de Account termine | Descartada: HU-43 admite hasta 30 días de plazo; ninguna petición HTTP puede ni debe mantenerse abierta ese tiempo. El titular recibe confirmación de RECEPCIÓN de inmediato; el tratamiento sigue de forma durable, fuera de esa petición (Decisión 5) |
 | Que el agregador de HU-45 sea consultado, o que HU-43 modifique datos de otro bounded context, por acceso directo a su base de datos en vez de por su API | Descartada: viola directamente `data-ownership.md` ("un servicio que necesita más que el identificador pregunta por la API"); acoplaría el esquema interno de cada servicio a un agregador externo y rompería el aislamiento ya verificado entre bases (Postgres/Mongo por servicio) |
 

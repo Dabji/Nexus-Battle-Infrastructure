@@ -3,7 +3,7 @@
 - **Estado:** **Accepted** el 2026-09-16 — validado por Product Owners y Scrum Masters junto con ADR-019
 - **Fecha:** 2026-09-16
 - **Decide:** Arquitectura, con validación de Combat y Web
-- **Relacionado:** [ADR-004](ADR-004-identity-directory.md), [ADR-006](ADR-006-messaging.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-010](ADR-010-reverse-proxy.md), [ADR-019](ADR-019-sprint-2-bounded-contexts.md), [EPIC-06 #6](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/6), [HU-13 #22](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/22), [HU-15 #24](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/24), [HU-17 #26](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/26)
+- **Relacionado:** [ADR-004](ADR-004-identity-directory.md), [ADR-006](ADR-006-messaging.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-010](ADR-010-reverse-proxy.md), [ADR-019](ADR-019-sprint-2-bounded-contexts.md), [EPIC-06 #6](https://github.com/Dabji/Nexus-Battle-Management/issues/6), [HU-13 #22](https://github.com/Dabji/Nexus-Battle-Management/issues/22), [HU-15 #24](https://github.com/Dabji/Nexus-Battle-Management/issues/24), [HU-17 #26](https://github.com/Dabji/Nexus-Battle-Management/issues/26)
 
 ## Contexto
 
@@ -130,7 +130,7 @@ posterior puede declarar otro jugador.
 ## Evidencia de aceptación
 
 - Validado por Product Owners y Scrum Masters el 2026-09-16 e integrado en
-  [Infrastructure#101](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/101).
+  [Infrastructure#101](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/101).
 - **Aceptar no es implementar:** Combat todavía no tiene WebSocket. Se añade con
   la primera Historia de Usuario que lo necesite (HU-13, HU-15 o HU-17).
 - **Actualización de estado (2026-09-21, sin cambiar la decisión):** HU-15.2 añadió un

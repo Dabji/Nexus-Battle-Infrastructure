@@ -4,7 +4,7 @@ info:
   version: 1.2.0
   license:
     name: Licensing pending project governance
-    url: https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure#licencia
+    url: https://github.com/Dabji/Nexus-Battle-Infrastructure#licencia
   summary: Contrato objetivo de creación canónica de Producto
   description: |
     Contrato aceptado mediante ADR-013 para implementar HU-33 por etapas.
@@ -28,8 +28,8 @@ info:
     reutiliza el mismo `Product` de respuesta y las mismas convenciones de
     seguridad y error que el resto de este archivo.
   x-contract-status: accepted
-  x-management-issue: https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/281
-  x-functional-decision: https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/286
+  x-management-issue: https://github.com/Dabji/Nexus-Battle-Management/issues/281
+  x-functional-decision: https://github.com/Dabji/Nexus-Battle-Management/issues/286
 
 servers:
   - url: /

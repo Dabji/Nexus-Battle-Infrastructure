@@ -37,7 +37,7 @@ del nodo vuelve a coincidir con el repositorio.
 | Condición | Comprobación |
 | --- | --- |
 | ADR-022 aceptado | Estado `Accepted` en el propio ADR |
-| CI en verde en `main` de Tournament y Chatbot | `gh run list -R Nexus-Battle-VI/Nexus-Battle-<Servicio> --workflow CI --branch main --limit 1` |
+| CI en verde en `main` de Tournament y Chatbot | `gh run list -R Dabji/Nexus-Battle-<Servicio> --workflow CI --branch main --limit 1` |
 | Imágenes descargables **sin credenciales** | Ver abajo. El nodo no tiene credenciales de registro y no debe tenerlas |
 | Este PR de Infra integrado | El SHA que se despliega debe existir en el repositorio público |
 
@@ -83,8 +83,8 @@ da la misma salida. **Control de aislamiento:** `tournament` no puede conectarse
    ```
 2. **Descargar a un SHA fijo** y comprobar el SHA-256 contra `git show <sha>:<fichero> | sha256sum`
    calculado en local:
-   - `https://raw.githubusercontent.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/<sha>/compose/nodes/app.yml`
-   - `https://raw.githubusercontent.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/<sha>/compose/Caddyfile`
+   - `https://raw.githubusercontent.com/Dabji/Nexus-Battle-Infrastructure/<sha>/compose/nodes/app.yml`
+   - `https://raw.githubusercontent.com/Dabji/Nexus-Battle-Infrastructure/<sha>/compose/Caddyfile`
 
    Si el hash no coincide, se aborta sin tocar nada.
 3. **Diferencias esperadas**:

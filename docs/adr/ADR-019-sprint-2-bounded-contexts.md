@@ -3,7 +3,7 @@
 - **Estado:** **Accepted** el 2026-09-16 — validado por Product Owners y Scrum Masters; integrado en #101, #102 y #103
 - **Fecha:** 2026-09-16
 - **Decide:** Arquitectura, con validación obligatoria de Product Owners y Scrum Masters (nombre, alcance y Team de cada repositorio, conforme a [ADR-001](ADR-001-repository-strategy.md))
-- **Relacionado:** [ADR-001](ADR-001-repository-strategy.md), [ADR-002](ADR-002-backend-stack.md), [ADR-005](ADR-005-data-strategy.md), [ADR-006](ADR-006-messaging.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-011](ADR-011-deployment-topology.md), [ADR-020](ADR-020-realtime-combat.md), [EPIC-06 #6](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/6), [EPIC-07 #7](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/7), [EPIC-08 #8](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8), [EN-012 #198](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/198)
+- **Relacionado:** [ADR-001](ADR-001-repository-strategy.md), [ADR-002](ADR-002-backend-stack.md), [ADR-005](ADR-005-data-strategy.md), [ADR-006](ADR-006-messaging.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-011](ADR-011-deployment-topology.md), [ADR-020](ADR-020-realtime-combat.md), [EPIC-06 #6](https://github.com/Dabji/Nexus-Battle-Management/issues/6), [EPIC-07 #7](https://github.com/Dabji/Nexus-Battle-Management/issues/7), [EPIC-08 #8](https://github.com/Dabji/Nexus-Battle-Management/issues/8), [EN-012 #198](https://github.com/Dabji/Nexus-Battle-Management/issues/198)
 
 ## Contexto
 
@@ -263,9 +263,9 @@ la ingesta HTTP existente.
 - Validado por Product Owners y Scrum Masters el 2026-09-16: nombres, alcance y
   existencia de los cuatro repositorios.
 - Integración de la decisión y de su despliegue por Dabji:
-  [Infrastructure#101](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/101),
-  [#102](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/102) y
-  [#103](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/103).
+  [Infrastructure#101](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/101),
+  [#102](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/102) y
+  [#103](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/103).
 - Team propietario asignado por Product Owners y Scrum Masters el 2026-09-16:
   Combat → Team Alfa (Jugar Online), Missions → Team Beta (Misiones), Auction y
   Wallet → Team Gama (Subasta y créditos).

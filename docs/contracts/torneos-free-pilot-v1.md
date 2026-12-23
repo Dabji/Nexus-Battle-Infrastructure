@@ -1,6 +1,6 @@
 # Pilotos gratuitos de torneo — extensión de torneos-v3.0.0
 
-Revisión 1, 13 de octubre de 2026. Refs Nexus-Battle-VI/Nexus-Battle-Management#470.
+Revisión 1, 13 de octubre de 2026. Refs Dabji/Nexus-Battle-Management#470.
 Complementa [torneos-v3.0.0](torneos-v3.0.0.md); disponible en los PR de implementación,
 pendiente de integración y despliegue. La evidencia local no acredita producción.
 

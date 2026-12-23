@@ -1,8 +1,8 @@
 # Contrato HU-18 — Ataque básico (v1)
 
-- **Estado:** diseño de la Task [#409](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/409). Lo que dice «implementado» solo lo está cuando lo integran las Tasks [#410](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/410) (Combat) y [#411](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/411) (Web); hasta entonces todo lo de este documento es **diseño**.
-- **Historia:** [HU-18 #62](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/62) · **RF-18** · [EPIC-06 #6](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/6) · Team Alfa · módulo Jugar Online / Combat.
-- **Bloqueada por:** HU-17 ([#26](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/26), turno y cola) y HU-20 ([#64](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/64), Ataque contra Defensa), ambas cerradas.
+- **Estado:** diseño de la Task [#409](https://github.com/Dabji/Nexus-Battle-Management/issues/409). Lo que dice «implementado» solo lo está cuando lo integran las Tasks [#410](https://github.com/Dabji/Nexus-Battle-Management/issues/410) (Combat) y [#411](https://github.com/Dabji/Nexus-Battle-Management/issues/411) (Web); hasta entonces todo lo de este documento es **diseño**.
+- **Historia:** [HU-18 #62](https://github.com/Dabji/Nexus-Battle-Management/issues/62) · **RF-18** · [EPIC-06 #6](https://github.com/Dabji/Nexus-Battle-Management/issues/6) · Team Alfa · módulo Jugar Online / Combat.
+- **Bloqueada por:** HU-17 ([#26](https://github.com/Dabji/Nexus-Battle-Management/issues/26), turno y cola) y HU-20 ([#64](https://github.com/Dabji/Nexus-Battle-Management/issues/64), Ataque contra Defensa), ambas cerradas.
 - **Arquitectura aplicada, sin reabrirla:** [ADR-019](../adr/ADR-019-sprint-2-bounded-contexts.md) (Combat única autoridad), [ADR-020](../adr/ADR-020-realtime-combat.md) (`Accepted`: WebSocket, comandos con `commandId`, `seq`, persistir antes de difundir) y [ADR-021](../adr/ADR-021-combat-randomness-and-effect-table.md) (`Accepted`: aleatoriedad HU-24/HU-25). **No hay ADR nuevo:** ninguna decisión arquitectónica nueva; lo que sigue son decisiones técnicas de aplicación.
 - **Contrato del que parte:** [HU-17](hu-17-battle-turn-order-v1.md) (cola, `turnsCompleted`, `seq`, `resume`, `snapshot`) y [HU-13](hu-13-chat-v1.md) (mismo socket, mismas convenciones de `command.rejected`).
 - **Diagramas:** [secuencia](../diagrams/hu-18-sequence-basic-attack.puml), [actividades](../diagrams/hu-18-activity-basic-attack.puml) y [estados](../diagrams/hu-18-state-battle-health.puml).
@@ -18,7 +18,7 @@
 - cuando el ataque produce efecto, la **Vida** del objetivo se actualiza;
 - después de resolver el ataque, el **turno** del jugador finaliza.
 
-**Aclaración formal registrada:** el redondeo del daño es **`floor`** ([comentario en #62](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/62#issuecomment-5761290722), 2026-09-21). El documento oficial no lo definía; **no es un requisito original** de la HU.
+**Aclaración formal registrada:** el redondeo del daño es **`floor`** ([comentario en #62](https://github.com/Dabji/Nexus-Battle-Management/issues/62#issuecomment-5761290722), 2026-09-21). El documento oficial no lo definía; **no es un requisito original** de la HU.
 
 **Fuera de alcance (no se implementa ni se cierra aquí):** habilidades y épicas (HU-19), fuego amigo con excepciones (HU-12), fin de batalla, ganador, temporizadores y recompensas (HU-21), bloqueo de equipamiento (HU-29), cofres y créditos (HU-22/23/30).
 

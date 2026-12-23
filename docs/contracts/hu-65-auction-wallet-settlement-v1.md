@@ -1,7 +1,7 @@
 # Contrato HU-65 — Liquidación de subasta entre Auction y Wallet (v1)
 
-- **Estado:** Wallet implementó los holds de Auction en [PR #12](https://github.com/Nexus-Battle-VI/Nexus-Battle-Wallet/pull/12). Auction aún debe implementar el cliente y la orquestación durable de HU-65.2 / Task [#324](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/324).
-- **Historia:** [HU-65 #50](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/50) · Team Gama.
+- **Estado:** Wallet implementó los holds de Auction en [PR #12](https://github.com/Dabji/Nexus-Battle-Wallet/pull/12). Auction aún debe implementar el cliente y la orquestación durable de HU-65.2 / Task [#324](https://github.com/Dabji/Nexus-Battle-Management/issues/324).
+- **Historia:** [HU-65 #50](https://github.com/Dabji/Nexus-Battle-Management/issues/50) · Team Gama.
 - **Base arquitectónica:** [ADR-019](../adr/ADR-019-sprint-2-bounded-contexts.md), sin crear un ADR nuevo.
 - **Orden actual:** Wallet está desplegable antes de habilitar las llamadas de Auction; falta Auction y la validación integrada de #324.
 

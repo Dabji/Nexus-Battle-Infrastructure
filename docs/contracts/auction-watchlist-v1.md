@@ -2,7 +2,7 @@
 
 Estado: contrato propuesto para implementación y revisión en TASK 68.2; no declara despliegue ni aceptación de la HU.
 
-Refs Nexus-Battle-VI/Nexus-Battle-Management#53.
+Refs Dabji/Nexus-Battle-Management#53.
 
 ## Identidad y ownership
 

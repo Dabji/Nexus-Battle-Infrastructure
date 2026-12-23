@@ -1,7 +1,7 @@
 # Contrato HU-13 — Chat del lobby y de las salas de batalla (v1)
 
-- **Estado:** contrato del protocolo **implementado en Combat** por HU-13 ([Combat #27](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/27), abierto, sin integrar). Hasta que ese PR esté integrado en `develop` y desplegado, **lo descrito aquí es diseño, no capacidad desplegada**: `main` de Combat va por detrás de `develop` y el chat exige la migración `006` (`npm run migrate`; la `005` es la de HU-17). El trabajo se integró con HU-17 el 2026-09-21, y este contrato se alineó con lo que HU-17 implementó (ticket de un solo uso, latido, estado `IN_BATTLE`).
-- **Historia:** [HU-13 #22](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/22) · **RF-13** · [EPIC-06 #6](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/6) · Team Alfa.
+- **Estado:** contrato del protocolo **implementado en Combat** por HU-13 ([Combat #27](https://github.com/Dabji/Nexus-Battle-Combat/pull/27), abierto, sin integrar). Hasta que ese PR esté integrado en `develop` y desplegado, **lo descrito aquí es diseño, no capacidad desplegada**: `main` de Combat va por detrás de `develop` y el chat exige la migración `006` (`npm run migrate`; la `005` es la de HU-17). El trabajo se integró con HU-17 el 2026-09-21, y este contrato se alineó con lo que HU-17 implementó (ticket de un solo uso, latido, estado `IN_BATTLE`).
+- **Historia:** [HU-13 #22](https://github.com/Dabji/Nexus-Battle-Management/issues/22) · **RF-13** · [EPIC-06 #6](https://github.com/Dabji/Nexus-Battle-Management/issues/6) · Team Alfa.
 - **Arquitectura aplicada, sin reabrirla:** [ADR-019](../adr/ADR-019-sprint-2-bounded-contexts.md) (Combat posee los mensajes de chat), [ADR-020](../adr/ADR-020-realtime-combat.md) (`Accepted`: WebSocket nativo, `commandId`, `seq`, mensajes entrantes de hasta 16 KiB, una sola réplica). **No hay ADR nuevo.** Detalle de implementación, trazabilidad a pruebas y evidencia: `docs/hu-13-chat.md` en Nexus-Battle-Combat.
 
 ## 1. Contextos
@@ -101,7 +101,7 @@ El texto es de una línea: los caracteres de control (incluido el salto de líne
 
 ## 6. Persistencia y retención
 
-Combat guarda los mensajes (colecciones `chat-messages` y `chat-channels`, migración aditiva `006`; `battle-rooms` no se toca). Cada mensaje caduca a los `CHAT_RETENTION_HOURS` (índice TTL). **Persistir mensajes asociados a un `sub` crea una categoría de dato que [EN-011](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197) no clasificó**: su pendiente P2 pregunta si el chat entra en la exportación y en la eliminación de cuenta (HU-43). HU-13 **no lo resuelve**; decisión del PO pendiente.
+Combat guarda los mensajes (colecciones `chat-messages` y `chat-channels`, migración aditiva `006`; `battle-rooms` no se toca). Cada mensaje caduca a los `CHAT_RETENTION_HOURS` (índice TTL). **Persistir mensajes asociados a un `sub` crea una categoría de dato que [EN-011](https://github.com/Dabji/Nexus-Battle-Management/issues/197) no clasificó**: su pendiente P2 pregunta si el chat entra en la exportación y en la eliminación de cuenta (HU-43). HU-13 **no lo resuelve**; decisión del PO pendiente.
 
 ## 7. Integración con HU-17 (Infrastructure #116, Combat #26)
 

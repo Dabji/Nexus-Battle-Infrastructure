@@ -6,10 +6,10 @@
 
 | Elemento | Referencia |
 | --- | --- |
-| Historia | [HU-74 #59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/59) — Generación de reporte de misión (`RF-74`) |
-| Épica | [EPIC-08 #8](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8) — Misiones |
-| Task de diseño | [HU-74.1 #379](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/379) |
-| Tasks que usan este diseño | [HU-74.2 #380](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/380) implementación, [HU-74.3 #381](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/381) consulta en Web y [HU-74.4 #382](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/382) pruebas |
+| Historia | [HU-74 #59](https://github.com/Dabji/Nexus-Battle-Management/issues/59) — Generación de reporte de misión (`RF-74`) |
+| Épica | [EPIC-08 #8](https://github.com/Dabji/Nexus-Battle-Management/issues/8) — Misiones |
+| Task de diseño | [HU-74.1 #379](https://github.com/Dabji/Nexus-Battle-Management/issues/379) |
+| Tasks que usan este diseño | [HU-74.2 #380](https://github.com/Dabji/Nexus-Battle-Management/issues/380) implementación, [HU-74.3 #381](https://github.com/Dabji/Nexus-Battle-Management/issues/381) consulta en Web y [HU-74.4 #382](https://github.com/Dabji/Nexus-Battle-Management/issues/382) pruebas |
 | Contrato | [hu-74-mission-report-v1.md](../contracts/hu-74-mission-report-v1.md) y [fixtures](../contracts/hu-74-mission-report-fixtures-v1.json) |
 | Diagramas | [casos de uso](../diagrams/hu-74-use-case.puml), [actividad](../diagrams/hu-74-activity.puml), [secuencia](../diagrams/hu-74-sequence.puml) y [dominio](../diagrams/hu-74-domain.puml) |
 | Fuente funcional | Documento del curso, §7.8.8 (reporte e historial) |

@@ -1,13 +1,13 @@
 # ADR-021 — Aleatoriedad de Combat y mapeo uniforme a la tabla de efectos
 
-- **Estado:** Accepted — aceptación explícita registrada por José David Mora Patiño, responsable solicitante de esta decisión, en [Infrastructure PR #114](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/114#issuecomment-5753612006); ver [Evidencia](#evidencia)
+- **Estado:** Accepted — aceptación explícita registrada por José David Mora Patiño, responsable solicitante de esta decisión, en [Infrastructure PR #114](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/114#issuecomment-5753612006); ver [Evidencia](#evidencia)
 - **Fecha:** 2026-09-20
 - **Decide:** Arquitectura, con validación de Product Owners y Scrum Masters cuando corresponda
-- **Relacionado:** [ADR-001](ADR-001-repository-strategy.md), [ADR-019](ADR-019-sprint-2-bounded-contexts.md), [ADR-020](ADR-020-realtime-combat.md), [HU-24 #71](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/71), [HU-25 #72](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/72), [HU-26 #73](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/73), [EPIC-06 #6](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/6)
+- **Relacionado:** [ADR-001](ADR-001-repository-strategy.md), [ADR-019](ADR-019-sprint-2-bounded-contexts.md), [ADR-020](ADR-020-realtime-combat.md), [HU-24 #71](https://github.com/Dabji/Nexus-Battle-Management/issues/71), [HU-25 #72](https://github.com/Dabji/Nexus-Battle-Management/issues/72), [HU-26 #73](https://github.com/Dabji/Nexus-Battle-Management/issues/73), [EPIC-06 #6](https://github.com/Dabji/Nexus-Battle-Management/issues/6)
 
 ## Estado
 
-**Accepted.** La decisión funcional ya estaba implementada y aceptada en los cierres de [HU-24](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/71), [HU-25](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/72) y [HU-26](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/73). Su aceptación arquitectónica queda registrada explícitamente por **José David Mora Patiño**, responsable solicitante de esta decisión, en [Infrastructure PR #114](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/114#issuecomment-5753612006).
+**Accepted.** La decisión funcional ya estaba implementada y aceptada en los cierres de [HU-24](https://github.com/Dabji/Nexus-Battle-Management/issues/71), [HU-25](https://github.com/Dabji/Nexus-Battle-Management/issues/72) y [HU-26](https://github.com/Dabji/Nexus-Battle-Management/issues/73). Su aceptación arquitectónica queda registrada explícitamente por **José David Mora Patiño**, responsable solicitante de esta decisión, en [Infrastructure PR #114](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/114#issuecomment-5753612006).
 
 La aceptación cubre la decisión «MT19937 → Box-Müller → variable normal intermedia → CDF → índice uniforme 1..8000 → tabla HU-25», la semilla de referencia **3.000.000**, el ownership de Combat y los límites/pedientes declarados en este ADR. No convierte en implementadas las evoluciones runtime que el documento marca como pendientes.
 
@@ -30,7 +30,7 @@ El texto de HU-24 habla de una distribución **normal** para un valor en `1..800
 - En HU-25, «4800 filas de 8000» significa 60 %. Eso solo es cierto si **cada fila tiene la misma probabilidad, 1/8000**.
 - Una normal sobre `1..8000` da más probabilidad a las filas centrales que a las extremas: las filas no pesan lo mismo.
 
-El estudio de HU-26 lo midió: una zona configurada con el 60 % de las filas (`1..4800`, «causar daño») recibía **≈ 72,6 %** de las ocurrencias al usar directamente una normal como índice ([#363](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/363)). Con la normal centrada en 4000,5 y desviación ≈ 1333, la probabilidad de caer en `1..4800` es Φ((4800,5 − 4000,5) / 1333) ≈ Φ(0,60) ≈ 72,6 %, no 60 %.
+El estudio de HU-26 lo midió: una zona configurada con el 60 % de las filas (`1..4800`, «causar daño») recibía **≈ 72,6 %** de las ocurrencias al usar directamente una normal como índice ([#363](https://github.com/Dabji/Nexus-Battle-Management/issues/363)). Con la normal centrada en 4000,5 y desviación ≈ 1333, la probabilidad de caer en `1..4800` es Φ((4800,5 − 4000,5) / 1333) ≈ Φ(0,60) ≈ 72,6 %, no 60 %.
 
 ## Decisión
 
@@ -39,7 +39,7 @@ El estudio de HU-26 lo midió: una zona configurada con el 60 % de las filas (`1
 | Concepto | Distribución | Para qué sirve |
 | --- | --- | --- |
 | Variable intermedia `Z` (salida de Box-Müller en Combat) | Normal estándar, `Z ~ N(0,1)` | Cumple el requisito de MT19937 + Box-Müller y es la entrada de la CDF `Φ` |
-| Representación normal escalada de la variable (estudio HU-26) | Normal con media ≈ 4000 y desviación ≈ 1333, sobre el rango del índice | Es sobre la que trabajó el estudio estadístico aceptado de HU-26 ([#363](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/363), [#364](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/364)) para seleccionar la semilla |
+| Representación normal escalada de la variable (estudio HU-26) | Normal con media ≈ 4000 y desviación ≈ 1333, sobre el rango del índice | Es sobre la que trabajó el estudio estadístico aceptado de HU-26 ([#363](https://github.com/Dabji/Nexus-Battle-Management/issues/363), [#364](https://github.com/Dabji/Nexus-Battle-Management/issues/364)) para seleccionar la semilla |
 | Índice `RandomIndex` | **Uniforme** discreta sobre `1..8000` | Selecciona una fila de la tabla de HU-25; cada fila pesa `1/8000` |
 
 Esta separación es una **decisión arquitectónica consciente**, no un detalle de implementación: es lo que permite que HU-24 (normal), HU-25 (filas como probabilidad) y HU-26 (estudio estadístico aceptado sobre la representación normal escalada) sean ciertas a la vez.
@@ -126,13 +126,13 @@ Esta semántica es **local** a `CRITICAL_CHANCE` y a la tabla de HU-25. **No red
 
 **`SEMILLA_SELECCIONADA = 3.000.000`** es la semilla seleccionada y ratificada por HU-26.
 
-- **Estudio aceptado** ([#362](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/362), [#363](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/363), [#364](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/364)): 11 candidatas; 100 000 observaciones por candidata; MT19937 + Box-Müller; media, desviación estándar, asimetría, exceso de curtosis, Kolmogorov-Smirnov, Ljung-Box (lags 10, 20, 30, 40 y 50) y gráfico Q-Q.
+- **Estudio aceptado** ([#362](https://github.com/Dabji/Nexus-Battle-Management/issues/362), [#363](https://github.com/Dabji/Nexus-Battle-Management/issues/363), [#364](https://github.com/Dabji/Nexus-Battle-Management/issues/364)): 11 candidatas; 100 000 observaciones por candidata; MT19937 + Box-Müller; media, desviación estándar, asimetría, exceso de curtosis, Kolmogorov-Smirnov, Ljung-Box (lags 10, 20, 30, 40 y 50) y gráfico Q-Q.
 - **Criterio experimental documentado:** α = 0,05; se conservan las candidatas con KS *p* > 0,05 y mínimo de Ljung-Box *p* > 0,05, y entre ellas se elige la de menor KS *D*. Son decisiones experimentales del estudio, no requisitos funcionales.
 - **Resultado registrado para 3.000.000** (aprox., según #363/#364): media 4000,909071; desviación 1312,287244; asimetría 0,001692; exceso de curtosis −0,179680; KS *D* 0,001678; KS *p* 0,940408; mínimo Ljung-Box *p* 0,565086; Q-Q alineado con la referencia.
 - **Escala de esas cifras:** son las del estudio, expresadas sobre la variable normal escalada al rango del índice (media ≈ 4000, desviación ≈ 1333), no sobre la `Z ~ N(0,1)` (media 0, desviación 1) que genera hoy la implementación TypeScript. No son comparables en valor absoluto con las de `Z`.
 - **Alcance de la evidencia:** el estudio aceptado valida el comportamiento normal del procedimiento y selecciona la semilla `3.000.000`, pero **no constituye una prueba de paridad numérica exacta** entre las muestras históricas del cuaderno y la secuencia `Z ~ N(0,1)` de la implementación TypeScript actual. HU-26 se acepta como estudio de selección y validación, no como verificación de la `Z` productiva.
 
-> Se realizó posteriormente una re-ejecución exploratoria que no fue adoptada ni integrada y, por tanto, no sustituye la selección vigente de HU-26 ([Combat #19](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/19), cerrado sin merge).
+> Se realizó posteriormente una re-ejecución exploratoria que no fue adoptada ni integrada y, por tanto, no sustituye la selección vigente de HU-26 ([Combat #19](https://github.com/Dabji/Nexus-Battle-Combat/pull/19), cerrado sin merge).
 
 ### Qué significa y qué no significa la semilla 3.000.000
 
@@ -209,20 +209,20 @@ Son evolución posterior del motor o de las historias consumidoras, **no incumpl
 
 **Decisión y cierres (Management):**
 
-- [HU-24 #71](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/71), [HU-25 #72](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/72) y [HU-26 #73](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/73): cerradas, con la decisión «normal intermedia → CDF → índice uniforme 1..8000 → tabla HU-25» en sus comentarios de cierre.
-- [#362](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/362), [#363](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/363) y [#364](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/364): estudio de semillas y selección de 3.000.000 (cuaderno de Colab enlazado en ellas).
+- [HU-24 #71](https://github.com/Dabji/Nexus-Battle-Management/issues/71), [HU-25 #72](https://github.com/Dabji/Nexus-Battle-Management/issues/72) y [HU-26 #73](https://github.com/Dabji/Nexus-Battle-Management/issues/73): cerradas, con la decisión «normal intermedia → CDF → índice uniforme 1..8000 → tabla HU-25» en sus comentarios de cierre.
+- [#362](https://github.com/Dabji/Nexus-Battle-Management/issues/362), [#363](https://github.com/Dabji/Nexus-Battle-Management/issues/363) y [#364](https://github.com/Dabji/Nexus-Battle-Management/issues/364): estudio de semillas y selección de 3.000.000 (cuaderno de Colab enlazado en ellas).
 
 **Implementación integrada en `develop` (Combat):**
 
-- [#14](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/14) motor pseudoaleatorio (HU-24) y [#15](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/15) separación de la secuencia normal y la de índices.
-- [#16](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/16) y [#17](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/17) tabla de efectos (HU-25).
-- [#22](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/22) integración del héroe equipado con Player-Inventory y [#23](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/23) aplicación de `CRITICAL_CHANCE` a la tabla.
-- Documentación de Combat: [hu-24-randomness-engine.md](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/blob/develop/docs/hu-24-randomness-engine.md) y [hu-25-effect-control-table.md](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/blob/develop/docs/hu-25-effect-control-table.md).
+- [#14](https://github.com/Dabji/Nexus-Battle-Combat/pull/14) motor pseudoaleatorio (HU-24) y [#15](https://github.com/Dabji/Nexus-Battle-Combat/pull/15) separación de la secuencia normal y la de índices.
+- [#16](https://github.com/Dabji/Nexus-Battle-Combat/pull/16) y [#17](https://github.com/Dabji/Nexus-Battle-Combat/pull/17) tabla de efectos (HU-25).
+- [#22](https://github.com/Dabji/Nexus-Battle-Combat/pull/22) integración del héroe equipado con Player-Inventory y [#23](https://github.com/Dabji/Nexus-Battle-Combat/pull/23) aplicación de `CRITICAL_CHANCE` a la tabla.
+- Documentación de Combat: [hu-24-randomness-engine.md](https://github.com/Dabji/Nexus-Battle-Combat/blob/develop/docs/hu-24-randomness-engine.md) y [hu-25-effect-control-table.md](https://github.com/Dabji/Nexus-Battle-Combat/blob/develop/docs/hu-25-effect-control-table.md).
 
-**Integración (Player-Inventory):** [#35](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/35) expone `activeEffects` a Combat.
+**Integración (Player-Inventory):** [#35](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/35) expone `activeEffects` a Combat.
 
-**No integrado y sin valor de fuente de verdad:** [Combat #19](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/19), re-ejecución exploratoria cerrada sin merge.
+**No integrado y sin valor de fuente de verdad:** [Combat #19](https://github.com/Dabji/Nexus-Battle-Combat/pull/19), re-ejecución exploratoria cerrada sin merge.
 
 **Diagrama:** [combat-randomness.puml](../diagrams/combat-randomness.puml).
 
-**Aceptación de este ADR:** registrada explícitamente por **José David Mora Patiño**, responsable solicitante de la decisión, en [Infrastructure PR #114 — comentario de validación y aceptación](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/114#issuecomment-5753612006). La aceptación confirma la lectura «variable normal / índice uniforme», la semilla de referencia 3.000.000 y el resto de la decisión documentada, manteniendo como pendientes únicamente las evoluciones runtime declaradas en este ADR. Si el gobierno del proyecto requiere posteriormente una validación complementaria de otro rol, deberá anexarse aquí como evidencia adicional.
+**Aceptación de este ADR:** registrada explícitamente por **José David Mora Patiño**, responsable solicitante de la decisión, en [Infrastructure PR #114 — comentario de validación y aceptación](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/114#issuecomment-5753612006). La aceptación confirma la lectura «variable normal / índice uniforme», la semilla de referencia 3.000.000 y el resto de la decisión documentada, manteniendo como pendientes únicamente las evoluciones runtime declaradas en este ADR. Si el gobierno del proyecto requiere posteriormente una validación complementaria de otro rol, deberá anexarse aquí como evidencia adicional.

@@ -1,6 +1,6 @@
 # Aceptación manual de HU-23 con dos sesiones reales
 
-Complementa la validación automatizada de la Task [#437](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/437):
+Complementa la validación automatizada de la Task [#437](https://github.com/Dabji/Nexus-Battle-Management/issues/437):
 
 - Wallet, `test/db/postgres-stake-repository.spec.ts` y `test/integration/wallet-stakes-http.spec.ts`:
   reserva, liberación y liquidación contra **PostgreSQL real** y HTTP real con firma HMAC.
@@ -10,7 +10,7 @@ Complementa la validación automatizada de la Task [#437](https://github.com/Nex
   [`docs/hu-23-validacion-cruzada.md`](../hu-23-validacion-cruzada.md) (plan B de la Task #437).
 
 Este procedimiento cubre ese hueco con dos navegadores y **saldo real en Wallet**. Contrato:
-[`hu-23-battle-stake-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-23-battle-stake-v1.md).
+[`hu-23-battle-stake-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-23-battle-stake-v1.md).
 
 **No es una automatización de navegador.** Es un procedimiento reproducible con evidencia documentada.
 
@@ -30,8 +30,8 @@ Este procedimiento cubre ese hueco con dos navegadores y **saldo real en Wallet*
 `apply`:
 
 ```bash
-docker images --digests ghcr.io/nexus-battle-vi/nexus-battle-wallet
-docker images --digests ghcr.io/nexus-battle-vi/nexus-battle-combat
+docker images --digests ghcr.io/dabji/nexus-battle-wallet
+docker images --digests ghcr.io/dabji/nexus-battle-combat
 # y, en el nodo app (por SSM):
 docker ps --format '{{.Image}} {{.Status}}' | grep -E 'wallet|combat'
 ```

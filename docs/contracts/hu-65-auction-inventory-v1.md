@@ -1,7 +1,7 @@
 # Contrato HU-65 — Auction ↔ Player-Inventory para productos comprometidos (v1)
 
-- **Estado:** contrato canónico para HU-65.4 / Task [#326](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/326). No implementa servicios.
-- **Historia:** [HU-65 #50](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/50) · Team Gama.
+- **Estado:** contrato canónico para HU-65.4 / Task [#326](https://github.com/Dabji/Nexus-Battle-Management/issues/326). No implementa servicios.
+- **Historia:** [HU-65 #50](https://github.com/Dabji/Nexus-Battle-Management/issues/50) · Team Gama.
 - **Referencias:** [Auction–Wallet](hu-65-auction-wallet-settlement-v1.md), ADR-005 y ADR-019.
 
 ## Alcance y ownership

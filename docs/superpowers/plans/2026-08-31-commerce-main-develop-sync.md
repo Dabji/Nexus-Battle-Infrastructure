@@ -59,7 +59,7 @@ Expected: all application suites pass; Testcontainers applies the wishlist migra
 - [ ] **Step 1: Create the integration PR**
 
 ```powershell
-gh pr create -R Nexus-Battle-VI/Nexus-Battle-Commerce --base main --head develop --title "feat(commerce): integrar HU-56 en main" --body "## Resumen`n- Integra lista de deseos y marca de adquirido de HU-56.`n- Incluye persistencia PostgreSQL y migración 002-wishlist.`n`n## Validación`n- formato, lint, tipos, build y Jest`n- suite PostgreSQL/Testcontainers`n- construcción Docker local`n`nDespués del merge, develop se reflejará al SHA final de main."
+gh pr create -R Dabji/Nexus-Battle-Commerce --base main --head develop --title "feat(commerce): integrar HU-56 en main" --body "## Resumen`n- Integra lista de deseos y marca de adquirido de HU-56.`n- Incluye persistencia PostgreSQL y migración 002-wishlist.`n`n## Validación`n- formato, lint, tipos, build y Jest`n- suite PostgreSQL/Testcontainers`n- construcción Docker local`n`nDespués del merge, develop se reflejará al SHA final de main."
 ```
 
 Expected: a new PR URL targeting `main`.
@@ -67,9 +67,9 @@ Expected: a new PR URL targeting `main`.
 - [ ] **Step 2: Wait for checks and required human review**
 
 ```powershell
-$pr = gh pr list -R Nexus-Battle-VI/Nexus-Battle-Commerce --base main --head develop --state open --json number --jq '.[0].number'
-gh pr checks -R Nexus-Battle-VI/Nexus-Battle-Commerce $pr --watch
-gh pr view -R Nexus-Battle-VI/Nexus-Battle-Commerce $pr --json reviewDecision,mergeStateStatus,statusCheckRollup
+$pr = gh pr list -R Dabji/Nexus-Battle-Commerce --base main --head develop --state open --json number --jq '.[0].number'
+gh pr checks -R Dabji/Nexus-Battle-Commerce $pr --watch
+gh pr view -R Dabji/Nexus-Battle-Commerce $pr --json reviewDecision,mergeStateStatus,statusCheckRollup
 ```
 
 Expected: successful checks and `APPROVED`. Pause if the required reviewer has not approved.
@@ -77,12 +77,12 @@ Expected: successful checks and `APPROVED`. Pause if the required reviewer has n
 - [ ] **Step 3: Squash-merge and verify GHCR publication**
 
 ```powershell
-gh pr merge -R Nexus-Battle-VI/Nexus-Battle-Commerce $pr --squash --delete-branch=false
+gh pr merge -R Dabji/Nexus-Battle-Commerce $pr --squash --delete-branch=false
 git fetch origin --prune
 $mainSha = git rev-parse origin/main
-$runId = gh run list -R Nexus-Battle-VI/Nexus-Battle-Commerce --commit $mainSha --workflow CI --limit 1 --json databaseId --jq '.[0].databaseId'
-gh run watch -R Nexus-Battle-VI/Nexus-Battle-Commerce $runId --exit-status
-$publish = gh run view -R Nexus-Battle-VI/Nexus-Battle-Commerce $runId --json jobs --jq '.jobs[] | select(.name == "Publicar imagen en GHCR") | .conclusion'
+$runId = gh run list -R Dabji/Nexus-Battle-Commerce --commit $mainSha --workflow CI --limit 1 --json databaseId --jq '.[0].databaseId'
+gh run watch -R Dabji/Nexus-Battle-Commerce $runId --exit-status
+$publish = gh run view -R Dabji/Nexus-Battle-Commerce $runId --json jobs --jq '.jobs[] | select(.name == "Publicar imagen en GHCR") | .conclusion'
 if ($publish -ne 'success') { throw 'GHCR publication did not succeed' }
 ```
 
@@ -96,7 +96,7 @@ Expected: merged PR and successful publication job.
 - [ ] **Step 1: Run the guarded mirror operation**
 
 ```powershell
-$repo = 'Nexus-Battle-VI/Nexus-Battle-Commerce'
+$repo = 'Dabji/Nexus-Battle-Commerce'
 $rulesetId = 21879163
 $archive = 'archive/develop-before-sync-2026-08-31'
 git fetch origin --prune

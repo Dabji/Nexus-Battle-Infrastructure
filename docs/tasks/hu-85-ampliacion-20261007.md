@@ -1,7 +1,7 @@
 # Ampliación de HU-85 cerrada — borrador trazable
 
 Estado: redacción preparada, **sin publicar issues/comentarios ni cambiar asignaciones**.
-Refs Nexus-Battle-VI/Nexus-Battle-Management#470; cierre previo conservado.
+Refs Dabji/Nexus-Battle-Management#470; cierre previo conservado.
 
 Problema: el torneo publicado opera con parejas y preparación/inicio manuales. El usuario necesita ocho cupos en SOLO/DUO/TRIO, una convocatoria individual por justa y avance verificable, incluso por ausencia, mientras puede entender el recorrido en árboles conectados.
 
