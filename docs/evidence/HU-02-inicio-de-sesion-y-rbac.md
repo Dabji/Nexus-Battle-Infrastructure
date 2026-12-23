@@ -1,6 +1,6 @@
 # HU-02 — Evidencia de inicio de sesión y verificación de rol
 
-- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#11](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/11)
+- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#11](https://github.com/Dabji/Nexus-Battle-Management/issues/11)
 - **Fecha de la verificación:** 2026-08-30
 - **Entorno:** `https://nexus.simuladorupbbga.app` (producción)
 - **Método:** ejecutado contra el sistema desplegado, con una persona delante. No se dan por buenos los resultados de la suite: la suite verde no encontró tres de los fallos que sí encontró usar el producto.

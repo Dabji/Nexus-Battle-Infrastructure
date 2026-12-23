@@ -1,7 +1,7 @@
 # HU-30 — Evidencia de la implementación del drop de piezas equipadas por derrota en Versus
 
-- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#77](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/77)
-- **Tasks:** [#534](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/534) (contrato) · [#535](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/535) (Combat) · [#536](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/536) (Player-Inventory) · [#537](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/537) (Notifications + Web) · [#538](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/538) (E2E + evidencia)
+- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#77](https://github.com/Dabji/Nexus-Battle-Management/issues/77)
+- **Tasks:** [#534](https://github.com/Dabji/Nexus-Battle-Management/issues/534) (contrato) · [#535](https://github.com/Dabji/Nexus-Battle-Management/issues/535) (Combat) · [#536](https://github.com/Dabji/Nexus-Battle-Management/issues/536) (Player-Inventory) · [#537](https://github.com/Dabji/Nexus-Battle-Management/issues/537) (Notifications + Web) · [#538](https://github.com/Dabji/Nexus-Battle-Management/issues/538) (E2E + evidencia)
 - **Fecha de esta revisión:** 2026-10-01
 - **Requisito trazado:** HU-30, §6.1.3 del SRS (tablas 8–19, tasas de caída)
 - **Bounded context:** Combat (resolución y liquidación diferida) · Player-Inventory (ownership, loadout, transferencia) · Notifications (avisos) · Catalog (tasa canónica) · Web (presentación)
@@ -17,11 +17,11 @@ Notifications) vive en el mismo PR de Combat, en 5 escenarios, **3 corridas cons
 | Pieza | Repositorio / PR | SHA | Estado |
 | --- | --- | --- | --- |
 | Contrato `hu-30-versus-drop-v1` + esta evidencia | Infrastructure (esta rama, `docs/hu-30-drop-contract-and-evidence`) | — | **Abierta, sin mergear** |
-| Tasa de caída canónica (`dropChanceBasisPoints`) + operación administrativa para productos existentes | Catalog [#69](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/69) | `9b7b2fc6d2f7b13a09465e9b50058bfa18a123ee` | **Abierto, sin mergear** |
-| Resolución del drop (RNG, selección, liquidación diferida), reconciliador, E2E real | Combat [#66](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/66) | `1c474f39af3c4e3ceb299486673dcc1f9b18d1f9` | **Abierto, sin mergear** |
-| Identidad por unidad, transferencia atómica idempotente | Player-Inventory [#71](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/71) | `0e817e7adcb1a6e924a7633c096d0d50f42a4917` | **Abierto, sin mergear** |
-| Notificación de ganador/perdedor | Notifications [#44](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/44) | `569954613a060232a317ce2181e905f1b24dcd51` | **Abierto, sin mergear** |
-| Presentación en Mi Inventario / novedades | Web [#195](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/195) | `98e32c4fc9e9ba6f5f60a7ddab83f0d61e40af41` | **Abierto, sin mergear** |
+| Tasa de caída canónica (`dropChanceBasisPoints`) + operación administrativa para productos existentes | Catalog [#69](https://github.com/Dabji/Nexus-Battle-Catalog/pull/69) | `9b7b2fc6d2f7b13a09465e9b50058bfa18a123ee` | **Abierto, sin mergear** |
+| Resolución del drop (RNG, selección, liquidación diferida), reconciliador, E2E real | Combat [#66](https://github.com/Dabji/Nexus-Battle-Combat/pull/66) | `1c474f39af3c4e3ceb299486673dcc1f9b18d1f9` | **Abierto, sin mergear** |
+| Identidad por unidad, transferencia atómica idempotente | Player-Inventory [#71](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/71) | `0e817e7adcb1a6e924a7633c096d0d50f42a4917` | **Abierto, sin mergear** |
+| Notificación de ganador/perdedor | Notifications [#44](https://github.com/Dabji/Nexus-Battle-Notifications/pull/44) | `569954613a060232a317ce2181e905f1b24dcd51` | **Abierto, sin mergear** |
+| Presentación en Mi Inventario / novedades | Web [#195](https://github.com/Dabji/Nexus-Battle-Web/pull/195) | `98e32c4fc9e9ba6f5f60a7ddab83f0d61e40af41` | **Abierto, sin mergear** |
 
 **Este documento no declara la HU aceptada.** La aceptación de `#77` requiere que los cinco PRs se
 mergeen y la decisión explícita del equipo/PO (ver «Pendientes reales»).
@@ -236,11 +236,11 @@ verificable localmente al 2026-10-01 (sin repositorio/servicio Tournament, `ADR-
 
 ## 19. Pull Requests
 
-- Catalog: [#69](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/69)
-- Combat: [#66](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/66)
-- Player-Inventory: [#71](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/71)
-- Notifications: [#44](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/44)
-- Web: [#195](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/195)
+- Catalog: [#69](https://github.com/Dabji/Nexus-Battle-Catalog/pull/69)
+- Combat: [#66](https://github.com/Dabji/Nexus-Battle-Combat/pull/66)
+- Player-Inventory: [#71](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/71)
+- Notifications: [#44](https://github.com/Dabji/Nexus-Battle-Notifications/pull/44)
+- Web: [#195](https://github.com/Dabji/Nexus-Battle-Web/pull/195)
 
 Ninguno mergeado. Ninguno con `Closes`; todos referencian `#77` y su Task correspondiente con `Refs`.
 

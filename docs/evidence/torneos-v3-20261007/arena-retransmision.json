@@ -5,15 +5,15 @@
   "sources": {
     "web": {
       "testedSha": "04276096a3f09218554f75ad73789ff293ad56c3",
-      "pr": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/228"
+      "pr": "https://github.com/Dabji/Nexus-Battle-Web/pull/228"
     },
     "tournament": {
       "testedSha": "ce3d71bdad3a4917a3c51be4cd45d7d5d900c5b3",
-      "pr": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Tournament/pull/12"
+      "pr": "https://github.com/Dabji/Nexus-Battle-Tournament/pull/12"
     },
     "combat": {
       "sha": "00764585d24cc973fdd24768e8d2503b4cc04b90",
-      "pr": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/86"
+      "pr": "https://github.com/Dabji/Nexus-Battle-Combat/pull/86"
     }
   },
   "localValidation": {

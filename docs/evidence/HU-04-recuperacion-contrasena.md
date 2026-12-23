@@ -1,6 +1,6 @@
 # HU-04 — Matriz de trazabilidad y verificación local
 
-- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#13](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/13)
+- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#13](https://github.com/Dabji/Nexus-Battle-Management/issues/13)
 - **Diseño:** [HU-04 — Diseño de recuperación de contraseña](../architecture/hu-04-recuperacion-contrasena.md)
 - **Fecha de la verificación:** 2026-08-31
 - **Ambiente:** local — `PERSISTENCE_DRIVER=memory`, `AUTHENTICATION_DRIVER=fake` (Account); `EMAIL_DRIVER=smtp` con un proveedor SMTP real (Notifications)
