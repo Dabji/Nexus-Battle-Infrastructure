@@ -1,7 +1,7 @@
 # Contrato HU-12 — Prevención de daño entre aliados (v1)
 
 - **Estado:** cierre formal de una validación que HU-18 y HU-19 ya implementaron y dejaron documentada como «HU-12, abierta». Este contrato no introduce mensajes nuevos ni cambia el comportamiento observable: traza cada restricción de HU-12 contra el código y las pruebas que ya existen, cubre el hueco de pruebas que faltaba (3 contra 3) y decide, con motivo, qué queda fuera.
-- **Historia:** [HU-12 #21](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/21) · **RF-12** · [EPIC-06 #6](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/6) · Team Alfa · módulo Jugar Online / Combat.
+- **Historia:** [HU-12 #21](https://github.com/Dabji/Nexus-Battle-Management/issues/21) · **RF-12** · [EPIC-06 #6](https://github.com/Dabji/Nexus-Battle-Management/issues/6) · Team Alfa · módulo Jugar Online / Combat.
 - **Bloqueada por:** HU-14 (#23, crear sala de batalla), HU-17 (#26, orden de turnos) y HU-20 (#64, Ataque vs. Defensa), las tres cerradas.
 - **Contratos de los que parte:** [HU-18](hu-18-basic-attack-v1.md) (§3, tabla de rechazos, `SAME_TEAM_TARGET`) y [HU-19](hu-19-skills-v1.md) (§3, misma tabla, reutilizada). Ambos citan a HU-12 explícitamente como la historia que cierra esta validación.
 

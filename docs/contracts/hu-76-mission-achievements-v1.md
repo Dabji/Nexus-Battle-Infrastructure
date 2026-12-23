@@ -2,7 +2,7 @@
 
 **Estado:** conceptual. **No implementado.** El catálogo es **de ejemplo**: ningún logro está otorgado en producción. Este archivo no autoriza a marcar [service-catalog.md](service-catalog.md) como si las operaciones existieran.
 
-Trazabilidad: [HU-76 #61](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/61) y [TASK HU-76.1 #387](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/387). Diseño: [hu-76-logros-misiones.md](../architecture/hu-76-logros-misiones.md). Escenarios: [hu-76-mission-achievements-fixtures-v1.json](hu-76-mission-achievements-fixtures-v1.json).
+Trazabilidad: [HU-76 #61](https://github.com/Dabji/Nexus-Battle-Management/issues/61) y [TASK HU-76.1 #387](https://github.com/Dabji/Nexus-Battle-Management/issues/387). Diseño: [hu-76-logros-misiones.md](../architecture/hu-76-logros-misiones.md). Escenarios: [hu-76-mission-achievements-fixtures-v1.json](hu-76-mission-achievements-fixtures-v1.json).
 
 ## Vocabulario
 

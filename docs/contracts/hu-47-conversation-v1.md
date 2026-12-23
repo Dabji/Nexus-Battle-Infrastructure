@@ -1,8 +1,8 @@
 # Contrato HU-47 — Consulta, intención y respuesta del chatbot (v1)
 
 - **Estado:** contrato de TASK HU-47.1. Lo implementa `Nexus-Battle-Chatbot` en TASK HU-47.2.
-- **Historia:** [HU-47 #66](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/66) · **Tasks:** [#530](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/530), [#531](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/531) · Team Alfa.
-- **Arquitectura aplicada, sin reabrirla:** [ADR-022](../adr/ADR-022-sprint-3-bounded-contexts.md) y [EN-025 #204](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/204). El motor es el clasificador propio ya decidido. Esta historia no impone otra técnica.
+- **Historia:** [HU-47 #66](https://github.com/Dabji/Nexus-Battle-Management/issues/66) · **Tasks:** [#530](https://github.com/Dabji/Nexus-Battle-Management/issues/530), [#531](https://github.com/Dabji/Nexus-Battle-Management/issues/531) · Team Alfa.
+- **Arquitectura aplicada, sin reabrirla:** [ADR-022](../adr/ADR-022-sprint-3-bounded-contexts.md) y [EN-025 #204](https://github.com/Dabji/Nexus-Battle-Management/issues/204). El motor es el clasificador propio ya decidido. Esta historia no impone otra técnica.
 - **Diccionario:** [hu-53-knowledge-base-v1](hu-53-knowledge-base-v1.md). Esta consulta lo lee. No lo administra.
 
 ## 1. Quién llama

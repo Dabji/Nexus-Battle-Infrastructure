@@ -57,7 +57,7 @@ services:
     restart: unless-stopped
 
   web:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-web:latest
+    image: ghcr.io/dabji/nexus-battle-web:latest
     mem_limit: 48m
     pids_limit: 64
     restart: unless-stopped
@@ -66,7 +66,7 @@ services:
   # Servicios
   # ---------------------------------------------------------------------
   account:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-account:latest
+    image: ghcr.io/dabji/nexus-battle-account:latest
     mem_limit: 160m
     pids_limit: 128
     environment:
@@ -95,6 +95,10 @@ services:
       # abierta: el guard interno responde 503 en lugar de dejar pasar, para que
       # un despliegue incompleto no se convierta en un endpoint sin proteger.
       INTERNAL_SERVICE_AUTH_SECRET: ${INTERNAL_SERVICE_AUTH_SECRET:-}
+      # HU-42: firma el token de apelacion de alcance restringido. Vacio NO
+      # abre una ruta: `NODE_ENV=production` lo exige, y fuera de produccion
+      # Account cae a un secreto de desarrollo fijo y visible (nunca este).
+      APPEAL_TOKEN_SECRET: ${APPEAL_TOKEN_SECRET:-}
       # `combat` se suma para HU-15: consume `/internal/accounts/:subject/battle-profile`
       # al resolver el ingreso a una sala de batalla.
       # `tournament` consulta la elegibilidad y la identidad de equipo (HU-77) en
@@ -122,7 +126,7 @@ services:
     restart: unless-stopped
 
   inventory:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-player-inventory:latest
+    image: ghcr.io/dabji/nexus-battle-player-inventory:latest
     mem_limit: 160m
     pids_limit: 128
     environment:
@@ -145,7 +149,7 @@ services:
     restart: unless-stopped
 
   catalog:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-catalog:latest
+    image: ghcr.io/dabji/nexus-battle-catalog:latest
     mem_limit: 160m
     pids_limit: 128
     environment:
@@ -205,7 +209,7 @@ services:
     restart: unless-stopped
 
   community:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-community:latest
+    image: ghcr.io/dabji/nexus-battle-community:latest
     mem_limit: 160m
     pids_limit: 128
     environment:
@@ -247,7 +251,7 @@ services:
     restart: unless-stopped
 
   commerce:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-commerce:latest
+    image: ghcr.io/dabji/nexus-battle-commerce:latest
     mem_limit: 160m
     pids_limit: 128
     environment:
@@ -289,12 +293,15 @@ services:
   # no tienen rutas de negocio. Cada uno con base propia en el nodo de datos.
   # ---------------------------------------------------------------------
   combat:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-combat:${COMBAT_IMAGE_TAG:?combat necesita el tag real (sha-<corto>) de la imagen publicada, nunca "latest" en produccion}
+    image: ghcr.io/dabji/nexus-battle-combat:${COMBAT_IMAGE_TAG:?combat necesita el tag real (sha-<corto>) de la imagen publicada, nunca "latest" en produccion}
     # 256m (antes 160m): con 160m el kernel mato a Combat 19 veces el 2026-10-07 (cgroup
     # OOM, pico medido 165,7 MB, 14 reinicios) sin dejar ningun log de la aplicacion.
     # La memoria oscila (116-128 MiB anon), asi que es techo bajo y no fuga. La imagen
     # de HU-85/EN-036.4 pasa a glibc (bookworm-slim), que usa mas RSS que Alpine.
-    mem_limit: 256m
+    # 384m (antes 256m): el 2026-10-13 la imagen sha-898a04b10595 arranca en reposo con ~170 MiB anon
+    # (~198 MiB), asi que 256m dejaba ~58 MiB de margen y el kernel mato a Combat (cgroup OOM, pico 256 MiB)
+    # al probar torneos con el etiquetado MCTS en vivo encendido. Con 384m el margen en reposo es ~185 MiB.
+    mem_limit: 384m
     pids_limit: 128
     environment:
       NODE_ENV: development
@@ -353,7 +360,7 @@ services:
   # ya corrieron, nunca al reves -- si este worker cae, el API sigue
   # disponible.
   combat-trainer:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-combat-trainer:${COMBAT_IMAGE_TAG:?combat-trainer necesita el tag real (sha-<corto>) de la imagen publicada, nunca "latest" en produccion}
+    image: ghcr.io/dabji/nexus-battle-combat-trainer:${COMBAT_IMAGE_TAG:?combat-trainer necesita el tag real (sha-<corto>) de la imagen publicada, nunca "latest" en produccion}
     # `--ai-dir`/`--python-command`/`--database-name` ya resuelven con
     # defaults correctos para esta imagen
     # (`continuous-training-worker.ts`): solo `--source-commit` es
@@ -422,7 +429,7 @@ services:
   # "el evaluador puede reutilizar la imagen runtime de Combat"). Mismo
   # criterio de independencia que `combat-trainer`.
   combat-evaluator:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-combat:${COMBAT_IMAGE_TAG:?combat necesita el tag real (sha-<corto>) de la imagen publicada, nunca "latest" en produccion}
+    image: ghcr.io/dabji/nexus-battle-combat:${COMBAT_IMAGE_TAG:?combat necesita el tag real (sha-<corto>) de la imagen publicada, nunca "latest" en produccion}
     command:
       [
         'node',
@@ -454,7 +461,7 @@ services:
     restart: unless-stopped
 
   missions:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-missions:latest
+    image: ghcr.io/dabji/nexus-battle-missions:latest
     mem_limit: 160m
     pids_limit: 128
     environment:
@@ -499,7 +506,7 @@ services:
     restart: unless-stopped
 
   auction:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-auction:latest
+    image: ghcr.io/dabji/nexus-battle-auction:latest
     mem_limit: 160m
     pids_limit: 128
     environment:
@@ -564,7 +571,7 @@ services:
     restart: unless-stopped
 
   wallet:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-wallet:latest
+    image: ghcr.io/dabji/nexus-battle-wallet:latest
     mem_limit: 160m
     pids_limit: 128
     environment:
@@ -588,7 +595,7 @@ services:
   # Contextos de Sprint 3 (ADR-022). Sin `depends_on` desde el proxy, como los
   # de Sprint 2: si una migracion de estos falla, cae su servicio y nada mas.
   tournament:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-tournament:latest
+    image: ghcr.io/dabji/nexus-battle-tournament:latest
     mem_limit: 160m
     pids_limit: 128
     environment:
@@ -625,7 +632,7 @@ services:
   # degradarse en silencio. 384 MiB porque el motor cargara numpy, scipy y
   # scikit-learn; el andamiaje en reposo mide ~51 MiB.
   chatbot:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-chatbot:latest
+    image: ghcr.io/dabji/nexus-battle-chatbot:latest
     mem_limit: 384m
     pids_limit: 128
     environment:
@@ -657,7 +664,7 @@ services:
     restart: unless-stopped
 
   notifications:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-notifications:latest
+    image: ghcr.io/dabji/nexus-battle-notifications:latest
     mem_limit: 128m
     pids_limit: 128
     environment:
@@ -784,7 +791,7 @@ services:
   # las que lleva el binario que arranca despues.
   # ---------------------------------------------------------------------
   account-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-account:latest
+    image: ghcr.io/dabji/nexus-battle-account:latest
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -796,7 +803,7 @@ services:
     restart: 'no'
 
   community-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-community:latest
+    image: ghcr.io/dabji/nexus-battle-community:latest
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -808,7 +815,7 @@ services:
     restart: 'no'
 
   commerce-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-commerce:latest
+    image: ghcr.io/dabji/nexus-battle-commerce:latest
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -820,7 +827,7 @@ services:
     restart: 'no'
 
   catalog-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-catalog:latest
+    image: ghcr.io/dabji/nexus-battle-catalog:latest
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -832,7 +839,7 @@ services:
     restart: 'no'
 
   inventory-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-player-inventory:latest
+    image: ghcr.io/dabji/nexus-battle-player-inventory:latest
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -844,7 +851,7 @@ services:
     restart: 'no'
 
   combat-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-combat:${COMBAT_IMAGE_TAG:?combat necesita el tag real (sha-<corto>) de la imagen publicada, nunca "latest" en produccion}
+    image: ghcr.io/dabji/nexus-battle-combat:${COMBAT_IMAGE_TAG:?combat necesita el tag real (sha-<corto>) de la imagen publicada, nunca "latest" en produccion}
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -856,7 +863,7 @@ services:
     restart: 'no'
 
   missions-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-missions:latest
+    image: ghcr.io/dabji/nexus-battle-missions:latest
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -868,7 +875,7 @@ services:
     restart: 'no'
 
   auction-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-auction:latest
+    image: ghcr.io/dabji/nexus-battle-auction:latest
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -880,7 +887,7 @@ services:
     restart: 'no'
 
   wallet-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-wallet:latest
+    image: ghcr.io/dabji/nexus-battle-wallet:latest
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -892,7 +899,7 @@ services:
     restart: 'no'
 
   tournament-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-tournament:latest
+    image: ghcr.io/dabji/nexus-battle-tournament:latest
     command: ['node', 'dist/infrastructure/persistence/migrate.js']
     mem_limit: 128m
     pids_limit: 64
@@ -904,7 +911,7 @@ services:
     restart: 'no'
 
   chatbot-migrate:
-    image: ghcr.io/nexus-battle-vi/nexus-battle-chatbot:latest
+    image: ghcr.io/dabji/nexus-battle-chatbot:latest
     command: ['python', '-m', 'chatbot.infrastructure.persistence.migrate']
     mem_limit: 128m
     pids_limit: 64

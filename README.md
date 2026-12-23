@@ -1,192 +1,217 @@
-# Nexus-Battle-Infrastructure
+<div align="center">
 
-**Fuente de verdad técnica** de Nexus Battles VI: arquitectura, decisiones, diagramas, contratos, costes y gobierno.
+<img src="docs/media/logo.webp" alt="The Nexus Battles VI" width="420" />
 
-Este repositorio no contiene código ejecutable ni es un servicio. El gobierno del producto —Issues, Product Backlog, Sprints y métricas Scrum— vive en [Nexus-Battle-Management](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management).
+# ☁️ Nexus Battles VI — Infrastructure
 
-- **Custodia:** Scrum Masters y Product Owners. **No tiene Team de desarrollo propietario y no se inventa uno.**
+**Cómo vive el juego en AWS: Terraform, 25 decisiones escritas y una factura vigilada.**
 
-## El principio que gobierna esta documentación
+<img src="https://img.shields.io/badge/Terraform-IaC-844FBA?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform IaC" />
+<img src="https://img.shields.io/badge/AWS-EC2%20%C2%B7%20Cognito%20%C2%B7%20SQS-232F3E?style=for-the-badge" alt="AWS EC2 · Cognito · SQS" />
+<img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose" />
+<img src="https://img.shields.io/badge/Caddy-TLS-1F88C0?style=for-the-badge&logo=caddy&logoColor=white" alt="Caddy TLS" />
+<img src="https://img.shields.io/badge/ADR-25-6E40C9?style=for-the-badge" alt="ADR 25" />
+<img src="https://img.shields.io/badge/Licencia-MIT-F2C14E?style=for-the-badge" alt="Licencia MIT" />
 
-**Lo que aquí se describe como implementado, lo está.** Lo que no, se declara como pendiente, con su motivo y su condición de desbloqueo.
+<img src="docs/media/contenedores.webp" alt="Diagrama C4 de contenedores de Nexus Battles VI" width="800" />
 
-Un documento de arquitectura que presenta intenciones como hechos es peor que no tenerlo: induce decisiones basadas en un sistema que no existe.
+[🎯 Qué hay aquí](#-qué-hay-aquí) · [🧱 Arquitectura](#-arquitectura) · [💵 Costo](#-lo-que-cuesta) · [📐 Decisiones](#-las-decisiones) · [🔧 Cómo se hizo](#-cómo-se-hizo) · [🚀 Pruébalo](#-pruébalo-en-tu-equipo) · [🇺🇸 English](#-english)
 
-## Índice
+</div>
 
-### Arquitectura
+---
 
-| Documento | Contenido |
-| --- | --- |
-| [SAD.md](docs/architecture/SAD.md) | Documento de arquitectura de software. **Empezar aquí** |
-| [system-context.md](docs/architecture/system-context.md) | Actores, sistemas externos y frontera |
-| [microservices.md](docs/architecture/microservices.md) | Deployables, superficie y estructura interna |
-| [data-ownership.md](docs/architecture/data-ownership.md) | Qué posee cada servicio y cómo se cruza la frontera |
-| [integration.md](docs/architecture/integration.md) | Comunicación entre contextos |
-| [security.md](docs/architecture/security.md) | Seguridad, identidad y RBAC desplegados |
-| [hu-39-role-management.md](docs/architecture/hu-39-role-management.md) | Diseño, matriz RBAC y contratos conceptuales de HU-39 |
-| [hu-09-experiencia-mision.md](docs/architecture/hu-09-experiencia-mision.md) | Diseño de la experiencia por derrota de un rival en misión (HU-09). **Implementado y verificado de extremo a extremo; HU no aceptada** |
-| [hu-70-matriculacion-mision.md](docs/architecture/hu-70-matriculacion-mision.md) | Diseño de HU-70: tablón, detalle y matrícula con reserva del héroe, y su contrato conceptual |
-| [hu-71-rotaciones-habilidades.md](docs/architecture/hu-71-rotaciones-habilidades.md) | Diseño de HU-71: estrategia de hasta tres rotaciones, versión optimista y decisión de la IA por turno |
-| [hu-72-simulacion-mision.md](docs/architecture/hu-72-simulacion-mision.md) | Diseño de HU-72: simulación asíncrona en Combat, cierre en `endsAt`, liberación del héroe y propuesta de contrato |
-| [hu-73-encuentro-master.md](docs/architecture/hu-73-encuentro-master.md) | Diseño de HU-73: aparición del Máster con la aleatoriedad de Combat, evidencia del encuentro y entrega idempotente de la épica |
-| [hu-74-reporte-mision.md](docs/architecture/hu-74-reporte-mision.md) | Diseño de HU-74: reporte inmutable creado en el cierre, recompensas con estado propio e historial por jugador |
-| [hu-75-dificultad-escalonada.md](docs/architecture/hu-75-dificultad-escalonada.md) | Diseño de HU-75: política de progresión por misión, clears y contrato conceptual de dificultad |
-| [hu-76-logros-misiones.md](docs/architecture/hu-76-logros-misiones.md) | Diseño de HU-76: catálogo versionado de logros, progreso idempotente por jugador y reconocimientos |
-| [observability.md](docs/architecture/observability.md) | Registro, sondas y qué no se mide todavía |
-| [testing.md](docs/architecture/testing.md) | Estrategia de pruebas y cobertura real |
-| [developer-workflow.md](docs/architecture/developer-workflow.md) | Flujo de trabajo, CI y OIDC futuro |
-| [branching-and-release.md](docs/architecture/branching-and-release.md) | Ramas, integración y publicación |
-| [cost-constraints.md](docs/architecture/cost-constraints.md) | El techo de coste y su efecto en el diseño |
-| [sprint-demo-deployment.md](docs/architecture/sprint-demo-deployment.md) | Despliegue de demo — **no provisionado** |
-| [target-scale-deployment.md](docs/architecture/target-scale-deployment.md) | Arquitectura objetivo — **no implementada** |
+## 🎯 Qué hay aquí
 
-### Decisiones
+Este repositorio no tiene código del juego. Tiene lo que lo sostiene: **la nube descrita como código, los contratos entre servicios y el porqué de cada decisión**.
 
-| ADR | Decisión | Estado |
-| --- | --- | --- |
-| [001](docs/adr/ADR-001-repository-strategy.md) | Estrategia de repositorios | Proposed |
-| [002](docs/adr/ADR-002-backend-stack.md) | Stack de backend | Proposed |
-| [003](docs/adr/ADR-003-frontend-stack.md) | Stack de frontend y TypeScript 7 | Proposed |
-| [004](docs/adr/ADR-004-identity-directory.md) | Identidad y directorio | Proposed — **BLOCKER** |
-| [005](docs/adr/ADR-005-data-strategy.md) | Estrategia de datos | Proposed |
-| [006](docs/adr/ADR-006-messaging.md) | Mensajería e integración | Proposed |
-| [007](docs/adr/ADR-007-aws-cost-optimized-platform.md) | Plataforma AWS por coste | Proposed |
-| [008](docs/adr/ADR-008-iac.md) | Infraestructura como código | Proposed |
-| [009](docs/adr/ADR-009-observability.md) | Observabilidad | Proposed |
-| [010](docs/adr/ADR-010-reverse-proxy.md) | Proxy inverso y entrada | Proposed |
-| [011](docs/adr/ADR-011-deployment-topology.md) | Topología de despliegue | Accepted |
-| [012](docs/adr/ADR-012-orm-odm.md) | Selección de ORM y ODM | Accepted |
-| [013](docs/adr/ADR-013-canonical-product-contract.md) | Contrato canónico de Producto y compatibilidad | Accepted |
-| [014](docs/adr/ADR-014-privacy-data-governance.md) | Gobierno de privacidad y tratamiento de datos | Proposed |
-| [015](docs/adr/ADR-015-catalog-atomicity-audit-outbox.md) | Atomicidad de Producto, auditoría y outbox | Accepted |
-| [016](docs/adr/ADR-016-product-asset-storage.md) | Almacenamiento y ownership de recursos visuales de Producto | Accepted |
-| [017](docs/adr/ADR-017-catalog-events-sqs.md) | Entrega de eventos de Producto mediante SQS | Accepted |
-| [018](docs/adr/ADR-018-catalog-lifecycle-events-transport.md) | Transporte de eventos de ciclo de vida de Producto | Accepted |
-| [019](docs/adr/ADR-019-sprint-2-bounded-contexts.md) | Contextos acotados de Sprint 2: Combat, Missions, Auction y Wallet | Accepted |
-| [020](docs/adr/ADR-020-realtime-combat.md) | Tiempo real para Jugar Online | Accepted |
-| [021](docs/adr/ADR-021-combat-randomness-and-effect-table.md) | Aleatoriedad de Combat y mapeo uniforme a la tabla de efectos | Accepted |
-| [022](docs/adr/ADR-022-sprint-3-bounded-contexts.md) | Contextos acotados de Sprint 3: Tournament y Chatbot | Accepted |
-| [023](docs/adr/ADR-023-combat-ai-architecture.md) | Arquitectura de inteligencia artificial de combate | Proposed |
-| [024](docs/adr/ADR-024-realtime-auction.md) | Tiempo real para Subasta | Accepted |
+| | |
+|---|---|
+| 🏗️ [`infra/`](infra/) | La cuenta de AWS en Terraform: red, servidores, identidad, colas, permisos y presupuestos |
+| 🐳 [`compose/`](compose/) | Cómo se levantan los servicios en cada nodo, y una versión para tu equipo |
+| 📐 [`docs/adr/`](docs/adr/) | 25 decisiones de arquitectura, con sus alternativas |
+| 🤝 [`docs/contracts/`](docs/contracts/) | Los acuerdos entre servicios: OpenAPI, AsyncAPI y reglas |
+| 📊 [`docs/diagrams/`](docs/diagrams/) | 78 diagramas en PlantUML y los de la presentación final |
+| 🧾 [`docs/evidence/`](docs/evidence/) | Pruebas de que cada historia funcionó de verdad |
+| 📕 [`docs/runbooks/`](docs/runbooks/) | Guías para desplegar y operar |
 
-El estado vigente se declara dentro de cada ADR. Una decisión solo pasa a
-`Accepted` con evidencia de aprobación registrada.
+## 🧱 Arquitectura
 
-### Diagramas
-
-Los diagramas PlantUML están en [docs/diagrams](docs/diagrams), incluidos los cuatro
-editables de HU-39, el contrato canónico de Producto, la decisión de atomicidad
-de auditoría/outbox, el ciclo de vida aceptado de recursos visuales y el flujo
-propuesto de `catalog.product.created` por SQS. Los de despliegue
-**separan visualmente demo y objetivo** para que no se confundan; el de Producto
-distingue explícitamente lo implementado, lo propuesto y lo bloqueado.
-
-### Costes y contratos
-
-Ampliación en curso de torneos SOLO/DUO/TRIO y HU-85: [contrato común torneos-v3.0.0](docs/contracts/torneos-v3.0.0.md), [registro de ejecución y reservas DDL](docs/evidence/torneos-v3-20261007/registro.md) y [tareas de ampliación preparadas](docs/tasks/hu-85-ampliacion-20261007.md). Las formas v3 están disponibles; la implementación integrada y la aceptación con cuentas reales siguen pendientes. Los consumidores v2 y la HU-85 anterior se conservan.
-
-| Documento | Contenido |
-| --- | --- |
-| [assumptions.md](docs/costs/assumptions.md) | Supuestos de la estimación. **Leer antes que las cifras** |
-| [sprint-demo-estimate.md](docs/costs/sprint-demo-estimate.md) | Estimación y requisitos previos al despliegue |
-| [product-assets-s3-estimate.md](docs/costs/product-assets-s3-estimate.md) | Estimación aceptada de recursos visuales en S3 |
-| [catalog-events-sqs-estimate.md](docs/costs/catalog-events-sqs-estimate.md) | Estimación propuesta de eventos de Producto en SQS |
-| [service-catalog.md](docs/contracts/service-catalog.md) | Superficie HTTP de cada servicio |
-| [catalog-product-v1.openapi.yaml](docs/contracts/catalog-product-v1.openapi.yaml) | Contrato canónico de Producto v1 |
-| [catalog-product-assets-v1.md](docs/contracts/catalog-product-assets-v1.md) | Contrato de diseño aprobado para carga, finalización y lectura de recursos visuales |
-| [catalog-events-v1.asyncapi.yaml](docs/contracts/catalog-events-v1.asyncapi.yaml) | AsyncAPI propuesto de `catalog.product.created` V1 |
-| [auction-settlement-events-v1.asyncapi.yaml](docs/contracts/auction-settlement-events-v1.asyncapi.yaml) | Contrato AsyncAPI de `auction.settled.v1` para HU-65.6 (Management #328) |
-| [auction-realtime-v1.md](docs/contracts/auction-realtime-v1.md) | Contrato de señales realtime de Subasta (EN-034, ADR-024): WebSocket de solo lectura, ticket de un solo uso, señal de invalidación con `revision`. **Publicado; sin implementar** |
-| [event-catalog.md](docs/contracts/event-catalog.md) | Eventos de dominio y mensajes |
-| [hu-10-mission-completion-reward-v1.md](docs/contracts/hu-10-mission-completion-reward-v1.md) | Contrato de liquidación de recompensas de finalización de misión (HU-10): XP con origen propio, créditos de misión en Wallet, productos por `inventory/grants`, snapshot e idempotencia. **Implementado y verificado técnicamente; aceptación pendiente** |
-| [hu-09-experience-reward-v1.md](docs/contracts/hu-09-experience-reward-v1.md) | Contrato de la recompensa de experiencia por derrota de un rival (HU-09). **Implementado en Combat, Player-Inventory y Missions; `P-2` cerrada** |
-| [hu-29-battle-commitment-v1.md](docs/contracts/hu-29-battle-commitment-v1.md) | Compromiso de batalla del héroe (HU-29): las dos rutas internas de Combat → Player/Inventory y el bloqueo del loadout. **Implementado en Player-Inventory y Combat, verificado de extremo a extremo entre los dos servicios reales; presentación en Web en PR abierto** |
-| [hu-30-versus-drop-v1.md](docs/contracts/hu-30-versus-drop-v1.md) | Drop de piezas equipadas por derrota individual en Versus (HU-30): resolución con el RNG central de Combat, liquidación diferida tras `FINISHED` y transferencia atómica idempotente en Player/Inventory. **Implementado en Combat, Player-Inventory, Notifications y Catalog, verificado de extremo a extremo entre los servicios reales; presentación en Web en PR abierto** |
-
-### Gobierno
-
-| Documento | Contenido |
-| --- | --- |
-| [rulesets](docs/governance/rulesets/) | Plantilla de `main-protection` y checks reales por repositorio |
-| [compose](compose/) | Composición de referencia del sistema completo |
-| [privacy](docs/privacy/) | Gobierno de privacidad y tratamiento de datos (EN-011): política v0.3, matriz de tratamiento, contrato de portabilidad, consentimiento y diseño de alto nivel de HU-43/HU-45. **Documental — sin implementación runtime todavía** |
-
-## Estado del sistema — resumen
-
-| Aspecto | Estado |
-| --- | --- |
-| Repositorios con CI verde | 8 de 8 |
-| Pruebas y cobertura | Se registran por entrega y repositorio; HU-39 enlaza sus ejecuciones en [evidencia](docs/evidence/HU-39-asignacion-de-roles.md) |
-| Control de acceso | **Activo**: Cognito, JWT y RBAC; ver [ADR-004](docs/adr/ADR-004-identity-directory.md) |
-| Persistencia real | **Activa**: PostgreSQL y MongoDB; ver [ADR-005](docs/adr/ADR-005-data-strategy.md) |
-| Comunicación entre servicios | **Ausente** — ver [ADR-006](docs/adr/ADR-006-messaging.md) |
-| Infraestructura AWS | **Provisionada** con Terraform para la demo |
-
-## Limitaciones del estado actual
-
-Se enumeran juntas porque quien lea esta documentación necesita conocerlas antes de tomar cualquier decisión sobre el sistema:
-
-1. **Sin comunicación entre servicios.** Los puertos existen; el transporte no. Account solo tiene `LoggingNotificationRequester`, que escribe en el registro.
-2. **Sin saga de checkout.** Confirmar un pedido no reserva inventario.
-3. **Cinco de las seis pantallas de Web** son marcadores declarados. Catalog es la única real.
-4. **La arquitectura de demo no cumple los RNF** y tiene un punto único de fallo.
-5. **Sin licencia asignada.**
-6. **Ventana de testimonios retirados.** El cierre global revoca las sesiones de
-   Cognito, pero un access token ya emitido puede conservar sus claims hasta
-   `exp`, como máximo 15 minutos.
-7. **Aceptación humana de HU-39 en curso.** El despliegue, la automatización y
-   el único rol raíz están comprobados; falta completar y registrar el ciclo
-   real de asignación, acceso y retirada.
-
-### Proceso normal de TOTP y gestión de roles
-
-La persona inscribe TOTP desde **Mi Cuenta → Seguridad** mientras conserva
-`PLAYER`. Después, el Super Administrador la busca y gestiona su rol desde
-`/admin/roles`. La interfaz deshabilita la elevación a `ADMINISTRATOR` hasta que
-el factor esté confirmado y Account aplica la misma precondición con un 409.
-
-La operación ordinaria no exige ejecutar un guion: Web invoca Account, que
-actualiza PostgreSQL y refleja los grupos en Cognito. Los guiones conservados
-son controles de auditoría o aceptación, no puertas laterales para asignar
-roles. La elevación a `ADMINISTRATOR` ocurre únicamente después de que TOTP
-aparezca confirmado, así no existe una ventana administrativa con sola
-contraseña.
-
-### Tres limitaciones que esta lista declaraba y ya no son ciertas
-
-Se dejan escritas en lugar de borrarlas, porque quien haya leído una versión
-anterior de este README necesita saber qué cambió:
-
-- ~~**Sin control de acceso.** Ningún servicio verifica quién realiza la petición.~~
-  **Superado el 2026-08-29.** Los cinco servicios verifican el testimonio contra el
-  JWKS del pool (`AUTH_MODE=jwt`), comprobado de extremo a extremo: las rutas
-  protegidas responden 401 sin testimonio y 200 con él. El rol viaja dentro del
-  testimonio. Ver [ADR-004](docs/adr/ADR-004-identity-directory.md).
-- ~~**Sin persistencia real.** El estado se pierde al reiniciar.~~ **Superado.** Los
-  cinco servicios declaran PostgreSQL o MongoDB, con migraciones propias.
-  Comprobado con el caso que de verdad lo demuestra: una cuenta creada días antes
-  sigue ahí **después de reemplazar por completo el nodo de aplicación**.
-- ~~**No hay infraestructura AWS provisionada.**~~ **Superado.** 43 recursos con
-  Terraform y estado remoto en S3. Ver [ADR-011](docs/adr/ADR-011-deployment-topology.md).
-
-Ninguna es un descuido. Cada una tiene su motivo registrado y su condición de desbloqueo.
-
-## Ejecución local del sistema completo
-
-```bash
-cd compose
-cp compose.example.yml compose.yml
-# revisar y sustituir las credenciales de ejemplo
-docker compose up -d
+```mermaid
+flowchart LR
+  j["🎮 Jugador"] -->|"HTTPS"| caddy
+  subgraph aws["☁️ AWS · una zona"]
+    direction LR
+    subgraph app["Nodo app · t4g.medium"]
+      caddy["Caddy"] --> serv["Web y<br/>12 servicios"]
+    end
+    subgraph data["Nodo data · t4g.small"]
+      bases[("PostgreSQL 17<br/>MongoDB 8")]
+    end
+    serv -->|"red privada"| bases
+  end
+  serv --> gest["Cognito · SQS<br/>SES · S3"]
+  gh["GitHub Actions"] -->|"imágenes"| ghcr["GHCR"] --> serv
 ```
 
-Detalle en [compose/README.md](compose/README.md).
+- **Un solo punto de entrada.** Caddy recibe todo por HTTPS; las bases de datos no son accesibles desde internet.
+- **Sin claves SSH.** Los servidores se operan con AWS Session Manager, que además deja registro.
+- **Cada servicio con su base y su usuario.** Comparten el motor por costo; los datos, nunca.
+- **Procesadores ARM (Graviton)**, más baratos para la misma carga.
 
-## Contribución
+<table>
+<tr>
+<td align="center" width="50%"><img src="docs/media/aws.webp" alt="Diagrama de infraestructura en AWS" /><br /><sub>Infraestructura en AWS</sub></td>
+<td align="center" width="50%"><img src="docs/media/despliegue.webp" alt="Diagrama UML de despliegue" /><br /><sub>Despliegue</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><img src="docs/media/componentes.webp" alt="Diagrama de componentes" /><br /><sub>Componentes</sub></td>
+<td align="center" width="50%"><img src="docs/media/dominio.webp" alt="Modelo de dominio del juego" /><br /><sub>Dominio del juego</sub></td>
+</tr>
+</table>
 
-Se aplican las convenciones descritas en [CONTRIBUTING.md](CONTRIBUTING.md) y la [política de trazabilidad entre repositorios](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/blob/main/docs/governance/cross-repository-traceability.md) de Management.
+<sub>El archivo editable, en StarUML, está en [`docs/diagrams/presentacion`](docs/diagrams/presentacion/).</sub>
 
-## Licencia
+## 💵 Lo que cuesta
 
-`Licensing pending project governance`. Este repositorio todavía no tiene una licencia asignada; su definición requiere autorización del gobierno del proyecto.
+El techo era de **100 USD al mes**, y las alertas se crearon **antes** que el primer servidor. El juego completo costaba unos **55 USD al mes** en diciembre de 2026.
+
+Por eso no hay Kubernetes, balanceador, NAT Gateway ni bases de datos administradas: cada exclusión tiene su motivo en [ADR-007](docs/adr/ADR-007-aws-cost-optimized-platform.md).
+
+> [!NOTE]
+> A cambio, **no hay alta disponibilidad**: una sola zona y un nodo por función. Para una demostración académica era el equilibrio correcto; para un producto comercial, no.
+
+## 📐 Las decisiones
+
+Cada ADR cuenta el contexto, las alternativas y las consecuencias. Para empezar:
+
+| Decisión | Por qué |
+|---|---|
+| [Terraform en vez de CDK](docs/adr/ADR-008-iac.md) | Obliga a nombrar cada recurso: nada caro aparece en silencio |
+| [Dos nodos](docs/adr/ADR-011-deployment-topology.md) | Separa los datos de las aplicaciones sin pagar un servidor por servicio |
+| [Evento junto al dato](docs/adr/ADR-015-catalog-atomicity-audit-outbox.md) | Un aviso nunca se pierde ni se adelanta al cambio |
+| [El azar de Combat](docs/adr/ADR-021-combat-randomness-and-effect-table.md) | Una batalla se puede repetir y comprobar |
+| [Chatbot sin LLM](docs/adr/ADR-022-sprint-3-bounded-contexts.md) | Un modelo propio que se puede entrenar y medir |
+
+El estado de cada una está escrito en su documento. Algunas siguen como «Proposed»: se aplicaron, pero nunca se ratificaron formalmente.
+
+## 🔧 Cómo se hizo
+
+El primer recurso de la cuenta fue un presupuesto. Después llegaron la red, los nodos, la identidad y las colas.
+
+**Lo que se complicó**
+
+- **La revisión de salud que mataba a la base.** MongoDB se reinició 19 veces en ocho días. La causa era su propio control de salud: abría un cliente pesado cada diez segundos dentro del mismo límite de memoria. Se cambió por una consulta mínima.
+- **La configuración que no se movía.** Los nodos escribían sus archivos solo al nacer. El repositorio avanzaba y el servidor seguía con la versión del primer día; así dejó de funcionar el chat.
+- **Recargar sin recargar.** Se cambiaba el archivo de rutas del proxy, la recarga decía que todo iba bien y seguía sirviendo el anterior. Ahora se comparan las huellas del archivo dentro y fuera del contenedor.
+- **«Healthy» no es «funciona».** Varias veces un contenedor sano escondía una base sin migrar. Terminamos comprobando el producto, no el contenedor.
+
+## 🚀 Pruébalo en tu equipo
+
+**Validar la infraestructura** no necesita cuenta de AWS ni crea nada:
+
+```bash
+git clone https://github.com/Dabji/Nexus-Battle-Infrastructure.git
+cd Nexus-Battle-Infrastructure/infra/envs/prod
+terraform init -backend=false
+terraform validate
+```
+
+**Levantar los servicios** en tu máquina: sigue [`compose/README.md`](compose/README.md). Si solo quieres ver uno, cada repositorio arranca por su cuenta.
+
+> [!CAUTION]
+> `terraform apply` crea recursos que **se cobran**. Lee antes [`infra/README.md`](infra/README.md).
+
+## 📖 Documentación
+
+- [Guía técnica](docs/guia-tecnica.md) · [Arquitectura del sistema](docs/architecture/SAD.md) · [Microservicios](docs/architecture/microservices.md) · [Seguridad](docs/architecture/security.md)
+- [Integración entre contextos](docs/architecture/integration.md) · [Dueño de cada dato](docs/architecture/data-ownership.md) · [Pruebas](docs/architecture/testing.md)
+- [🎓 Aprende con este repositorio](LEARN.md) · [Cómo contribuir](CONTRIBUTING.md) · [Política de seguridad](SECURITY.md) · [Cambios](CHANGELOG.md)
+
+## 🧩 Parte de Nexus Battles VI
+
+| | Repositorio | Qué hace | Datos / tecnología |
+|---|---|---|---|
+| 🎮 | [Web](https://github.com/Dabji/Nexus-Battle-Web) | La aplicación: todo lo que ve el jugador | React |
+| 🔐 | [Account](https://github.com/Dabji/Nexus-Battle-Account) | Registro, sesión, roles y sanciones | PostgreSQL |
+| 🎒 | [Player-Inventory](https://github.com/Dabji/Nexus-Battle-Player-Inventory) | Héroes, equipamiento, cofres e inventario | MongoDB |
+| 📚 | [Catalog](https://github.com/Dabji/Nexus-Battle-Catalog) | Productos, habilidades y su administración | MongoDB |
+| 🛒 | [Commerce](https://github.com/Dabji/Nexus-Battle-Commerce) | Carrito, pedidos y pago simulado | PostgreSQL |
+| ⚔️ | [Combat](https://github.com/Dabji/Nexus-Battle-Combat) | Batallas por turnos, chat e IA de combate | MongoDB |
+| 🗺️ | [Missions](https://github.com/Dabji/Nexus-Battle-Missions) | Misiones, dificultades y recompensas | PostgreSQL |
+| 🏆 | [Tournament](https://github.com/Dabji/Nexus-Battle-Tournament) | Torneos de doble eliminación | PostgreSQL |
+| 🔨 | [Auction](https://github.com/Dabji/Nexus-Battle-Auction) | Subastas, pujas y puja automática | PostgreSQL |
+| 💰 | [Wallet](https://github.com/Dabji/Nexus-Battle-Wallet) | Créditos, reservas y apuestas | PostgreSQL |
+| 💬 | [Community](https://github.com/Dabji/Nexus-Battle-Community) | Comentarios, reseñas y moderación | PostgreSQL |
+| 🔔 | [Notifications](https://github.com/Dabji/Nexus-Battle-Notifications) | Avisos en la campana y correos | MongoDB |
+| 🤖 | [Chatbot](https://github.com/Dabji/Nexus-Battle-Chatbot) | Asistente propio en Python, sin LLM | PostgreSQL |
+| ☁️ | **Infrastructure** ← estás aquí | AWS con Terraform, ADR y despliegue | Terraform |
+| 📋 | [Management](https://github.com/Dabji/Nexus-Battle-Management) | Backlog, historias de usuario y Scrum | GitHub Projects |
+
+## 👥 Quiénes lo construyeron
+
+<table>
+<tr>
+<td align="center" width="140"><a href="https://github.com/Dabji"><img src="https://github.com/Dabji.png?size=120" width="64" alt="Dabji" /><br /><sub><b>Dabji</b></sub></a><br /><sub>Team Alfa</sub></td>
+<td align="center" width="140"><a href="https://github.com/josemora090525"><img src="https://github.com/josemora090525.png?size=120" width="64" alt="josemora090525" /><br /><sub><b>josemora090525</b></sub></a><br /><sub>Team Alfa</sub></td>
+<td align="center" width="140"><a href="https://github.com/StonksUp"><img src="https://github.com/StonksUp.png?size=120" width="64" alt="StonksUp" /><br /><sub><b>StonksUp</b></sub></a><br /><sub>Team Alfa</sub></td>
+<td align="center" width="140"><a href="https://github.com/guishe2207"><img src="https://github.com/guishe2207.png?size=120" width="64" alt="guishe2207" /><br /><sub><b>guishe2207</b></sub></a><br /><sub>Team Gama</sub></td>
+<td align="center" width="140"><a href="https://github.com/Santiagovi2006"><img src="https://github.com/Santiagovi2006.png?size=120" width="64" alt="Santiagovi2006" /><br /><sub><b>Santiagovi2006</b></sub></a><br /><sub>Team Gama</sub></td>
+<td align="center" width="140"><a href="https://github.com/MEDINAX-JUAN"><img src="https://github.com/MEDINAX-JUAN.png?size=120" width="64" alt="MEDINAX-JUAN" /><br /><sub><b>MEDINAX-JUAN</b></sub></a><br /><sub>Team Beta</sub></td>
+</tr>
+<tr>
+<td align="center" width="140"><a href="https://github.com/mateo181230-cmyk"><img src="https://github.com/mateo181230-cmyk.png?size=120" width="64" alt="mateo181230-cmyk" /><br /><sub><b>mateo181230-cmyk</b></sub></a><br /><sub>Team Beta</sub></td>
+<td align="center" width="140"><a href="https://github.com/Richard117297"><img src="https://github.com/Richard117297.png?size=120" width="64" alt="Richard117297" /><br /><sub><b>Richard117297</b></sub></a><br /><sub>Team Alfa</sub></td>
+<td align="center" width="140"><a href="https://github.com/juanpa-arenas-upb"><img src="https://github.com/juanpa-arenas-upb.png?size=120" width="64" alt="juanpa-arenas-upb" /><br /><sub><b>juanpa-arenas-upb</b></sub></a><br /><sub>Team Alfa</sub></td>
+<td align="center" width="140"><a href="https://github.com/oscarsantoya"><img src="https://github.com/oscarsantoya.png?size=120" width="64" alt="oscarsantoya" /><br /><sub><b>oscarsantoya</b></sub></a><br /><sub>Team Gama</sub></td>
+<td align="center" width="140"><a href="https://github.com/xocamacho"><img src="https://github.com/xocamacho.png?size=120" width="64" alt="xocamacho" /><br /><sub><b>xocamacho</b></sub></a><br /><sub>Team Gama</sub></td>
+</tr>
+</table>
+
+<sub>Según el historial de este repositorio. El equipo completo está en [Nexus-Battle-Web](https://github.com/Dabji/Nexus-Battle-Web#-equipo).</sub>
+
+## 📄 Licencia
+
+Código bajo [licencia MIT](LICENSE). Proyecto académico de la Universidad Pontificia Bolivariana (UPB).
+
+---
+
+<div align="center">
+
+## 🇺🇸 English
+
+</div>
+
+**Infrastructure** holds everything that keeps Nexus Battles VI running, except game code: AWS as Terraform, contracts between services and 25 architecture decision records.
+
+- **Two ARM nodes**, one for apps and one for data, behind Caddy with TLS. No SSH: servers are operated through AWS Session Manager.
+- **Budget first:** cost alerts existed before the first server. The whole game ran for about 55 USD a month.
+- **Honest trade-off:** no high availability, a single zone and one node per role.
+- **Decisions in writing:** each ADR records its context, options and consequences.
+
+**Try it:** `terraform init -backend=false && terraform validate` in `infra/envs/prod`. It needs no AWS account and creates nothing.
+
+<details>
+<summary><b>All 15 repositories</b></summary>
+
+| | Repository | What it does | Data / tech |
+|---|---|---|---|
+| 🎮 | [Web](https://github.com/Dabji/Nexus-Battle-Web) | The app: everything the player sees | React |
+| 🔐 | [Account](https://github.com/Dabji/Nexus-Battle-Account) | Sign-up, sessions, roles and sanctions | PostgreSQL |
+| 🎒 | [Player-Inventory](https://github.com/Dabji/Nexus-Battle-Player-Inventory) | Heroes, gear, chests and inventory | MongoDB |
+| 📚 | [Catalog](https://github.com/Dabji/Nexus-Battle-Catalog) | Products, skills and their back office | MongoDB |
+| 🛒 | [Commerce](https://github.com/Dabji/Nexus-Battle-Commerce) | Cart, orders and simulated checkout | PostgreSQL |
+| ⚔️ | [Combat](https://github.com/Dabji/Nexus-Battle-Combat) | Turn-based battles, chat and combat AI | MongoDB |
+| 🗺️ | [Missions](https://github.com/Dabji/Nexus-Battle-Missions) | Missions, difficulties and rewards | PostgreSQL |
+| 🏆 | [Tournament](https://github.com/Dabji/Nexus-Battle-Tournament) | Double-elimination tournaments | PostgreSQL |
+| 🔨 | [Auction](https://github.com/Dabji/Nexus-Battle-Auction) | Auctions, bids and auto-bid | PostgreSQL |
+| 💰 | [Wallet](https://github.com/Dabji/Nexus-Battle-Wallet) | Credits, holds and stakes | PostgreSQL |
+| 💬 | [Community](https://github.com/Dabji/Nexus-Battle-Community) | Comments, reviews and moderation | PostgreSQL |
+| 🔔 | [Notifications](https://github.com/Dabji/Nexus-Battle-Notifications) | In-app alerts and emails | MongoDB |
+| 🤖 | [Chatbot](https://github.com/Dabji/Nexus-Battle-Chatbot) | In-house Python assistant, no LLM | PostgreSQL |
+| ☁️ | **Infrastructure** ← you are here | AWS with Terraform, ADRs and deployment | Terraform |
+| 📋 | [Management](https://github.com/Dabji/Nexus-Battle-Management) | Backlog, user stories and Scrum | GitHub Projects |
+
+</details>
+
+Code under the [MIT License](LICENSE). Academic project of the Universidad Pontificia Bolivariana (UPB).

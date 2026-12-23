@@ -5,7 +5,7 @@ Estado: **propuesta técnica para implementación local (HU-85.1, Management#485
 
 > **Actualización (8 de octubre de 2026).** La administración Preparar/Iniciar de este documento sigue vigente. Lo referente a calendario, ventana de aceptación, ausencias, tamaño de equipo y avance quedó resuelto por [torneos-v3.0.0](torneos-v3.0.0.md) e integrado en Tournament (PR #12): torneos con modalidad `SOLO`, `DUO` o `TRIO`, seis ventanas de aceptación de 120 segundos por ronda, aceptación por jugador (`POST /:id/matches/:encounterId/acceptance`), avance por ausencia como victoria normal y sorteo en empate. Donde este documento diga «sin regla aprobada» o «sin derrotas automáticas», aplica a los torneos anteriores sin política de calendario; para los demás manda torneos-v3.0.0.
 
-Fuente vigente: [HU-85 #470](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/470). Depende del bracket publicado ([HU-78](hu-78-tournament-bracket-v2.md)), de las consultas ([HU-83](hu-78-83-query-compatibility-v2.md)) y de las rutas internas de torneo de Combat (`/api/internal/v1/combat/tournament-rooms`).
+Fuente vigente: [HU-85 #470](https://github.com/Dabji/Nexus-Battle-Management/issues/470). Depende del bracket publicado ([HU-78](hu-78-tournament-bracket-v2.md)), de las consultas ([HU-83](hu-78-83-query-compatibility-v2.md)) y de las rutas internas de torneo de Combat (`/api/internal/v1/combat/tournament-rooms`).
 
 ## Alcance
 

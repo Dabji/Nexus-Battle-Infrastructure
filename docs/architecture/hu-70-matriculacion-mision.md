@@ -6,15 +6,15 @@
 
 | Elemento | Referencia |
 | --- | --- |
-| Historia | [HU-70 #55](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/55) — Matriculación en una misión (`RF-70`) |
-| Épica | [EPIC-08 #8](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8) — Misiones |
-| Task de diseño | [HU-70.1 #365](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/365) |
-| Tasks que usan este diseño | [HU-70.2 #366](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/366) implementación, [HU-70.3 #367](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/367) interfaz y [HU-70.4 #368](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/368) pruebas |
+| Historia | [HU-70 #55](https://github.com/Dabji/Nexus-Battle-Management/issues/55) — Matriculación en una misión (`RF-70`) |
+| Épica | [EPIC-08 #8](https://github.com/Dabji/Nexus-Battle-Management/issues/8) — Misiones |
+| Task de diseño | [HU-70.1 #365](https://github.com/Dabji/Nexus-Battle-Management/issues/365) |
+| Tasks que usan este diseño | [HU-70.2 #366](https://github.com/Dabji/Nexus-Battle-Management/issues/366) implementación, [HU-70.3 #367](https://github.com/Dabji/Nexus-Battle-Management/issues/367) interfaz y [HU-70.4 #368](https://github.com/Dabji/Nexus-Battle-Management/issues/368) pruebas |
 | Decisión de arquitectura | [ADR-019](../adr/ADR-019-sprint-2-bounded-contexts.md): Missions es dueño de definiciones, tablón y matrículas; la disponibilidad del héroe vive en Player/Inventory |
 | Contrato | [hu-70-mission-enrollment-v1.md](../contracts/hu-70-mission-enrollment-v1.md), [borrador OpenAPI](../contracts/hu-70-mission-enrollment-v1.openapi.yaml) y [fixtures](../contracts/hu-70-mission-enrollment-fixtures-v1.json) |
 | Diagramas | [casos de uso](../diagrams/hu-70-use-case.puml), [actividad](../diagrams/hu-70-activity.puml), [secuencia](../diagrams/hu-70-sequence.puml), [dominio](../diagrams/hu-70-domain.puml) y [estados](../diagrams/hu-70-enrollment-states.puml) |
 | Fuente funcional | Documento del curso, §7.8.3, §7.8.6, §7.8.7, §7.8.9, §7.8.10 y el ejemplo de §7.8.14 |
-| HU relacionadas | HU-75 (#60) añade `difficulty` a esta matrícula ([Infrastructure#125](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/125)); HU-71 (#56) aporta las rotaciones; HU-72 (#57) ejecuta la matrícula en curso y la cierra |
+| HU relacionadas | HU-75 (#60) añade `difficulty` a esta matrícula ([Infrastructure#125](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/125)); HU-71 (#56) aporta las rotaciones; HU-72 (#57) ejecuta la matrícula en curso y la cierra |
 
 ## Vista rápida (para revisión)
 

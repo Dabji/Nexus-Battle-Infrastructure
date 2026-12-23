@@ -48,7 +48,7 @@ Este fichero **no es apto para produccion**:
 - sin replica, copias de seguridad ni limites de recursos;
 - **los servicios no verifican quien realiza la peticion** (ver [ADR-004](../docs/adr/ADR-004-identity-directory.md)).
 
-La politica de publicacion **ya esta decidida**: cada integracion en `main` publica en GHCR con tres etiquetas —`latest`, `sha-<12>` y la version de `package.json`—. Surte efecto cuando entran los siete PR que anaden el job `publish` a cada repositorio de servicio. Hasta entonces, `ghcr.io/nexus-battle-vi/...` no existe y hay que construir en local.
+La politica de publicacion **ya esta decidida**: cada integracion en `main` publica en GHCR con tres etiquetas —`latest`, `sha-<12>` y la version de `package.json`—. Surte efecto cuando entran los siete PR que anaden el job `publish` a cada repositorio de servicio. Hasta entonces, `ghcr.io/dabji/...` no existe y hay que construir en local.
 
 ## Composiciones por nodo
 
@@ -59,7 +59,7 @@ La diferencia estructural con este fichero no es cosmetica: aqui las migraciones
 Para ejecutar con imagenes locales, se construyen antes en cada repositorio:
 
 ```bash
-docker build -t ghcr.io/nexus-battle-vi/nexus-battle-account:latest ../../Nexus-Battle-Account
+docker build -t ghcr.io/dabji/nexus-battle-account:latest ../../Nexus-Battle-Account
 ```
 
 ## Orden de despliegue del contrato interno MFA

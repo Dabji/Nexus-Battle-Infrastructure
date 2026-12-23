@@ -1,8 +1,8 @@
 # Contrato de dificultad de misión (HU-75)
 
-**Estado verificado:** `GET /api/v1/missions/{missionId}/difficulties` está en `develop` de Missions desde [#9](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/9), con OpenAPI generado por el servicio. `POST /api/v1/missions/{missionId}/enrollments` con `difficulty` está implementado en la rama de [Missions #15](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/15), aún en borrador; no se declara integrado en `develop`. La aplicación del escalado por Combat sigue pendiente.
+**Estado verificado:** `GET /api/v1/missions/{missionId}/difficulties` está en `develop` de Missions desde [#9](https://github.com/Dabji/Nexus-Battle-Missions/pull/9), con OpenAPI generado por el servicio. `POST /api/v1/missions/{missionId}/enrollments` con `difficulty` está implementado en la rama de [Missions #15](https://github.com/Dabji/Nexus-Battle-Missions/pull/15), aún en borrador; no se declara integrado en `develop`. La aplicación del escalado por Combat sigue pendiente.
 
-Trazabilidad: [HU-75 #60](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/60), [TASK HU-75.1 #383](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/383). Diseño: [hu-75-dificultad-escalonada.md](../architecture/hu-75-dificultad-escalonada.md).
+Trazabilidad: [HU-75 #60](https://github.com/Dabji/Nexus-Battle-Management/issues/60), [TASK HU-75.1 #383](https://github.com/Dabji/Nexus-Battle-Management/issues/383). Diseño: [hu-75-dificultad-escalonada.md](../architecture/hu-75-dificultad-escalonada.md).
 
 La matrícula pertenece a HU-70. HU-75 **extiende** ese acto; no crea un segundo inicio de misión.
 
@@ -62,7 +62,7 @@ Para `MYTHIC`, `enemyStatMultiplier` es `null` hasta que el PO publique el núme
 
 ### Matricular eligiendo dificultad
 
-Extiende el `POST` de HU-70, implementado en la rama de [Missions #15](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/15), que también documenta la matrícula. Esta sección fija solo la parte de dificultad.
+Extiende el `POST` de HU-70, implementado en la rama de [Missions #15](https://github.com/Dabji/Nexus-Battle-Missions/pull/15), que también documenta la matrícula. Esta sección fija solo la parte de dificultad.
 
 ```text
 POST /api/v1/missions/{missionId}/enrollments
@@ -146,7 +146,7 @@ Ese mismo cuerpo responde tanto al salto de nivel (solo hay clear en `NORMAL`) c
 POST /api/internal/v1/combat/simulations
 ```
 
-La solicitud completa se prepara y documenta en la rama de [Missions #15](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/15) como parte de HU-72. Aporta, entre otros, estos campos además del perfil del héroe y las rotaciones:
+La solicitud completa se prepara y documenta en la rama de [Missions #15](https://github.com/Dabji/Nexus-Battle-Missions/pull/15) como parte de HU-72. Aporta, entre otros, estos campos además del perfil del héroe y las rotaciones:
 
 ```json
 {
@@ -161,7 +161,7 @@ Reglas:
 
 - HMAC interno (ADR-019). No sale por Caddy.
 - Missions **ya** validó progresión. Combat no la relaja.
-- Si `difficulty = MYTHIC`, Missions envía `enemyStatMultiplier: null`. Combat todavía no aplica ningún escalado de misión; su [PR #44](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/44) solo recibe y registra la solicitud y responde `503`. La política real para Mítico requiere definición del PO.
+- Si `difficulty = MYTHIC`, Missions envía `enemyStatMultiplier: null`. Combat todavía no aplica ningún escalado de misión; su [PR #44](https://github.com/Dabji/Nexus-Battle-Combat/pull/44) solo recibe y registra la solicitud y responde `503`. La política real para Mítico requiere definición del PO.
 
 ## Hecho interno al éxito
 

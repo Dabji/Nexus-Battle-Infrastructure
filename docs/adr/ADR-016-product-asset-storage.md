@@ -1,10 +1,10 @@
 # ADR-016 — Almacenamiento y ownership de recursos visuales de Producto
 
-- **Estado:** **Accepted** — aprobaciones del Product Owner y del Tech Lead registradas en [EN-027.3 #283](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/283#issuecomment-5517488723)
+- **Estado:** **Accepted** — aprobaciones del Product Owner y del Tech Lead registradas en [EN-027.3 #283](https://github.com/Dabji/Nexus-Battle-Management/issues/283#issuecomment-5517488723)
 - **Fecha:** 2026-09-02
 - **Fecha de aceptación:** 2026-09-02
 - **Decide:** Arquitectura, con aprobación funcional del Product Owner y técnica/económica del Tech Lead
-- **Relacionado:** [HU-33 #41](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/41), [HU-37 #45](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/45), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-013](ADR-013-canonical-product-contract.md), [ADR-015](ADR-015-catalog-atomicity-audit-outbox.md)
+- **Relacionado:** [HU-33 #41](https://github.com/Dabji/Nexus-Battle-Management/issues/41), [HU-37 #45](https://github.com/Dabji/Nexus-Battle-Management/issues/45), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-013](ADR-013-canonical-product-contract.md), [ADR-015](ADR-015-catalog-atomicity-audit-outbox.md)
 
 ## Contexto
 
@@ -301,9 +301,9 @@ destroy` sobre el bucket como rollback rutinario.
 ## Evidencia de aceptación y trabajo posterior
 
 El Product Owner y el Tech Lead aprobaron el PR #64. La evidencia consolidada
-está registrada en [Management #283](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/283#issuecomment-5517488723),
+está registrada en [Management #283](https://github.com/Dabji/Nexus-Battle-Management/issues/283#issuecomment-5517488723),
 y el Tech Lead publicó allí referenciada su
-[acta de revisión](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/64#issuecomment-5516199366).
+[acta de revisión](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/64#issuecomment-5516199366).
 
 - [x] Aprobado el ownership funcional de Catalog y la visibilidad entre contextos.
 - [x] Aprobados S3 privado, límites, compensación y reconciliación.

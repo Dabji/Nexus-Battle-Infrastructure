@@ -1,21 +1,56 @@
 # HU-72 — Diseño de la ejecución de la simulación de misión
 
-**Estado:** diseño. **No implementado.** Combat no expone `POST /api/internal/v1/combat/simulations` y Missions no tiene rutas de negocio en `develop`. Nada de este documento autoriza a marcar capacidades como disponibles en [service-catalog.md](../contracts/service-catalog.md).
+**Estado:** implementado. Combat expone
+`POST /api/internal/v1/combat/simulations` y Missions ejecuta la orquestación
+asíncrona descrita aquí. Las propuestas y pendientes históricos se conservan
+para trazabilidad; prevalece la sección de arquitectura vigente.
+
+## Arquitectura vigente (2026-10-11)
+
+```text
+Missions -> HTTP/HMAC -> Combat MissionSimulation
+                         -> MissionRotationConstraint
+                         -> DecisionPolicySelector
+                            -> Neural ACTIVE, si es válida
+                            -> RuleBased fallback
+                         -> validación y reglas de Combat
+                         -> resultado/bitácora/telemetría MISSION
+Missions -> SettlementPolicy -> COMPLETED | FAILED | VOIDED
+         -> liberación idempotente -> reporte/recompensas/logros
+```
+
+El selector se comparte con JcE Online y se usa tanto para el héroe como para
+los ataques legalmente representables de enemigos. `GUARDED`, furia de jefe,
+encuentros, presupuesto temporal, recuperación entre encuentros, Máster y botín
+siguen siendo reglas de modalidad. No se inventan habilidades, Poder,
+equipamiento ni identidades de jugador para NPC.
+
+La comparación ataque/defensa, el cálculo y la aplicación acotada de daño y la
+secuencia RNG se delegan en políticas del dominio de Combat. El contrato v1 de
+Misiones conserva su impacto `1d20` y crítico configurable; Online conserva el
+dado por subtipo y la tabla HU-25. Esa diferencia es explícita porque el perfil
+NPC v1 no trae subtipo/equipamiento suficiente para aplicar fielmente la tabla
+Online.
+
+No hay `MctsTeacherLabel` para MISSION: el teacher requiere un `BattleRoom`
+preacción real. Los `CombatDecisionEvent` sí se persisten con estado,
+`legalActions`, selección, actor, secuencia y fuente real (`NEURAL`,
+`RULE_BASED` o `SYSTEM`).
 
 ## Trazabilidad
 
 | Elemento | Referencia |
 | --- | --- |
-| Historia | [HU-72 #57](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/57) — Ejecución de la simulación de misión (`RF-72`) |
-| Épica | [EPIC-08 #8](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8) — Misiones |
-| Task de diseño | [HU-72.1 #373](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/373) |
-| Tasks que usan este diseño | [HU-72.2 #374](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/374) implementación y [HU-72.3 #375](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/375) pruebas |
+| Historia | [HU-72 #57](https://github.com/Dabji/Nexus-Battle-Management/issues/57) — Ejecución de la simulación de misión (`RF-72`) |
+| Épica | [EPIC-08 #8](https://github.com/Dabji/Nexus-Battle-Management/issues/8) — Misiones |
+| Task de diseño | [HU-72.1 #373](https://github.com/Dabji/Nexus-Battle-Management/issues/373) |
+| Tasks que usan este diseño | [HU-72.2 #374](https://github.com/Dabji/Nexus-Battle-Management/issues/374) implementación y [HU-72.3 #375](https://github.com/Dabji/Nexus-Battle-Management/issues/375) pruebas |
 | Decisiones de arquitectura | [ADR-019](../adr/ADR-019-sprint-2-bounded-contexts.md): Missions pide la simulación a Combat de forma síncrona con `operationId` y no duplica reglas. [ADR-021](../adr/ADR-021-combat-randomness-and-effect-table.md): la aleatoriedad es solo de Combat |
 | Contrato | [hu-72-mission-simulation-v1.md](../contracts/hu-72-mission-simulation-v1.md) y [fixtures](../contracts/hu-72-mission-simulation-fixtures-v1.json) |
 | Diagramas | [casos de uso](../diagrams/hu-72-use-case.puml), [actividad](../diagrams/hu-72-activity.puml), [secuencia](../diagrams/hu-72-sequence.puml), [dominio](../diagrams/hu-72-domain.puml) y [estados](../diagrams/hu-72-execution-states.puml) |
 | Fuente funcional | Documento del curso, §7.8.1, §7.8.5, §7.8.6, §7.8.8 y §7.8.12 |
 | Diseños de los que parte | [HU-70](hu-70-matriculacion-mision.md): matrícula, compromiso del héroe y hecho `MissionEnrollmentStarted` |
-| HU relacionadas | HU-71 (rotaciones), HU-73 (Máster), HU-74 (reporte), HU-75 (dificultad, [Infrastructure#125](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/125)), HU-76 (logros) y HU-10 (recompensas) |
+| HU relacionadas | HU-71 (rotaciones), HU-73 (Máster), HU-74 (reporte), HU-75 (dificultad, [Infrastructure#125](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/125)), HU-76 (logros) y HU-10 (recompensas) |
 
 ## Vista rápida (para revisión)
 

@@ -10,7 +10,7 @@ Complementa la validación automatizada de **protocolo** de la Task #420:
 
 Esas pruebas **no** demuestran lo que ven **dos navegadores reales**; este procedimiento sí, y es lo
 que falta para cerrar la Task #420 y la HU-21 (#65). Contrato:
-[`hu-21-battle-finish-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-21-battle-finish-v1.md).
+[`hu-21-battle-finish-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-21-battle-finish-v1.md).
 
 **No es una automatización de navegador.** Es un procedimiento reproducible con evidencia
 documentada.
@@ -30,7 +30,7 @@ documentada.
 un `apply`:
 
 ```bash
-docker images --digests ghcr.io/nexus-battle-vi/nexus-battle-combat
+docker images --digests ghcr.io/dabji/nexus-battle-combat
 # y, en el nodo app (por SSM):
 docker ps --format '{{.Image}} {{.Status}}' | grep combat
 curl -s https://nexus.simuladorupbbga.app/api/v1/combat/version

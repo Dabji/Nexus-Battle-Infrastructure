@@ -73,14 +73,14 @@ GetOwnAccount.execute(subject: string)
     -> this.accounts.findBySubject(subject)
 ```
 
-— [`GetOwnAccount.ts`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/blob/main/src/application/use-cases/GetOwnAccount.ts)
+— [`GetOwnAccount.ts`](https://github.com/Dabji/Nexus-Battle-Account/blob/main/src/application/use-cases/GetOwnAccount.ts)
 
 `subject` proviene del testimonio JWT ya verificado por `JwtAuthGuard`
 contra el JWKS del pool (`AUTH_MODE=jwt`, ver
 [security.md](../architecture/security.md)), nunca de un `accountId` que
 Web envíe en el cuerpo o la URL de la petición. `UpdateOwnAccount` sigue el
 mismo patrón
-([`UpdateOwnAccount.ts`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/blob/main/src/application/use-cases/UpdateOwnAccount.ts)).
+([`UpdateOwnAccount.ts`](https://github.com/Dabji/Nexus-Battle-Account/blob/main/src/application/use-cases/UpdateOwnAccount.ts)).
 
 HU-45 debe reutilizar este mismo patrón — `VerifiedIdentity.subject ->
 findBySubject(...) -> Account` — como autoridad del titular en cada

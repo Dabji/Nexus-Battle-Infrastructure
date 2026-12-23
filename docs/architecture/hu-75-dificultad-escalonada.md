@@ -1,16 +1,16 @@
 # HU-75 — Diseño de niveles de dificultad escalonada de misión
 
-**Estado de este documento:** diseño de [TASK HU-75.1](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/383), contrastado con el código. `GET .../difficulties` y su política están en `develop` de Missions ([#9](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/9)); la matrícula y el cierre que registra el progreso están en [Missions #15](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/15), todavía en borrador. Las partes de simulación y recompensa descritas abajo son diseño y no demuestran un flujo completo.
+**Estado de este documento:** diseño de [TASK HU-75.1](https://github.com/Dabji/Nexus-Battle-Management/issues/383), contrastado con el código. `GET .../difficulties` y su política están en `develop` de Missions ([#9](https://github.com/Dabji/Nexus-Battle-Missions/pull/9)); la matrícula y el cierre que registra el progreso están en [Missions #15](https://github.com/Dabji/Nexus-Battle-Missions/pull/15), todavía en borrador. Las partes de simulación y recompensa descritas abajo son diseño y no demuestran un flujo completo.
 
 ## Trazabilidad
 
-- **Historia:** [HU-75 — Niveles de dificultad escalonada de misión](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/60)
-- **Diseño:** [TASK HU-75.1 #383](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/383)
-- **Implementación:** [TASK HU-75.2 #384](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/384), parcialmente en `develop` de Missions; matrícula y ejecución en la PR #15.
-- **Interfaz:** [TASK HU-75.3 #385](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/385), preparada en [Web #122](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/122) y montada en el detalle de [Web #140](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/140), ambas en borrador.
-- **Pruebas:** [TASK HU-75.4 #386](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/386), con pruebas de política y HTTP en `develop` de Missions; la integración con ejecución sigue en la PR #15.
+- **Historia:** [HU-75 — Niveles de dificultad escalonada de misión](https://github.com/Dabji/Nexus-Battle-Management/issues/60)
+- **Diseño:** [TASK HU-75.1 #383](https://github.com/Dabji/Nexus-Battle-Management/issues/383)
+- **Implementación:** [TASK HU-75.2 #384](https://github.com/Dabji/Nexus-Battle-Management/issues/384), parcialmente en `develop` de Missions; matrícula y ejecución en la PR #15.
+- **Interfaz:** [TASK HU-75.3 #385](https://github.com/Dabji/Nexus-Battle-Management/issues/385), preparada en [Web #122](https://github.com/Dabji/Nexus-Battle-Web/pull/122) y montada en el detalle de [Web #140](https://github.com/Dabji/Nexus-Battle-Web/pull/140), ambas en borrador.
+- **Pruebas:** [TASK HU-75.4 #386](https://github.com/Dabji/Nexus-Battle-Management/issues/386), con pruebas de política y HTTP en `develop` de Missions; la integración con ejecución sigue en la PR #15.
 - **Requisito:** `RF-75`
-- **Épica:** [EPIC-08 — Misiones](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/8)
+- **Épica:** [EPIC-08 — Misiones](https://github.com/Dabji/Nexus-Battle-Management/issues/8)
 - **Colaboraciones:** HU-70 (matrícula), HU-72 (simulación), HU-74 (historial), HU-10 (recompensas)
 
 Fuentes UML editables:
@@ -67,7 +67,7 @@ Se usan para diseñar. No se presentan como CA de la HU:
 | P-D4 | Vocabulario persistido: `NORMAL`, `HEROIC`, `LEGENDARY`, `MYTHIC`. No se usa Fácil/Difícil/Extremo. | Implementado; contrastar §7.8 del documento del curso |
 | P-D5 | Heroico envía a Combat `enemyStatMultiplier = 1.5`. Legendario `2.0`. Mítico **sin número inventado**: se envía `MYTHIC` con multiplicador `null`. | Solicitud construida en la rama de HU-72; falta motor y decisión del PO para Mítico |
 | P-D6 | El multiplicador aplica a estadísticas **enemigas** (propuesta: vida, ataque y defensa). No escala al héroe. Redondeo: pendiente. | PO |
-| P-D7 | Missions publica un descriptor `rewardTier` (`STANDARD`, `IMPROVED`, `PREMIUM`, `EXCLUSIVE`) al consultar los niveles; la matrícula actual solo persiste `difficulty`. Montos, ítems y rareza los define [HU-10](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/19): el [contrato de HU-10](../contracts/hu-10-mission-completion-reward-v1.md) fija la **forma** (los valores salen del contenido congelado por dificultad, sin tabla global). | Capacidad liquidada y verificada técnicamente por HU-10.7 |
+| P-D7 | Missions publica un descriptor `rewardTier` (`STANDARD`, `IMPROVED`, `PREMIUM`, `EXCLUSIVE`) al consultar los niveles; la matrícula actual solo persiste `difficulty`. Montos, ítems y rareza los define [HU-10](https://github.com/Dabji/Nexus-Battle-Management/issues/19): el [contrato de HU-10](../contracts/hu-10-mission-completion-reward-v1.md) fija la **forma** (los valores salen del contenido congelado por dificultad, sin tabla global). | Capacidad liquidada y verificada técnicamente por HU-10.7 |
 
 ## Caso de uso textual
 

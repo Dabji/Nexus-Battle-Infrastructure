@@ -34,10 +34,10 @@ termsAccepted: boolean
 ```
 
 Persistido como `accounts.terms_accepted boolean not null` en PostgreSQL
-([schema real verificado](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/blob/main/src/adapters/outbound/persistence/schema.ts)).
+([schema real verificado](https://github.com/Dabji/Nexus-Battle-Account/blob/main/src/adapters/outbound/persistence/schema.ts)).
 `RegisterAccount.ts` lo exige `=== true` para completar el alta, pero no
 acepta ni guarda ningún otro dato sobre el consentimiento — [verificado en
-`RegisterAccount.ts`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/blob/main/src/application/use-cases/RegisterAccount.ts).
+`RegisterAccount.ts`](https://github.com/Dabji/Nexus-Battle-Account/blob/main/src/application/use-cases/RegisterAccount.ts).
 
 También existen `accounts.created_at`/`updated_at`, pero **no están atados a
 la aceptación de la Política** — son marcas de auditoría técnica del registro
