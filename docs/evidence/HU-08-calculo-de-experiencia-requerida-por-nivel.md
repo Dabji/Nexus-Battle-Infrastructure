@@ -1,12 +1,12 @@
 # HU-08 — Evidencia de progresión: experiencia requerida por nivel
 
-- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#17](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/17)
-- **Tasks:** [#188](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/188) (diseño · `open`), [#189](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/189) (implementación · `open`), [#190](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/190) (pruebas · `open`)
+- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#17](https://github.com/Dabji/Nexus-Battle-Management/issues/17)
+- **Tasks:** [#188](https://github.com/Dabji/Nexus-Battle-Management/issues/188) (diseño · `open`), [#189](https://github.com/Dabji/Nexus-Battle-Management/issues/189) (implementación · `open`), [#190](https://github.com/Dabji/Nexus-Battle-Management/issues/190) (pruebas · `open`)
 - **Fecha:** 2026-09-23
 - **Requisito trazado:** `RF-08`
 - **Bounded context:** Player / Inventory · Team Alfa
-- **Pull Requests (Player/Inventory, contra `develop`, en orden de integración):** [#42](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/42) diseño (`docs/hu-08-1-diseno-progresion`) → [#43](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/43) implementación (`feat/hu-08-2-umbral-experiencia`) → [#44](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/44) pruebas (`test/hu-08-3-pruebas-progresion`)
-- **Matriz de trazabilidad:** [Nexus-Battle-Player-Inventory/docs/hu-08-matriz-de-pruebas.md](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-08-matriz-de-pruebas.md)
+- **Pull Requests (Player/Inventory, contra `develop`, en orden de integración):** [#42](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/42) diseño (`docs/hu-08-1-diseno-progresion`) → [#43](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/43) implementación (`feat/hu-08-2-umbral-experiencia`) → [#44](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/44) pruebas (`test/hu-08-3-pruebas-progresion`)
+- **Matriz de trazabilidad:** [Nexus-Battle-Player-Inventory/docs/hu-08-matriz-de-pruebas.md](https://github.com/Dabji/Nexus-Battle-Player-Inventory/blob/develop/docs/hu-08-matriz-de-pruebas.md)
 - **Estado:** diseño, implementación y suite de pruebas entregados, **ajustados a la decisión funcional vigente de umbrales acumulados**. **La HU no está aceptada**: falta revisión por pares y aceptación del PO, y `CA-06` sigue sin implementarse (`CA-03` se corrige en Management al nuevo criterio).
 
 ## Qué cambió en esta revisión, y por qué

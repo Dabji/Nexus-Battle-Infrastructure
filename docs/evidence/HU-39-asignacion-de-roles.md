@@ -1,6 +1,6 @@
 # HU-39 — Evidencia de asignación de roles mediante RBAC
 
-- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#27](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/27)
+- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#27](https://github.com/Dabji/Nexus-Battle-Management/issues/27)
 - **Diseño y matriz:** [HU-39 — Diseño de asignación de roles](../architecture/hu-39-role-management.md)
 - **Fecha de la verificación:** 2026-08-30
 - **Entorno:** `https://nexus.simuladorupbbga.app` (producción)
@@ -15,10 +15,10 @@ respuesta.
 
 | Task | Evidencia que la completa |
 | --- | --- |
-| [HU-39.1 — Diseño](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/237) | Caso de uso textual, matriz literal, contrato conceptual y cuatro fuentes PlantUML editables en el [diseño](../architecture/hu-39-role-management.md). |
-| [HU-39.2 — Node.js](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/238) | Account [#28](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/pull/28), pruebas 335/335 y despliegue con digest verificado. |
-| [HU-39.3 — Interfaz](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/239) | Web [#37](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/37), pruebas 280/280 y comprobación real a 1360×768 y 390×844. |
-| [HU-39.4 — Pruebas RBAC](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/240) | Controles de Account, Web, Catalog y Community documentados abajo; el recorrido humano final permanece señalado como pendiente. |
+| [HU-39.1 — Diseño](https://github.com/Dabji/Nexus-Battle-Management/issues/237) | Caso de uso textual, matriz literal, contrato conceptual y cuatro fuentes PlantUML editables en el [diseño](../architecture/hu-39-role-management.md). |
+| [HU-39.2 — Node.js](https://github.com/Dabji/Nexus-Battle-Management/issues/238) | Account [#28](https://github.com/Dabji/Nexus-Battle-Account/pull/28), pruebas 335/335 y despliegue con digest verificado. |
+| [HU-39.3 — Interfaz](https://github.com/Dabji/Nexus-Battle-Management/issues/239) | Web [#37](https://github.com/Dabji/Nexus-Battle-Web/pull/37), pruebas 280/280 y comprobación real a 1360×768 y 390×844. |
+| [HU-39.4 — Pruebas RBAC](https://github.com/Dabji/Nexus-Battle-Management/issues/240) | Controles de Account, Web, Catalog y Community documentados abajo; el recorrido humano final permanece señalado como pendiente. |
 
 Las cuatro Tasks solo deben cerrarse al integrar este PR. La HU padre permanece
 abierta hasta que el Product Owner acepte el recorrido humano completo.
@@ -39,11 +39,11 @@ abierta hasta que el Product Owner acepte el recorrido humano completo.
 
 | Repositorio | PR | Resultado en `main` |
 | --- | --- | --- |
-| Account | [#28](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/pull/28) | Merge `cf2c60d203cf2facd5e09f0f01097a788559c485` |
-| Web | [#37](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/37) | Merge `efd08b2cc50c32034721b52795bc975f8dfcd21c` |
-| Infrastructure | [#46](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/46) | IAM actualizado y bootstrap de elevación retirado |
-| Catalog | [#19](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/19) | Control de matriz RBAC agregado |
-| Community | [#12](https://github.com/Nexus-Battle-VI/Nexus-Battle-Community/pull/12) | Control de matriz RBAC agregado |
+| Account | [#28](https://github.com/Dabji/Nexus-Battle-Account/pull/28) | Merge `cf2c60d203cf2facd5e09f0f01097a788559c485` |
+| Web | [#37](https://github.com/Dabji/Nexus-Battle-Web/pull/37) | Merge `efd08b2cc50c32034721b52795bc975f8dfcd21c` |
+| Infrastructure | [#46](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/46) | IAM actualizado y bootstrap de elevación retirado |
+| Catalog | [#19](https://github.com/Dabji/Nexus-Battle-Catalog/pull/19) | Control de matriz RBAC agregado |
+| Community | [#12](https://github.com/Dabji/Nexus-Battle-Community/pull/12) | Control de matriz RBAC agregado |
 
 No se modificó `Nexus-Battle-Management`.
 
@@ -60,8 +60,8 @@ No se modificó `Nexus-Battle-Management`.
 
 Los workflows de los commits mergeados también terminaron en verde:
 
-- [Account CI 33326907232](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account/actions/runs/33326907232), incluido el trabajo `Publicar imagen en GHCR`.
-- [Web CI 33326948420](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/actions/runs/33326948420), incluido el trabajo `Publicar imagen en GHCR`.
+- [Account CI 33326907232](https://github.com/Dabji/Nexus-Battle-Account/actions/runs/33326907232), incluido el trabajo `Publicar imagen en GHCR`.
+- [Web CI 33326948420](https://github.com/Dabji/Nexus-Battle-Web/actions/runs/33326948420), incluido el trabajo `Publicar imagen en GHCR`.
 
 El control relevante no fue solo que el workflow dijera `success`: se comprobó
 que el trabajo de publicación existía, se ejecutó sobre el SHA mergeado y

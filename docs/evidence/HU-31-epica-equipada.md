@@ -1,7 +1,7 @@
 # HU-31 — Evidencia de la implementación de la épica equipada
 
-- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#78](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/78)
-- **Tasks:** [#539](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/539) (contrato) · [#540](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/540) (Player-Inventory) · [#541](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/541) (Combat) · [#542](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/542) (Web) · [#543](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/543) (E2E + evidencia)
+- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#78](https://github.com/Dabji/Nexus-Battle-Management/issues/78)
+- **Tasks:** [#539](https://github.com/Dabji/Nexus-Battle-Management/issues/539) (contrato) · [#540](https://github.com/Dabji/Nexus-Battle-Management/issues/540) (Player-Inventory) · [#541](https://github.com/Dabji/Nexus-Battle-Management/issues/541) (Combat) · [#542](https://github.com/Dabji/Nexus-Battle-Management/issues/542) (Web) · [#543](https://github.com/Dabji/Nexus-Battle-Management/issues/543) (E2E + evidencia)
 - **Fecha de esta revisión:** 2026-10-03 (corrección sobre la evidencia de 2026-10-02)
 - **Requisito trazado:** HU-31 ("Aplicación de efecto de habilidad épica según tipo de héroe", RF-31)
 - **Bounded context:** Player-Inventory (ownership, selección, persistencia, proyección) · Catalog (definición canónica, **ahora con cambios**, ver §0) · Combat (snapshot de batalla + **ejecución real**) · Web (presentación en Mi Inventario + administración)
@@ -14,7 +14,7 @@ La evidencia de 2026-10-02 dejaba dos pendientes genuinos y una HU-19 explícita
 | Pendiente/afirmación de la evidencia 2026-10-02 | Estado tras la corrección |
 | --- | --- |
 | `P-HU31-EPIC-CARDINALITY` (sin confirmar) | **Confirmada**: un jugador puede poseer múltiples épicas; cada héroe, máximo una equipada. Se retira como pendiente. |
-| `P-HU31-CATALOG-MULTI-EFFECT` (Catalog sin cambios, brecha documentada) | **Resuelta**. Catalog PR [#70](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/70): `specificEffect` → `specificEffects[]`. |
+| `P-HU31-CATALOG-MULTI-EFFECT` (Catalog sin cambios, brecha documentada) | **Resuelta**. Catalog PR [#70](https://github.com/Dabji/Nexus-Battle-Catalog/pull/70): `specificEffect` → `specificEffects[]`. |
 | "Catalog no requirió cambios" | Ya NO es cierto: Catalog SÍ cambió (ver fila anterior). |
 | "Ejecución de la épica como acción de turno: BLOQUEADA" | **Resuelta**: Combat implementa `UseEpic`/`EpicSkillPolicy`, comando WebSocket `useEpic` real. |
 | Nuevo pendiente genuino | `P-HU31-STAT-CONSULTATION-GAP`: `CRITICAL_CHANCE`/`POWER` se registran pero no se consultan todavía (brecha pre-existente del motor de HU-19/HU-25, no introducida aquí). |
@@ -26,10 +26,10 @@ Esta sección reemplaza/amplía la evidencia original; las secciones siguientes 
 | Pieza | Repositorio / PR | SHA (head) | Estado |
 | --- | --- | --- | --- |
 | Contrato `hu-31-equipped-epic-v1` + esta evidencia | Infrastructure (esta rama, `docs/hu-31-equipped-epic-contract-and-evidence`) | `feaf551` | **Abierta, sin mergear** |
-| `GAP-HU31-CATALOG-MULTI-EFFECT`: `specificEffects[]`, compatibilidad retroactiva | Catalog [#70](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/70) | `b58a04e` | **Abierto, sin mergear** |
-| `HeroEpicSelection`, rutas `GET/PUT .../epic`, resolver multi-efecto, `powerCost`/`cooldownTurns` | Player-Inventory [#72](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/72) | `a6c3fc8` | **Abierto, sin mergear** |
-| Congelamiento multi-efecto + **ejecución real** (`UseEpic`, `EpicSkillPolicy`, `useEpic` WS) | Combat [#68](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/68) | `e086b75` | **Abierto, sin mergear** |
-| `EpicManagerPanel` + admin multi-efecto en Mi Inventario | Web [#198](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/198) | `61b4d6f` | **Abierto, sin mergear** |
+| `GAP-HU31-CATALOG-MULTI-EFFECT`: `specificEffects[]`, compatibilidad retroactiva | Catalog [#70](https://github.com/Dabji/Nexus-Battle-Catalog/pull/70) | `b58a04e` | **Abierto, sin mergear** |
+| `HeroEpicSelection`, rutas `GET/PUT .../epic`, resolver multi-efecto, `powerCost`/`cooldownTurns` | Player-Inventory [#72](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/72) | `a6c3fc8` | **Abierto, sin mergear** |
+| Congelamiento multi-efecto + **ejecución real** (`UseEpic`, `EpicSkillPolicy`, `useEpic` WS) | Combat [#68](https://github.com/Dabji/Nexus-Battle-Combat/pull/68) | `e086b75` | **Abierto, sin mergear** |
+| `EpicManagerPanel` + admin multi-efecto en Mi Inventario | Web [#198](https://github.com/Dabji/Nexus-Battle-Web/pull/198) | `61b4d6f` | **Abierto, sin mergear** |
 
 **Este documento no declara la HU aceptada.** La aceptación de `#78` requiere que los PRs se
 mergeen y la decisión explícita del equipo/PO (ver «Pendientes reales»).
@@ -124,7 +124,7 @@ de los dos: opera exclusivamente sobre el snapshot ya congelado.
 
 ## 5. Cambios por repositorio
 
-### Catalog (PR [#70](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/70), NUEVO en esta corrección)
+### Catalog (PR [#70](https://github.com/Dabji/Nexus-Battle-Catalog/pull/70), NUEVO en esta corrección)
 
 - `EpicAttributes.specificEffect` (un único `ProductEffect`) → `specificEffects` (lista, mínimo 1).
   `generalEffect` se mantiene singular.
@@ -135,7 +135,7 @@ de los dos: opera exclusivamente sobre el snapshot ya congelado.
 - Sin migración Mongo: el validador `$jsonSchema` de `attributes.values` no restringía su interior
   más allá de `kind` (auditado en las migraciones 004-013).
 
-### Player-Inventory (PR [#72](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/72))
+### Player-Inventory (PR [#72](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/72))
 
 - `HeroEpicSelection` (dominio), `HeroEpicSelectionRepositoryPort`, `MongoHeroEpicSelectionRepository` +
   migración `016-hero-epic-selections` (validador `$jsonSchema`, bloqueo optimista por `version`).
@@ -151,7 +151,7 @@ de los dos: opera exclusivamente sobre el snapshot ya congelado.
   `additionalEffects[]`/`additionalApplied[]`; `parseEpicAttributes` acepta `specificEffects`/forma
   legada igual que Catalog; `equipped-hero.epic` gana `powerCost`/`cooldownTurns` (0/2).
 
-### Combat (PR [#68](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/68))
+### Combat (PR [#68](https://github.com/Dabji/Nexus-Battle-Combat/pull/68))
 
 - `PlayerInventoryEquippedHeroPort`/`PlayerInventoryHttpClient`: campo `epic?` parseado con lista
   blanca.
@@ -171,7 +171,7 @@ de los dos: opera exclusivamente sobre el snapshot ya congelado.
 - E2E real HU-31 (`test/e2e/hu-31/equipped-epic.e2e.spec.ts`, `npm run test:e2e:hu-31`, fuera de CI),
   ampliado con un escenario de ejecución real (§7).
 
-### Web (PR [#198](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/198))
+### Web (PR [#198](https://github.com/Dabji/Nexus-Battle-Web/pull/198))
 
 - `EpicManagerPanel` (+ `epicApi.ts`/`useHeroEpic.ts`, ubicados dentro de `equipment/` por la regla
   `no-restricted-imports` del repo) integrado en `HeroConfigurator`/`PlayerInventoryPage`.
@@ -222,7 +222,7 @@ CI, mismo patrón ya establecido por `hu-29`/`hu-30`). Componentes:
 | T-C-03 | Segunda batalla real con subtipo no coincidente → snapshot solo con efecto base, `additionalApplied` vacío | PASS |
 
 **Resultado final: 7/7 escenarios en verde** (`npm run test:e2e:hu-31`, Combat PR
-[#69](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/69)).
+[#69](https://github.com/Dabji/Nexus-Battle-Combat/pull/69)).
 
 **Hallazgos reales diagnosticados y corregidos durante esta verificación** (ninguno inventado; todos
 descubiertos por el E2E real, nunca por inspección):
@@ -257,12 +257,12 @@ hallazgos; se abrió un PR nuevo, referenciando `#68`, en vez de reabrirlo).
 
 | Repo | Suite | Resultado | Cobertura (stmts/branch/func/line) |
 | --- | --- | --- | --- |
-| Catalog | unit (`test:coverage`), PR [#70](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/70) | verde (CI), incl. C-01..C-05 | umbral del proyecto |
+| Catalog | unit (`test:coverage`), PR [#70](https://github.com/Dabji/Nexus-Battle-Catalog/pull/70) | verde (CI), incl. C-01..C-05 | umbral del proyecto |
 | Player-Inventory | unit+integration (`test:coverage`) | verde (CI), incl. PI-01..PI-06 | umbral del proyecto |
 | Player-Inventory | db (Testcontainers) | verde | — |
 | Combat | unit (`test:coverage`), + `EpicSkillPolicy` (24), `UseEpic` (13), `EpicRealtimeHandler` | verde (CI), incl. CMB-01..CMB-10 | umbral del proyecto (80%) |
 | Combat | db (Testcontainers) | verde | — |
-| Combat | e2e (`test:e2e:hu-31`, manual, fuera de CI), PR [#69](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/69) | 7/7 (ver §7) | — |
+| Combat | e2e (`test:e2e:hu-31`, manual, fuera de CI), PR [#69](https://github.com/Dabji/Nexus-Battle-Combat/pull/69) | 7/7 (ver §7) | — |
 | Combat | unit+db (`test:coverage`, re-ejecutados tras los fixes de PR #69) | 3063/3063 | umbral del proyecto (80%) |
 | Web | suite completa | verde (CI) | umbral del proyecto |
 

@@ -1,11 +1,11 @@
 # EN-034 — Evidencia de verificación del realtime de Subasta (servidor y cliente de la Web)
 
-- **Enabler:** [Nexus-Battle-VI/Nexus-Battle-Management#523](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/523)
-- **Task:** [EN-034.5 #587](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/587)
+- **Enabler:** [Nexus-Battle-VI/Nexus-Battle-Management#523](https://github.com/Dabji/Nexus-Battle-Management/issues/523)
+- **Task:** [EN-034.5 #587](https://github.com/Dabji/Nexus-Battle-Management/issues/587)
 - **Fecha de la verificación:** 2026-10-07
 - **Entorno:** Docker Desktop en Windows (máquina de desarrollo), **no** el despliegue de AWS. Imagen construida desde `Nexus-Battle-Auction` en el commit `0a954f1` (PR #99), PostgreSQL 17, Caddy 2 con el `compose/Caddyfile` real de este repositorio.
 - **Método:** ejecutado contra contenedores reales con el límite de memoria de producción (`mem_limit: 160m`, `compose/nodes/app.yml`). Los scripts están en `scripts/realtime/` de `Nexus-Battle-Auction` (PR #101) y se reproducen con su `README.md`.
-- **Alcance:** la verificación del **servidor** es del 2026-10-07. La del **cliente de la Web** (TASK EN-034.4, [Web#283](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/283)) es del 2026-10-14, cuando HU-87 y HU-88 ya habían dejado el módulo de Subasta en la Web; ver «Verificación del cliente de la Web». **Ninguna se hizo en un navegador ni con dos personas.**
+- **Alcance:** la verificación del **servidor** es del 2026-10-07. La del **cliente de la Web** (TASK EN-034.4, [Web#283](https://github.com/Dabji/Nexus-Battle-Web/pull/283)) es del 2026-10-14, cuando HU-87 y HU-88 ya habían dejado el módulo de Subasta en la Web; ver «Verificación del cliente de la Web». **Ninguna se hizo en un navegador ni con dos personas.**
 
 ## Criterios de aceptación de EN-034
 
@@ -71,7 +71,7 @@ El gateway, el hub y los tickets **reales** de la imagen sobre un servidor propi
 
 ## Verificación del cliente de la Web (2026-10-14)
 
-El hook `useAuctionRealtime` de producción ([Web#283](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/283)) se ejecutó **sin dobles de socket ni de ticket** contra Caddy (el `Caddyfile` real), Auction (imagen construida desde `develop`) y PostgreSQL. Las pruebas están en `scripts/realtime-live/` de la Web, **fuera del CI**, y se reproducen con su `README.md`. Cada "sesión" es un `QueryClient` independiente con consultas montadas, y lo que se mide es **cuántas veces se vuelve a leer**.
+El hook `useAuctionRealtime` de producción ([Web#283](https://github.com/Dabji/Nexus-Battle-Web/pull/283)) se ejecutó **sin dobles de socket ni de ticket** contra Caddy (el `Caddyfile` real), Auction (imagen construida desde `develop`) y PostgreSQL. Las pruebas están en `scripts/realtime-live/` de la Web, **fuera del CI**, y se reproducen con su `README.md`. Cada "sesión" es un `QueryClient` independiente con consultas montadas, y lo que se mide es **cuántas veces se vuelve a leer**.
 
 | Prueba (realtime encendido) | Resultado |
 | --- | --- |
@@ -99,6 +99,6 @@ El hook `useAuctionRealtime` de producción ([Web#283](https://github.com/Nexus-
 
 ## Pendiente para cerrar EN-034
 
-1. **Fusionar el cliente de la Web** ([Web#283](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/283), TASK EN-034.4, #586).
+1. **Fusionar el cliente de la Web** ([Web#283](https://github.com/Dabji/Nexus-Battle-Web/pull/283), TASK EN-034.4, #586).
 2. **Prueba visual con dos navegadores y dos cuentas**, viendo el indicador «En vivo», una puja reflejada sin recargar, la reconexión y un estado terminal que oculte las acciones. Con filtros y páginas de Marketplace en pantalla (CA-05).
 3. **Verificación en el despliegue** (AWS), con el sitio público con TLS y autenticación por JWT, cuando se active `AUCTION_REALTIME_ENABLED`.

@@ -1,12 +1,12 @@
 # HU-09 — Evidencia: experiencia por derrota de un rival (JvE)
 
-- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#18](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/18)
-- **Tasks:** [#439](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/439) (diseño), [#440](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/440) (Combat), [#441](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/441) (Player-Inventory), [#442](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/442) (Missions), [#443](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/443) (Web), [#444](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/444) (E2E)
+- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#18](https://github.com/Dabji/Nexus-Battle-Management/issues/18)
+- **Tasks:** [#439](https://github.com/Dabji/Nexus-Battle-Management/issues/439) (diseño), [#440](https://github.com/Dabji/Nexus-Battle-Management/issues/440) (Combat), [#441](https://github.com/Dabji/Nexus-Battle-Management/issues/441) (Player-Inventory), [#442](https://github.com/Dabji/Nexus-Battle-Management/issues/442) (Missions), [#443](https://github.com/Dabji/Nexus-Battle-Management/issues/443) (Web), [#444](https://github.com/Dabji/Nexus-Battle-Management/issues/444) (E2E)
 - **Requisito trazado:** `RF-09`
 - **Bounded context:** Missions (coordinación) + Combat (tirada) + Player/Inventory (estado del héroe)
 - **Contrato entregado:** [hu-09-experience-reward-v1](../contracts/hu-09-experience-reward-v1.md)
 - **Reporte de ejecución:** [`hu-09-ejecucion-e2e.json`](hu-09-ejecucion-e2e.json) — **13/13 escenarios en verde** (`S-00` a `S-12`), regenerado con la tabla de HU-08 vigente
-- **Estado:** **técnicamente verificada y lista para revisión y aceptación.** Las tres piezas de la cadena —Combat, Missions y Player/Inventory— están implementadas y la cadena se recorre de extremo a extremo con los criterios funcionales definitivos de [#18](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/18): **`P-2` está CERRADA** (redondeo al entero más próximo) y **`CA-08` se rige por la derrota válida de un NPC**.
+- **Estado:** **técnicamente verificada y lista para revisión y aceptación.** Las tres piezas de la cadena —Combat, Missions y Player/Inventory— están implementadas y la cadena se recorre de extremo a extremo con los criterios funcionales definitivos de [#18](https://github.com/Dabji/Nexus-Battle-Management/issues/18): **`P-2` está CERRADA** (redondeo al entero más próximo) y **`CA-08` se rige por la derrota válida de un NPC**.
   **La HU NO está aceptada ni cerrada por este documento**: falta la revisión por pares y la aprobación del PO (`CA-09`). La visualización en Web (`#443`) no forma parte de esta verificación.
 
 ## Lo primero: qué NO dice este documento
@@ -45,9 +45,9 @@ Y dice, en su propia tabla, **qué piezas se ejercen de verdad y cuáles se sust
 | Aceptación del PO | **PENDIENTE** (`P-2` ya no la condiciona: está cerrada) |
 | Visualización en Web (`#443`) | **No entra** en esta verificación; la superficie pública es el reporte de misión de HU-74 |
 | Escala, carga y concurrencia reales | **No comprobado**: el escenario es 1 jugador, 1 héroe y un servicio por pieza |
-| La ruta interna de perfil de héroe (`HU-71.2`) | **Sustituida** por el doble de desarrollo. La ruta **ya está en `develop`** (Player-Inventory PR [#48](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/48), mergeado el 2026-09-24), pero la cadena **todavía no se ha migrado** a ella ni se ha vuelto a medir: es un pendiente real |
+| La ruta interna de perfil de héroe (`HU-71.2`) | **Sustituida** por el doble de desarrollo. La ruta **ya está en `develop`** (Player-Inventory PR [#48](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/48), mergeado el 2026-09-24), pero la cadena **todavía no se ha migrado** a ella ni se ha vuelto a medir: es un pendiente real |
 | Producción real (Cognito, AWS, réplicas) | **No comprobado**: no hay Cognito en la cadena y los contenedores son locales |
-| El escenario en Linux, en CI | **Comprobado** en su día (12/12 en el PR [#19](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/19)); **la ejecución de esta actualización está en el CI de su PR** — ver «La cadena también corre en CI» |
+| El escenario en Linux, en CI | **Comprobado** en su día (12/12 en el PR [#19](https://github.com/Dabji/Nexus-Battle-Missions/pull/19)); **la ejecución de esta actualización está en el CI de su PR** — ver «La cadena también corre en CI» |
 | Que la simulación de la misión la produzca Combat | **NO comprobado**: se sustituye, con el motivo medido. Ver «Un hallazgo» |
 
 ### Qué piezas fueron REALES y cuáles simuladas
@@ -59,10 +59,10 @@ Las tres piezas de la cadena son **código de producción en ejecución**, no do
 | Missions | **REAL** | La aplicación NestJS real de este repositorio, con `PERSISTENCE_DRIVER=postgres` sobre un PostgreSQL 17 en contenedor. Sus adaptadores son los de producción: `PostgresExperienceRewardRepository`, `PostgresReportRepository`, `CombatExperienceRollClient`, `PlayerInventoryExperienceClient` — el caso `S-00` **afirma el nombre de la clase** que el contenedor resolvió para cada token, así que un doble colado se vería |
 | Combat | **REAL, como proceso** | `node dist/main.js` del repositorio hermano, sobre un MongoDB 8 real en réplica, con sus planificadores encendidos. Es quien **tira el dado**: las 19 caras de `S-01` salen de su motor centralizado, y el lote queda persistido en `experience-rolls` con el `operationId` del contrato |
 | Player/Inventory | **REAL, como proceso** | `node dist/main.js` del repositorio hermano, sobre el mismo MongoDB. Es quien **acredita**: los asientos de `experience_grants` y el documento `hero-progressions` que se leen en los casos son los suyos, escritos por su propia ruta interna |
-| Resultado de la simulación de Combat (HU-72) | **SUSTITUIDO** | `COMBAT_SIMULATION_DRIVER=memory`, el doble de desarrollo (`ScriptedCombatSimulation`). **No es que Combat no exista** — su ingreso de simulación está en `develop` desde el PR [#44](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/44) —: cuando se midió (con el perfil del doble), **rechazaba el contenido** con `422 MISSION_CONTENT_INVALID` porque lo primero que valida es `hero.profile.effectiveStats` y `hero.profile.subtype`, y el perfil del doble no los trae. Véase «Un hallazgo», más abajo. **No se sustituye nada de HU-09**: las derrotas que produce ese doble son las del contenido de la misión, y a partir de ahí la tirada, el cálculo y la acreditación son los reales |
+| Resultado de la simulación de Combat (HU-72) | **SUSTITUIDO** | `COMBAT_SIMULATION_DRIVER=memory`, el doble de desarrollo (`ScriptedCombatSimulation`). **No es que Combat no exista** — su ingreso de simulación está en `develop` desde el PR [#44](https://github.com/Dabji/Nexus-Battle-Combat/pull/44) —: cuando se midió (con el perfil del doble), **rechazaba el contenido** con `422 MISSION_CONTENT_INVALID` porque lo primero que valida es `hero.profile.effectiveStats` y `hero.profile.subtype`, y el perfil del doble no los trae. Véase «Un hallazgo», más abajo. **No se sustituye nada de HU-09**: las derrotas que produce ese doble son las del contenido de la misión, y a partir de ahí la tirada, el cálculo y la acreditación son los reales |
 | Bitácora de la simulación en `S-12` | **SUSTITUIDA, y solo ahí** | Para reproducir una misión `FAILED` **con NPC ya derrotados** (`CA-08`) se parte de la bitácora del doble de desarrollo y se recorta tras la tercera derrota, cerrándola con `HERO_DEFEATED` (`DefeatedAfterKillsSimulation`). **No es una simulación real de Combat**, y por eso este escenario no permite afirmar «cadena totalmente real»: la afirmación que sostiene es *«una misión final `FAILED` NO revoca la XP de los NPC válidamente derrotados»*. Las tiradas de Combat, la coordinación de Missions, la acreditación de Player/Inventory y el reporte **sí** son reales |
-| Perfil del héroe (HU-71.2) | **SUSTITUIDO** | `HERO_ABILITIES_DRIVER=memory`. Es **la misma dependencia** que la fila del resultado de la simulación. La ruta interna de perfil (Player-Inventory PR [#48](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/48)) **ya está en `develop`**; falta migrar la cadena a `HERO_ABILITIES_DRIVER=http` y `COMBAT_SIMULATION_DRIVER=http` y volver a medir |
-| Compromiso del héroe | **SUSTITUIDO** | `HERO_COMMITMENTS_DRIVER=memory`. La ruta existe ya en `develop` (HU-70, PR [#50](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/50)), pero no se ha cambiado en esta Task: no aporta nada a la cadena de la recompensa |
+| Perfil del héroe (HU-71.2) | **SUSTITUIDO** | `HERO_ABILITIES_DRIVER=memory`. Es **la misma dependencia** que la fila del resultado de la simulación. La ruta interna de perfil (Player-Inventory PR [#48](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/48)) **ya está en `develop`**; falta migrar la cadena a `HERO_ABILITIES_DRIVER=http` y `COMBAT_SIMULATION_DRIVER=http` y volver a medir |
+| Compromiso del héroe | **SUSTITUIDO** | `HERO_COMMITMENTS_DRIVER=memory`. La ruta existe ya en `develop` (HU-70, PR [#50](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/50)), pero no se ha cambiado en esta Task: no aporta nada a la cadena de la recompensa |
 | Testimonio del jugador | **SUSTITUIDO** | Un verificador de tokens fijo: no hay Cognito en la cadena. Solo afecta a *quién* llama al reporte, no a la cadena de la recompensa |
 | Puerto de tirada en `S-02` | **SUSTITUIDO, y solo ahí** | Para cubrir las **ocho** caras en una sola misión se guioniza el puerto de tirada con caras `1..8` en ciclo. **La acreditación sigue siendo la real de Player/Inventory**, y `S-01` —el caso de la cadena completa— usa la tirada **real** de Combat |
 | Reloj | **NO se sustituye** | Los clientes internos firman con HMAC y Player/Inventory acepta un sello de ±30 s: adelantar el reloj rompería la cadena. El tiempo se maneja con dos **datos de partida**: la ventana de la matrícula se desplaza al pasado (una hora exacta, terminando un segundo antes) y el escalonado de reintento se vence escribiendo `next_attempt_at` |
@@ -141,7 +141,7 @@ Las dos últimas importan por lo mismo: hacían creer que el pendiente era «que
 
 ### La cadena se re-verificó tras el contenido v2
 
-Mientras esta Task estaba abierta, `develop` de Missions recibió dos PRs grandes (misiones jugables, contenido editable y logros: [#15](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/15) y [#20](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/20)) y los dos hermanos avanzaron. La rama se rebasó y **se volvió a medir todo**:
+Mientras esta Task estaba abierta, `develop` de Missions recibió dos PRs grandes (misiones jugables, contenido editable y logros: [#15](https://github.com/Dabji/Nexus-Battle-Missions/pull/15) y [#20](https://github.com/Dabji/Nexus-Battle-Missions/pull/20)) y los dos hermanos avanzaron. La rama se rebasó y **se volvió a medir todo**:
 
 | Qué cambió | Efecto en la cadena |
 | --- | --- |
@@ -153,7 +153,7 @@ Que el escenario aguantara el contenido v2 sin cambiar sus afirmaciones de fondo
 
 ### Un hallazgo: por qué se sigue sustituyendo la simulación
 
-El reporte declaraba que el resultado de la simulación se sustituía porque «Combat todavía no produce bitácoras y su ingreso responde `503`». **Eso dejó de ser cierto**: el ingreso está en `develop` desde el PR [Combat #44](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/44).
+El reporte declaraba que el resultado de la simulación se sustituía porque «Combat todavía no produce bitácoras y su ingreso responde `503`». **Eso dejó de ser cierto**: el ingreso está en `develop` desde el PR [Combat #44](https://github.com/Dabji/Nexus-Battle-Combat/pull/44).
 
 Se comprobó de verdad, poniendo `COMBAT_SIMULATION_DRIVER=http` y ejecutando la cadena:
 
@@ -164,7 +164,7 @@ Se comprobó de verdad, poniendo `COMBAT_SIMULATION_DRIVER=http` y ejecutando la
 | Se mira qué valida Combat primero | `hero.profile.effectiveStats` y `hero.profile.subtype` (`mission-simulation-request.ts`, líneas 203-207) |
 | Se mira qué envía Missions | El perfil del doble de `HERO_ABILITIES_DRIVER=memory`: `{ heroId, abilities }`, **sin** `subtype` ni `effectiveStats` |
 
-**Conclusión:** la sustitución del resultado de la simulación y la del perfil del héroe son **la misma dependencia**, y esa dependencia es `HU-71.2` (Player-Inventory PR [#48](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/48)), que **cuando se midió estaba abierta y hoy ya está mergeada** (2026-09-24). No se sostiene diciendo «Combat no existe»: existía y **rechazaba lo que Missions podía enviarle con el perfil del doble**. **Lo medido entonces no se ha repetido con el perfil real**: retirar la sustitución exige migrar `HERO_ABILITIES_DRIVER` y `COMBAT_SIMULATION_DRIVER` a `http` y volver a medir, y hasta entonces sigue siendo un doble declarado.
+**Conclusión:** la sustitución del resultado de la simulación y la del perfil del héroe son **la misma dependencia**, y esa dependencia es `HU-71.2` (Player-Inventory PR [#48](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/48)), que **cuando se midió estaba abierta y hoy ya está mergeada** (2026-09-24). No se sostiene diciendo «Combat no existe»: existía y **rechazaba lo que Missions podía enviarle con el perfil del doble**. **Lo medido entonces no se ha repetido con el perfil real**: retirar la sustitución exige migrar `HERO_ABILITIES_DRIVER` y `COMBAT_SIMULATION_DRIVER` a `http` y volver a medir, y hasta entonces sigue siendo un doble declarado.
 
 ### Reporte de ejecución
 
@@ -202,12 +202,12 @@ La cobertura es **informativa y deliberadamente sin umbral**: los umbrales viven
 
 ### La cadena también corre en CI, sobre los tres repositorios
 
-El workflow [`cadena-hu-09.yml`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/blob/develop/.github/workflows/cadena-hu-09.yml) de Missions clona los tres repositorios, compila los hermanos y publica el reporte como artefacto durante 30 días.
+El workflow [`cadena-hu-09.yml`](https://github.com/Dabji/Nexus-Battle-Missions/blob/develop/.github/workflows/cadena-hu-09.yml) de Missions clona los tres repositorios, compila los hermanos y publica el reporte como artefacto durante 30 días.
 
 | Ejecución | Ref de los hermanos | Resultado |
 | --- | --- | --- |
-| [PR #19, `pull_request`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/actions/runs/36001296059) | `develop` de los dos | 12/12 en verde en Linux (verificación **anterior** a los criterios definitivos, con la tabla previa de HU-08) |
-| [Lanzada a mano](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/actions/runs/35959730007) | Combat `test/hu-09-6-control-guarda-azar` | 12/12 en verde, antes de que ese PR estuviera mergeado (histórico) |
+| [PR #19, `pull_request`](https://github.com/Dabji/Nexus-Battle-Missions/actions/runs/36001296059) | `develop` de los dos | 12/12 en verde en Linux (verificación **anterior** a los criterios definitivos, con la tabla previa de HU-08) |
+| [Lanzada a mano](https://github.com/Dabji/Nexus-Battle-Missions/actions/runs/35959730007) | Combat `test/hu-09-6-control-guarda-azar` | 12/12 en verde, antes de que ese PR estuviera mergeado (histórico) |
 | PR de esta actualización (`fix/hu-09-finalizar-redondeo-ca-08`) | `develop` de los dos | **El resultado en Linux es el del CI de ese PR**; este documento no lo anticipa |
 
 Tres cosas que conviene saber al leer el artefacto de CI:
@@ -273,7 +273,7 @@ Los que había el 2026-09-23 y lo que ha pasado con cada uno. **Ninguno bloquea 
 | **HU-08** (#17) | **Resuelto**: `HeroProgression` y el umbral por nivel están en `develop` de Player-Inventory (`f54e176`, `6ba0f5e`) | `#441` compila y acredita; `S-03` comprueba la subida de nivel con la tabla vigente |
 | **HU-24** (#71) | `closed` | El motor existe: `BoundedRandom.nextInt(8) + 1`, y es el que tira en `S-01` |
 | **Cadena de Misiones** | **Resuelto**: `HU-70`, `HU-71`, `HU-72`, `HU-74`, `HU-75` y `HU-76` están implementados en `develop` de Missions | `#442` existe y la cadena se recorre entera |
-| **HU-71.2 — ruta interna del perfil de héroe** | **Resuelto en `develop`** (Player-Inventory PR [#48](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/48), mergeado el 2026-09-24); **la cadena aún no se migró** | Era la causa de las dos sustituciones (resultado de la simulación y perfil del héroe): con el perfil del doble, Combat **rechazaba** el contenido. Migrar la cadena a `http` y volver a medir es un pendiente real, **no** una dependencia externa |
+| **HU-71.2 — ruta interna del perfil de héroe** | **Resuelto en `develop`** (Player-Inventory PR [#48](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/48), mergeado el 2026-09-24); **la cadena aún no se migró** | Era la causa de las dos sustituciones (resultado de la simulación y perfil del héroe): con el perfil del doble, Combat **rechazaba** el contenido. Migrar la cadena a `http` y volver a medir es un pendiente real, **no** una dependencia externa |
 | **Combat #49 — control negativo de la guarda del azar** | **Resuelto**: mergeado en `develop` | Mientras no estuvo, el job `Cadena HU-09` del PR de Missions se puso rojo en `S-11` **con razón**: la guarda que la cadena ejecuta es la de Combat y todavía no sabía fallar. Ese rojo se verificó antes de mergear lanzando el workflow a mano con `combat_ref` |
 | **Web** (`#443`) | Sin empezar | No afecta a esta verificación: la superficie pública de HU-09 es el reporte de misión de HU-74, no una pantalla nueva |
 
@@ -339,19 +339,19 @@ Sin decimales en ningún punto, y con el nivel máximo 8 sin descarte de experie
 
 | Task | Repositorio | PR | Estado |
 | --- | --- | --- | --- |
-| `#439` diseño y contrato | Infrastructure | [#147](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/147) | mergeado |
-| `#440` tirada en Combat | Combat | [#43](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/43) | mergeado |
-| `#441` acreditación en Player/Inventory | Player-Inventory | [#47](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/47) | mergeado |
-| `#442` coordinación y fórmula en Missions | Missions | [#17](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/17) (1/3 y 2/3) y [#18](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/18) (3/3: la línea en el reporte) | **#17 cerrado** (su contenido llegó a `develop` con #18), #18 mergeado |
+| `#439` diseño y contrato | Infrastructure | [#147](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/147) | mergeado |
+| `#440` tirada en Combat | Combat | [#43](https://github.com/Dabji/Nexus-Battle-Combat/pull/43) | mergeado |
+| `#441` acreditación en Player/Inventory | Player-Inventory | [#47](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/47) | mergeado |
+| `#442` coordinación y fórmula en Missions | Missions | [#17](https://github.com/Dabji/Nexus-Battle-Missions/pull/17) (1/3 y 2/3) y [#18](https://github.com/Dabji/Nexus-Battle-Missions/pull/18) (3/3: la línea en el reporte) | **#17 cerrado** (su contenido llegó a `develop` con #18), #18 mergeado |
 | `#443` visualización de la experiencia en Web | Web | — | **sin empezar**; fuera de esta verificación |
-| `#444` control negativo de la guarda del azar | Combat | [#49](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/49) | mergeado |
-| `#444` cadena E2E, guardas y workflow | Missions | [#19](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/19); fixtures [#22](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/22) y umbrales de HU-08 [#24](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/24) | mergeados |
+| `#444` control negativo de la guarda del azar | Combat | [#49](https://github.com/Dabji/Nexus-Battle-Combat/pull/49) | mergeado |
+| `#444` cadena E2E, guardas y workflow | Missions | [#19](https://github.com/Dabji/Nexus-Battle-Missions/pull/19); fixtures [#22](https://github.com/Dabji/Nexus-Battle-Missions/pull/22) y umbrales de HU-08 [#24](https://github.com/Dabji/Nexus-Battle-Missions/pull/24) | mergeados |
 | Alineación definitiva (`P-2` cerrada, `CA-08`, `S-12`) | Missions · Infrastructure | PR de Missions `fix/hu-09-finalizar-redondeo-ca-08` · PR de Infrastructure `docs/hu-09-cerrar-p2-ca-08` | **abiertos, sin mergear** |
-| `#444` esta evidencia y el reporte | Infrastructure | [#157](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/157), [#158](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/158) | mergeados |
+| `#444` esta evidencia y el reporte | Infrastructure | [#157](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/157), [#158](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/158) | mergeados |
 
 **Ninguno de estos PRs cierra la User Story #18.** Cierran Tasks subordinadas; la aceptación de la HU exige la revisión por pares y la aprobación del PO.
 
-> **Nota sobre la numeración, porque induce a error.** En el código y en algunos documentos de Missions, el trabajo de la línea de experiencia en el reporte aparece como «HU-09.5», pero `#443` es **la vista en Web**: ese trabajo pertenece a `#442` (HU-09.4). Esta tabla usa los títulos de Management, que es la fuente. La documentación de Missions se ha corregido en el PR [#19](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/19).
+> **Nota sobre la numeración, porque induce a error.** En el código y en algunos documentos de Missions, el trabajo de la línea de experiencia en el reporte aparece como «HU-09.5», pero `#443` es **la vista en Web**: ese trabajo pertenece a `#442` (HU-09.4). Esta tabla usa los títulos de Management, que es la fuente. La documentación de Missions se ha corregido en el PR [#19](https://github.com/Dabji/Nexus-Battle-Missions/pull/19).
 
 ## Archivos de este entregable
 

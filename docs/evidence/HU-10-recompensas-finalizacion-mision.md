@@ -1,7 +1,7 @@
 # HU-10 — Evidencia de liquidación de recompensas de finalización
 
-- **Historia:** [HU-10 #19](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/19) · `RF-10`
-- **Task de evidencia:** [HU-10.7 #457](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/457)
+- **Historia:** [HU-10 #19](https://github.com/Dabji/Nexus-Battle-Management/issues/19) · `RF-10`
+- **Task de evidencia:** [HU-10.7 #457](https://github.com/Dabji/Nexus-Battle-Management/issues/457)
 - **Ejecución registrada:** 2026-10-01, 18 escenarios `PASS`, 0 `FAILED`, 2 `SKIPPED`.
 - **Reporte generado:** [`hu-10-ejecucion-e2e.json`](hu-10-ejecucion-e2e.json). Es la salida del runner; no se editaron resultados a mano.
 - **Estado:** la capacidad contractual de liquidación está verificada en sus tres autoridades. Esta evidencia **no cierra** la Task ni la HU: quedan revisión humana, CI de los PR y dos escenarios de Combat declaradamente fuera de la cadena real.
@@ -112,7 +112,7 @@ líneas HU-10 y su transición. La línea XP incluye progresión únicamente des
 de `CREDITED`; créditos y productos conservan cantidad sin progresión.
 
 Web no se modificó ni se lanzó un navegador por ceremonia. La PR
-[Web #188](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/188), ya
+[Web #188](https://github.com/Dabji/Nexus-Battle-Web/pull/188), ya
 integrada en `develop`, cubre XP, créditos con cantidad, producto, estados,
 polling, progresión y ausencia de autoridad de dominio en el cliente.
 
