@@ -1,7 +1,7 @@
 # HU-29 — Evidencia del diseño y de la implementación del bloqueo de equipamiento en combate
 
-- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#76](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/76)
-- **Tasks:** [#231](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/231) (diseño) · [#232](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/232) (implementación) · [#233](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/233) (pruebas de aceptación)
+- **Issue central:** [Nexus-Battle-VI/Nexus-Battle-Management#76](https://github.com/Dabji/Nexus-Battle-Management/issues/76)
+- **Tasks:** [#231](https://github.com/Dabji/Nexus-Battle-Management/issues/231) (diseño) · [#232](https://github.com/Dabji/Nexus-Battle-Management/issues/232) (implementación) · [#233](https://github.com/Dabji/Nexus-Battle-Management/issues/233) (pruebas de aceptación)
 - **Fecha de esta revisión:** 2026-10-01 (diseño original del 2026-09-23/24; esta revisión audita `develop` real, añade la verificación de extremo a extremo entre los dos servicios reales y la presentación en Web)
 - **Requisito trazado:** `RF-29`
 - **Bounded context:** Player / Inventory (regla y compromiso) · Combat (lifecycle y compromiso saliente) · Web (presentación)
@@ -18,13 +18,13 @@ dos PR todavía abiertos, sin mergear.
 | Pieza | Repositorio / PR | Estado |
 | --- | --- | --- |
 | Diseño de la regla | Player-Inventory `docs/hu-29-bloqueo-equipamiento-combate.md` (PR #45) | **Mergeado** |
-| Contrato del compromiso de batalla | Infrastructure [#165](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/165) | **Mergeado** (`9e9bed38c4c8acfea995509b1c3186db28be8a65`) |
-| Evidencia y SAD (esta Task, versión anterior) | Infrastructure [#148](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/148) | **Mergeado** (`780166f9ef174cab7eb4e7b135c918f36c4e8a75`) |
-| Guard, `locked`, compromiso `BATTLE`, rutas internas | Player-Inventory [#26](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/26) | **Mergeado** (`ff0e13f2b6a8d6f7257ad679381489ca1b7e8990`) |
-| Matriz P1/P2/P3 + registro | Player-Inventory [#59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/59) | **Mergeado** (`db7a9dbdfd1739a48ba53ed7ecd7168ac0b649b5`) |
-| Comprometer al iniciar, liberar al terminar | Combat [#55](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/55) | **Mergeado** (`eff40a34673dbf668407bf29c723e1fb4d7bcff7`) |
-| Presentación (`locked`, `409 battle_lock`) | Web [#191](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/191) | **Abierto, sin mergear** (`2255194b274f401ef5d20371023e5d9b819ae34b`). El PR anterior, Web #90, se cerró sin mergear; esta rama es nueva, auditada contra el `develop` actual |
-| Verificación de extremo a extremo entre los dos servicios reales | Combat [#62](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/62) | **Abierto, sin mergear** (`f471f26595b5e61197113c28293dee9d00360e88`). 13/13 escenarios en verde, 4 ejecuciones consecutivas |
+| Contrato del compromiso de batalla | Infrastructure [#165](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/165) | **Mergeado** (`9e9bed38c4c8acfea995509b1c3186db28be8a65`) |
+| Evidencia y SAD (esta Task, versión anterior) | Infrastructure [#148](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/148) | **Mergeado** (`780166f9ef174cab7eb4e7b135c918f36c4e8a75`) |
+| Guard, `locked`, compromiso `BATTLE`, rutas internas | Player-Inventory [#26](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/26) | **Mergeado** (`ff0e13f2b6a8d6f7257ad679381489ca1b7e8990`) |
+| Matriz P1/P2/P3 + registro | Player-Inventory [#59](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/59) | **Mergeado** (`db7a9dbdfd1739a48ba53ed7ecd7168ac0b649b5`) |
+| Comprometer al iniciar, liberar al terminar | Combat [#55](https://github.com/Dabji/Nexus-Battle-Combat/pull/55) | **Mergeado** (`eff40a34673dbf668407bf29c723e1fb4d7bcff7`) |
+| Presentación (`locked`, `409 battle_lock`) | Web [#191](https://github.com/Dabji/Nexus-Battle-Web/pull/191) | **Abierto, sin mergear** (`2255194b274f401ef5d20371023e5d9b819ae34b`). El PR anterior, Web #90, se cerró sin mergear; esta rama es nueva, auditada contra el `develop` actual |
+| Verificación de extremo a extremo entre los dos servicios reales | Combat [#62](https://github.com/Dabji/Nexus-Battle-Combat/pull/62) | **Abierto, sin mergear** (`f471f26595b5e61197113c28293dee9d00360e88`). 13/13 escenarios en verde, 4 ejecuciones consecutivas |
 | Esta revisión de evidencia/SAD/README | Infrastructure (esta rama, `docs/hu-29-final-acceptance`) | **Abierta, sin mergear** |
 
 **Este documento no declara la HU aceptada.** El backend está mergeado y verificado; la aceptación de
@@ -142,7 +142,7 @@ ningún archivo de producción de este repositorio: ya cumplía el contrato ínt
 siempre se sustituía por un doble (`recordingBattleCommitments()`) en las suites de Combat; nadie
 había demostrado que Combat realmente provoca el bloqueo en un Player-Inventory real.
 
-**Dónde vive:** Combat PR [#62](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/62),
+**Dónde vive:** Combat PR [#62](https://github.com/Dabji/Nexus-Battle-Combat/pull/62),
 `test/e2e/hu-29/equipment-lock.e2e.spec.ts`, fuera de `test:db`/CI (script dedicado
 `npm run test:e2e:hu-29`): necesita el repositorio Player-Inventory desplegado localmente, en el
 mismo checkout multirepo, porque levanta su build real como proceso aparte. El runner de GitHub
@@ -204,7 +204,7 @@ repositorio, declarada en el propio spec y en `jest.e2e-hu29.config.ts`).
 
 ## Presentación en Web (Task #232, alcance de interfaz)
 
-**Dónde vive:** Web PR [#191](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/191), rama
+**Dónde vive:** Web PR [#191](https://github.com/Dabji/Nexus-Battle-Web/pull/191), rama
 `feat/hu-29-finalize-battle-lock-feedback`. El PR anterior (#90) se cerró sin mergear; esta rama es
 nueva, auditada contra el `develop` actual de Web, sin cherry-pick de aquel trabajo.
 
@@ -280,8 +280,8 @@ La evidencia separa tres capas: **backend** (requisito impuesto por Player-Inven
 
 ## Lo que falta para cerrar HU-29
 
-1. **Mergear** Web [#191](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/191) y Combat
-   [#62](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/62). El backend (Player-Inventory
+1. **Mergear** Web [#191](https://github.com/Dabji/Nexus-Battle-Web/pull/191) y Combat
+   [#62](https://github.com/Dabji/Nexus-Battle-Combat/pull/62). El backend (Player-Inventory
    #26/#59, Combat #55, contrato Infrastructure #165/#148) ya está en `develop`.
 2. **Mergear** esta revisión de Infrastructure (evidencia, SAD, README).
 3. **Revisión por pares** de los PR abiertos y aceptación del PO.

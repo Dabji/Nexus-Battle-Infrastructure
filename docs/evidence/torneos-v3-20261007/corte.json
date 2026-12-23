@@ -86,35 +86,35 @@
       "head": "0df09ddc954d51694cd99b4e6a86889472c02eae",
       "branch": "codex/medinax-pr133",
       "changedPaths": 8,
-      "origin": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure.git",
+      "origin": "https://github.com/Dabji/Nexus-Battle-Infrastructure.git",
       "path": "Nexus-Battle-Infrastructure"
     },
     {
       "head": "df2c5441e31a872d8eafd67d1bdf09711a219883",
       "branch": "feat/hu-77-84-inscripcion",
       "changedPaths": 86,
-      "origin": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Tournament.git",
+      "origin": "https://github.com/Dabji/Nexus-Battle-Tournament.git",
       "path": "Nexus-Battle-Tournament"
     },
     {
       "head": "a487eb2d2c7ad633cc81e0e3e336df2c945b656d",
       "branch": "feat/tournament-local-initial",
       "changedPaths": 391,
-      "origin": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Web.git",
+      "origin": "https://github.com/Dabji/Nexus-Battle-Web.git",
       "path": "Nexus-Battle-Web"
     },
     {
       "head": "ef10577683048a445d0d479f10582cb4fc50a1fd",
       "branch": "main",
       "changedPaths": 0,
-      "origin": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat.git",
+      "origin": "https://github.com/Dabji/Nexus-Battle-Combat.git",
       "path": "tmp/Nexus-Battle-Combat-review"
     },
     {
       "head": "c9446f8e3ccabd8eda14ff7fd3fde107d3361cf8",
       "branch": "feat/torneos-cierre-observacion-20261006",
       "changedPaths": 0,
-      "origin": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Tournament.git",
+      "origin": "https://github.com/Dabji/Nexus-Battle-Tournament.git",
       "path": "tmp/torneos-publicacion-2026-10-06/Nexus-Battle-Tournament"
     },
     {
@@ -128,21 +128,21 @@
       "head": "2679af41c47519578bbb21fbd82ebb4521b3869d",
       "branch": "feat/tournament-modes-hu85-20261007",
       "changedPaths": 37,
-      "origin": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Tournament.git",
+      "origin": "https://github.com/Dabji/Nexus-Battle-Tournament.git",
       "path": "tmp/tournament-modes-hu85-20261007"
     },
     {
       "head": "7df51d81a249335c67f0a7ce0845a0f5747d2339",
       "branch": "feat/tournament-room-cardinality",
       "changedPaths": 0,
-      "origin": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat.git",
+      "origin": "https://github.com/Dabji/Nexus-Battle-Combat.git",
       "path": "tmp/hu85-combat"
     },
     {
       "head": "59df33012bf5d6153d5075b0b96e4f9929c00f15",
       "branch": "feat/tournament-formats-tree-20261007",
       "changedPaths": 43,
-      "origin": "https://github.com/Nexus-Battle-VI/Nexus-Battle-Web.git",
+      "origin": "https://github.com/Dabji/Nexus-Battle-Web.git",
       "path": "tmp/torneos-modalidades-arboles-20261007/Nexus-Battle-Web"
     }
   ],
