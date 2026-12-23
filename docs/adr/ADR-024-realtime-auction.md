@@ -1,9 +1,9 @@
 # ADR-024 — Tiempo real para Subasta
 
-- **Estado:** **Accepted** el 2026-10-07 — aceptado por decisión de guishe2207 (responsable de las Tasks de EN-034), con revisión y fusión de [Infrastructure#208](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/208) por GabrielSastoque. No hay validación separada de Product Owners y Scrum Masters registrada (ver «Evidencia de aceptación»)
+- **Estado:** **Accepted** el 2026-10-07 — aceptado por decisión de guishe2207 (responsable de las Tasks de EN-034), con revisión y fusión de [Infrastructure#208](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/208) por GabrielSastoque. No hay validación separada de Product Owners y Scrum Masters registrada (ver «Evidencia de aceptación»)
 - **Fecha:** 2026-10-07
 - **Decide:** Arquitectura, con validación de Auction y Web
-- **Relacionado:** [ADR-004](ADR-004-identity-directory.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-010](ADR-010-reverse-proxy.md), [ADR-011](ADR-011-deployment-topology.md), [ADR-019](ADR-019-sprint-2-bounded-contexts.md), [ADR-020](ADR-020-realtime-combat.md), [EN-034 #523](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/523), [TASK EN-034.1 #583](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/583), [EPIC-07 #7](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/7), contrato borrador en [Nexus-Battle-Auction#98](https://github.com/Nexus-Battle-VI/Nexus-Battle-Auction/pull/98)
+- **Relacionado:** [ADR-004](ADR-004-identity-directory.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-010](ADR-010-reverse-proxy.md), [ADR-011](ADR-011-deployment-topology.md), [ADR-019](ADR-019-sprint-2-bounded-contexts.md), [ADR-020](ADR-020-realtime-combat.md), [EN-034 #523](https://github.com/Dabji/Nexus-Battle-Management/issues/523), [TASK EN-034.1 #583](https://github.com/Dabji/Nexus-Battle-Management/issues/583), [EPIC-07 #7](https://github.com/Dabji/Nexus-Battle-Management/issues/7), contrato borrador en [Nexus-Battle-Auction#98](https://github.com/Dabji/Nexus-Battle-Auction/pull/98)
 
 ## Contexto
 
@@ -124,7 +124,7 @@ El interruptor `AUCTION_REALTIME_ENABLED` desactiva el endpoint de suscripción 
 
 ## Evidencia de aceptación
 
-- **Aceptado el 2026-10-07** por decisión de guishe2207, responsable de las Tasks de EN-034. El PR [Infrastructure#208](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/208) fue aprobado y fusionado por GabrielSastoque. **No se ha registrado una validación separada de Product Owners y Scrum Masters**, que ADR-020 sí tuvo; si la gobernanza de [ADR-001](ADR-001-repository-strategy.md) la exige para este ADR, debe añadirse aquí como evidencia.
+- **Aceptado el 2026-10-07** por decisión de guishe2207, responsable de las Tasks de EN-034. El PR [Infrastructure#208](https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/208) fue aprobado y fusionado por GabrielSastoque. **No se ha registrado una validación separada de Product Owners y Scrum Masters**, que ADR-020 sí tuvo; si la gobernanza de [ADR-001](ADR-001-repository-strategy.md) la exige para este ADR, debe añadirse aquí como evidencia.
 - **Contrato publicado:** [auction-realtime-v1.md](../contracts/auction-realtime-v1.md).
 - **Aceptar no es implementar:** Auction todavía no tiene WebSocket. Se añade con TASK EN-034.2 (#584).
 - **Implementado** en Nexus-Battle-Auction#99 (TASK EN-034.2, Management #584): migracion 021 con `revision` y triggers `pg_notify`, oyente `LISTEN`, hub de suscripciones, tickets y gateway, todo tras `AUCTION_REALTIME_ENABLED` (apagado por defecto). La emision se resolvio en PostgreSQL y no en el codigo del repositorio: asi cubre todos los caminos de escritura y respeta «persistir y luego difundir» por construccion.

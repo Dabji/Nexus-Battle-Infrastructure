@@ -1,7 +1,7 @@
 # Contrato HU-17 — Inicio de batalla y orden de turnos (v1)
 
-- **Estado:** contrato de diseño de la Task [HU-17.1 #405](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/405), previo a la implementación de [#406](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/406) (Combat) y [#407](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/407) (Web). Hasta que esos PR se integren en `develop`, **lo descrito aquí es diseño, no capacidad desplegada**.
-- **Historia:** [HU-17 #26](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/26) · **RF-17** · [EPIC-06 #6](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/6) · Team Alfa.
+- **Estado:** contrato de diseño de la Task [HU-17.1 #405](https://github.com/Dabji/Nexus-Battle-Management/issues/405), previo a la implementación de [#406](https://github.com/Dabji/Nexus-Battle-Management/issues/406) (Combat) y [#407](https://github.com/Dabji/Nexus-Battle-Management/issues/407) (Web). Hasta que esos PR se integren en `develop`, **lo descrito aquí es diseño, no capacidad desplegada**.
+- **Historia:** [HU-17 #26](https://github.com/Dabji/Nexus-Battle-Management/issues/26) · **RF-17** · [EPIC-06 #6](https://github.com/Dabji/Nexus-Battle-Management/issues/6) · Team Alfa.
 - **Arquitectura aplicada, sin reabrirla:** [ADR-019](../adr/ADR-019-sprint-2-bounded-contexts.md) (Combat única autoridad), [ADR-020](../adr/ADR-020-realtime-combat.md) (`Accepted`: WebSocket nativo, ticket de un solo uso, `seq`, `commandId`, `resume`) y [ADR-021](../adr/ADR-021-combat-randomness-and-effect-table.md) (aleatoriedad HU-24). **No hay ADR nuevo:** ninguna decisión arquitectónica nueva; lo que sigue son decisiones técnicas de aplicación de esos ADR.
 - **Diagramas:** [secuencia](../diagrams/hu-17-sequence-battle-start.puml), [actividades](../diagrams/hu-17-activity-turn-order.puml) y [estados](../diagrams/hu-17-state-battle-room.puml).
 

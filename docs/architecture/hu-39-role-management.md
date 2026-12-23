@@ -2,8 +2,8 @@
 
 ## Trazabilidad
 
-- **Historia:** [HU-39 — Asignación de rol mediante RBAC](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/27)
-- **Diseño:** [TASK HU-39.1](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/237)
+- **Historia:** [HU-39 — Asignación de rol mediante RBAC](https://github.com/Dabji/Nexus-Battle-Management/issues/27)
+- **Diseño:** [TASK HU-39.1](https://github.com/Dabji/Nexus-Battle-Management/issues/237)
 - **Requisito:** `RF-39`
 - **Identidad previa:** HU-02 / [ADR-004](../adr/ADR-004-identity-directory.md)
 - **Evidencia de implementación:** [HU-39-asignacion-de-roles.md](../evidence/HU-39-asignacion-de-roles.md)

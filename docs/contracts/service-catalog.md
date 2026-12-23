@@ -4,19 +4,19 @@
 
 | Servicio | Repositorio | Puerto | Team | OpenAPI | Base de datos objetivo |
 | --- | --- | --- | --- | --- | --- |
-| Web | [Nexus-Battle-Web](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web) | 8080 | Alfa + Beta + Gama | — | — |
-| Account | [Nexus-Battle-Account](https://github.com/Nexus-Battle-VI/Nexus-Battle-Account) | 3000 | Alfa | `/api/docs` | PostgreSQL |
-| Notifications | [Nexus-Battle-Notifications](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications) | 3001 | Alfa | — (AsyncAPI) | — |
-| Player / Inventory | [Nexus-Battle-Player-Inventory](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory) | 3002 | Alfa | `/api/docs` | MongoDB |
-| Catalog | [Nexus-Battle-Catalog](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog) | 3003 | Gama | `/api/docs` | MongoDB |
-| Community | [Nexus-Battle-Community](https://github.com/Nexus-Battle-VI/Nexus-Battle-Community) | 3004 | Gama | `/api/docs` | PostgreSQL |
-| Commerce | [Nexus-Battle-Commerce](https://github.com/Nexus-Battle-VI/Nexus-Battle-Commerce) | 3005 | Beta | `/api/docs` | PostgreSQL |
-| Combat | [Nexus-Battle-Combat](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat) | 3006 | Alfa | `/api/docs` | MongoDB |
-| Missions | [Nexus-Battle-Missions](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions) | 3007 | Beta | `/api/docs` | PostgreSQL |
-| Auction | [Nexus-Battle-Auction](https://github.com/Nexus-Battle-VI/Nexus-Battle-Auction) | 3008 | Gama | `/api/docs` | PostgreSQL |
-| Wallet | [Nexus-Battle-Wallet](https://github.com/Nexus-Battle-VI/Nexus-Battle-Wallet) | 3009 | Gama | `/api/docs` | PostgreSQL |
-| Tournament | [Nexus-Battle-Tournament](https://github.com/Nexus-Battle-VI/Nexus-Battle-Tournament) | 3010 | Beta + Gama | `/api/docs` | PostgreSQL |
-| Chatbot | [Nexus-Battle-Chatbot](https://github.com/Nexus-Battle-VI/Nexus-Battle-Chatbot) | 3011 | Alfa | `/api/docs` (FastAPI) | PostgreSQL |
+| Web | [Nexus-Battle-Web](https://github.com/Dabji/Nexus-Battle-Web) | 8080 | Alfa + Beta + Gama | — | — |
+| Account | [Nexus-Battle-Account](https://github.com/Dabji/Nexus-Battle-Account) | 3000 | Alfa | `/api/docs` | PostgreSQL |
+| Notifications | [Nexus-Battle-Notifications](https://github.com/Dabji/Nexus-Battle-Notifications) | 3001 | Alfa | — (AsyncAPI) | — |
+| Player / Inventory | [Nexus-Battle-Player-Inventory](https://github.com/Dabji/Nexus-Battle-Player-Inventory) | 3002 | Alfa | `/api/docs` | MongoDB |
+| Catalog | [Nexus-Battle-Catalog](https://github.com/Dabji/Nexus-Battle-Catalog) | 3003 | Gama | `/api/docs` | MongoDB |
+| Community | [Nexus-Battle-Community](https://github.com/Dabji/Nexus-Battle-Community) | 3004 | Gama | `/api/docs` | PostgreSQL |
+| Commerce | [Nexus-Battle-Commerce](https://github.com/Dabji/Nexus-Battle-Commerce) | 3005 | Beta | `/api/docs` | PostgreSQL |
+| Combat | [Nexus-Battle-Combat](https://github.com/Dabji/Nexus-Battle-Combat) | 3006 | Alfa | `/api/docs` | MongoDB |
+| Missions | [Nexus-Battle-Missions](https://github.com/Dabji/Nexus-Battle-Missions) | 3007 | Beta | `/api/docs` | PostgreSQL |
+| Auction | [Nexus-Battle-Auction](https://github.com/Dabji/Nexus-Battle-Auction) | 3008 | Gama | `/api/docs` | PostgreSQL |
+| Wallet | [Nexus-Battle-Wallet](https://github.com/Dabji/Nexus-Battle-Wallet) | 3009 | Gama | `/api/docs` | PostgreSQL |
+| Tournament | [Nexus-Battle-Tournament](https://github.com/Dabji/Nexus-Battle-Tournament) | 3010 | Beta + Gama | `/api/docs` | PostgreSQL |
+| Chatbot | [Nexus-Battle-Chatbot](https://github.com/Dabji/Nexus-Battle-Chatbot) | 3011 | Alfa | `/api/docs` (FastAPI) | PostgreSQL |
 
 Combat, Missions, Auction y Wallet salen de [ADR-019](../adr/ADR-019-sprint-2-bounded-contexts.md) (`Accepted`). Missions ya expone en `develop` el tablón, la matrícula, la estrategia, el reporte, la dificultad, los logros y la administración del contenido (HU-70 a HU-76). **Combat ya expone rutas de salas y un canal WebSocket** (ver su sección). Caddy reserva `/api/v1/combat*`, `/api/v1/missions*`, `/api/v1/auctions*` y `/api/v1/wallet*`. Los contratos de los demás se añadirán aquí cuando cada Historia de Usuario los defina.
 
@@ -98,8 +98,8 @@ La ruta del perfil por `heroId` es la que necesita Missions para **validar las h
 producto (`{ productId, owners: [{ playerId }] }`, sin correo, nombre ni
 inventario completo): lo consume Notifications para dirigir notificaciones de
 suspensión/reactivación (HU-38) sin acceder directamente a esta base de datos.
-Especificación: [Nexus-Battle-VI/Nexus-Battle-Management#175](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/175).
-Implementación: [Nexus-Battle-VI/Nexus-Battle-Player-Inventory#23](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/23)
+Especificación: [Dabji/Nexus-Battle-Management#175](https://github.com/Dabji/Nexus-Battle-Management/issues/175).
+Implementación: [Dabji/Nexus-Battle-Player-Inventory#23](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/23)
 (mergeada a `develop`).
 
 ### Catalog — `/api/products`
@@ -148,7 +148,7 @@ heredada; son aditivas.
 
 El contrato objetivo reserva `imageUrl`, pero el almacenamiento y ownership de
 la imagen dependen de EN-027.3.
-[`PO-ATTR-01`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/286)
+[`PO-ATTR-01`](https://github.com/Dabji/Nexus-Battle-Management/issues/286)
 fue aprobada por el Product Owner el 30 de agosto de 2026: el OpenAPI define una
 unión cerrada y versionada para los seis tipos, rechaza propiedades desconocidas
 y exige que el discriminador de atributos coincida con `type`. ADR-013 está
@@ -178,10 +178,10 @@ por [Caddy](../../compose/Caddyfile) mediante la regla ya existente
 `handle /api/v1/admin*`, compartida con el resto de esta superficie
 administrativa; no fue necesaria una regla nueva.
 
-Especificación: [Nexus-Battle-VI/Nexus-Battle-Management#43](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/43).
-Implementación de Catalog: [Nexus-Battle-VI/Nexus-Battle-Catalog#49](https://github.com/Nexus-Battle-VI/Nexus-Battle-Catalog/pull/49)
+Especificación: [Dabji/Nexus-Battle-Management#43](https://github.com/Dabji/Nexus-Battle-Management/issues/43).
+Implementación de Catalog: [Dabji/Nexus-Battle-Catalog#49](https://github.com/Dabji/Nexus-Battle-Catalog/pull/49)
 (mergeada a `develop`). Interfaz de administración:
-[Nexus-Battle-VI/Nexus-Battle-Web#83](https://github.com/Nexus-Battle-VI/Nexus-Battle-Web/pull/83)
+[Dabji/Nexus-Battle-Web#83](https://github.com/Dabji/Nexus-Battle-Web/pull/83)
 (mergeada a `develop`). Ninguna de las tres referencias afirma despliegue: no
 hay evidencia de que este contrato corra en un entorno desplegado, solo de que
 está implementado e integrado en `develop`.
@@ -231,13 +231,13 @@ La lectura **omite los mensajes ocultos**. La persistencia los conserva.
 
 Las tres rutas marcadas **diseño** las define el [contrato de HU-17](hu-17-battle-turn-order-v1.md) (Task #405) y **solo son capacidad cuando Combat las integre** (Task #406); ese documento fija también los mensajes del WebSocket (`battleStarted`, `turnAdvanced`, `snapshot`, `resume`). Errores y esquemas: OpenAPI de Combat (`/api/docs`). Combat consume, con HMAC, rutas internas de Player/Inventory (`GET /api/internal/v1/players/:playerId/equipped-hero`) y de Account (`GET /api/internal/accounts/:subject/battle-profile`).
 
-**La aleatoriedad no tiene ruta pública ni interna**: el generador (HU-24) y la tabla de efectos (HU-25) los consume Combat internamente ([ADR-021](../adr/ADR-021-combat-randomness-and-effect-table.md)). No existen `/random`, `/rng` ni `/seed`. La simulación de misiones usa `POST /api/internal/v1/combat/simulations`, diseñada en [hu-72-mission-simulation-v1.md](hu-72-mission-simulation-v1.md) (Task #373). Missions ya la invoca desde `develop` (HU-72) y [Missions #15](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/15) le añade los perfiles de enemigos, la dificultad y `enemyStatMultiplier`. Está implementada en `develop` de Combat ([Combat #44](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/44), corregida en [Combat #50](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/50): prioridad de rotaciones de HU-71 y `combatantDefeated` por cada baja).
+**La aleatoriedad no tiene ruta pública ni interna**: el generador (HU-24) y la tabla de efectos (HU-25) los consume Combat internamente ([ADR-021](../adr/ADR-021-combat-randomness-and-effect-table.md)). No existen `/random`, `/rng` ni `/seed`. La simulación de misiones usa `POST /api/internal/v1/combat/simulations`, diseñada en [hu-72-mission-simulation-v1.md](hu-72-mission-simulation-v1.md) (Task #373). Missions ya la invoca desde `develop` (HU-72) y [Missions #15](https://github.com/Dabji/Nexus-Battle-Missions/pull/15) le añade los perfiles de enemigos, la dificultad y `enemyStatMultiplier`. Está implementada en `develop` de Combat ([Combat #44](https://github.com/Dabji/Nexus-Battle-Combat/pull/44), corregida en [Combat #50](https://github.com/Dabji/Nexus-Battle-Combat/pull/50): prioridad de rotaciones de HU-71 y `combatantDefeated` por cada baja).
 
-**HU-09 (Task #439):** `POST /api/internal/v1/combat/experience-rolls` (servicio permitido: `missions`) devuelve **una tirada `1d8` por cada NPC derrotado** de una misión, obtenidas del motor centralizado y **persistidas antes de responder**, con `operationId` de lote determinista y clave por instancia de derrota. **No es una ruta de azar**: no acepta rango, no devuelve el índice ni la semilla y es idempotente. Está implementada en `develop` de Combat ([Combat #43](https://github.com/Nexus-Battle-VI/Nexus-Battle-Combat/pull/43)) y **verificada de extremo a extremo** por la Task #444 ([Missions #19](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/19); la cadena vigente tiene 13 escenarios, `S-00` a `S-12`). Missions la consume desde `develop` con [Missions #18](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/18), que incluye #17. Contrato: [hu-09-experience-reward-v1](hu-09-experience-reward-v1.md) §5.
+**HU-09 (Task #439):** `POST /api/internal/v1/combat/experience-rolls` (servicio permitido: `missions`) devuelve **una tirada `1d8` por cada NPC derrotado** de una misión, obtenidas del motor centralizado y **persistidas antes de responder**, con `operationId` de lote determinista y clave por instancia de derrota. **No es una ruta de azar**: no acepta rango, no devuelve el índice ni la semilla y es idempotente. Está implementada en `develop` de Combat ([Combat #43](https://github.com/Dabji/Nexus-Battle-Combat/pull/43)) y **verificada de extremo a extremo** por la Task #444 ([Missions #19](https://github.com/Dabji/Nexus-Battle-Missions/pull/19); la cadena vigente tiene 13 escenarios, `S-00` a `S-12`). Missions la consume desde `develop` con [Missions #18](https://github.com/Dabji/Nexus-Battle-Missions/pull/18), que incluye #17. Contrato: [hu-09-experience-reward-v1](hu-09-experience-reward-v1.md) §5.
 
 ### Missions — `/api/v1/missions`
 
-Estado de cada ruta, contrastado con `develop` de Missions y su [PR #15](https://github.com/Nexus-Battle-VI/Nexus-Battle-Missions/pull/15):
+Estado de cada ruta, contrastado con `develop` de Missions y su [PR #15](https://github.com/Dabji/Nexus-Battle-Missions/pull/15):
 
 | Método | Ruta | Códigos de éxito |
 | --- | --- | --- |
@@ -254,7 +254,7 @@ Estado de cada ruta, contrastado con `develop` de Missions y su [PR #15](https:/
 | `GET` | `/api/v1/admin/missions` (contenido editable, solo `ADMINISTRATOR`; **en `develop`**) | `200` |
 | `PUT` | `/api/v1/admin/missions/:missionId` (ídem; **en `develop`**) | `200` |
 
-Todas las rutas de Missions están integradas en `develop` (Tasks #366, #370, #380, #384 y #388) y las definen el [contrato de HU-70](hu-70-mission-enrollment-v1.md) (Task #365), el [de HU-71](hu-71-mission-strategy-v1.md) (Task #369), el [de HU-74](hu-74-mission-report-v1.md) (Task #379), el [de HU-75](hu-75-mission-difficulty-v1.md) y el [de HU-76](hu-76-mission-achievements-v1.md) (Task #387). HU-75 añade `difficulty`, el `422 PROGRESSION_LOCKED` y el `400 UNKNOWN_DIFFICULTY` a la matrícula de HU-70, y el proxy envía las dos rutas de administración a Missions (#155). Las rutas internas de Player/Inventory de las que depende también están en su `develop`: la reserva y liberación del héroe ([Player-Inventory #50](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/50)), el perfil del héroe ([#48](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/48)) y la autorización de `grants` para `missions` ([#49](https://github.com/Nexus-Battle-VI/Nexus-Battle-Player-Inventory/pull/49)).
+Todas las rutas de Missions están integradas en `develop` (Tasks #366, #370, #380, #384 y #388) y las definen el [contrato de HU-70](hu-70-mission-enrollment-v1.md) (Task #365), el [de HU-71](hu-71-mission-strategy-v1.md) (Task #369), el [de HU-74](hu-74-mission-report-v1.md) (Task #379), el [de HU-75](hu-75-mission-difficulty-v1.md) y el [de HU-76](hu-76-mission-achievements-v1.md) (Task #387). HU-75 añade `difficulty`, el `422 PROGRESSION_LOCKED` y el `400 UNKNOWN_DIFFICULTY` a la matrícula de HU-70, y el proxy envía las dos rutas de administración a Missions (#155). Las rutas internas de Player/Inventory de las que depende también están en su `develop`: la reserva y liberación del héroe ([Player-Inventory #50](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/50)), el perfil del héroe ([#48](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/48)) y la autorización de `grants` para `missions` ([#49](https://github.com/Dabji/Nexus-Battle-Player-Inventory/pull/49)).
 
 En el despliegue (`compose/nodes/app.yml`), Missions usa los drivers `http`, el planificador de HU-72, el barrido de experiencia de HU-09 y el reconciliador de matrículas `PENDING`. **Esa configuración solo debe llegar a producción cuando las imágenes de Missions, Combat y Player/Inventory publicadas desde `main` ya incluyan estas rutas**: si no, cada matrícula queda en `PENDING` hasta que el reconciliador la expire.
 
@@ -264,7 +264,7 @@ En el despliegue (`compose/nodes/app.yml`), Missions usa los drivers `http`, el 
 
 ### Notifications
 
-Su entrada principal sigue siendo la cola de mensajes; el contrato de eventos está en [event-catalog.md](event-catalog.md). Desde HU-38 (Management #46) tiene además superficie HTTP propia, **implementada e integrada en `develop`**, detrás de `CATALOG_NOTIFICATIONS_HTTP_ENABLED` (opcional, `false` por defecto en el propio servicio -ver [Nexus-Battle-VI/Nexus-Battle-Notifications#20](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/20)-; la composición de referencia de este repositorio la habilita, ver `compose/compose.example.yml` y `compose/nodes/app.yml`).
+Su entrada principal sigue siendo la cola de mensajes; el contrato de eventos está en [event-catalog.md](event-catalog.md). Desde HU-38 (Management #46) tiene además superficie HTTP propia, **implementada e integrada en `develop`**, detrás de `CATALOG_NOTIFICATIONS_HTTP_ENABLED` (opcional, `false` por defecto en el propio servicio -ver [Dabji/Nexus-Battle-Notifications#20](https://github.com/Dabji/Nexus-Battle-Notifications/pull/20)-; la composición de referencia de este repositorio la habilita, ver `compose/compose.example.yml` y `compose/nodes/app.yml`).
 
 | Método | Ruta | Códigos | Quién |
 | --- | --- | --- | --- |
@@ -281,7 +281,7 @@ El `playerId` de `/me/*` se deriva siempre del testimonio JWT de Cognito (mismo 
 
 Depende internamente de Player-Inventory para resolver destinatarios de `catalog.product.suspended`/`reactivated` -ver `GET /api/internal/v1/inventory/products/:productId/owners` en la sección de Player/Inventory más abajo-; esa llamada es servicio-a-servicio, nunca alcanzable desde Web ni desde Internet.
 
-Especificación: [Nexus-Battle-VI/Nexus-Battle-Management#46](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/46). Implementación: [Nexus-Battle-VI/Nexus-Battle-Notifications#20](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/20), [#21](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/21), [#22](https://github.com/Nexus-Battle-VI/Nexus-Battle-Notifications/pull/22) (las tres mergeadas a `develop`). Ninguna afirma despliegue: solo que el contrato está implementado e integrado en `develop`, y que este repositorio ya lo enruta y configura en la composición de referencia.
+Especificación: [Dabji/Nexus-Battle-Management#46](https://github.com/Dabji/Nexus-Battle-Management/issues/46). Implementación: [Dabji/Nexus-Battle-Notifications#20](https://github.com/Dabji/Nexus-Battle-Notifications/pull/20), [#21](https://github.com/Dabji/Nexus-Battle-Notifications/pull/21), [#22](https://github.com/Dabji/Nexus-Battle-Notifications/pull/22) (las tres mergeadas a `develop`). Ninguna afirma despliegue: solo que el contrato está implementado e integrado en `develop`, y que este repositorio ya lo enruta y configura en la composición de referencia.
 
 **No implementa correo** (HU-38.6, ver Notifications#20): la notificación es exclusivamente in-app + banner.
 

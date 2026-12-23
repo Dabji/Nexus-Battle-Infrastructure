@@ -1,6 +1,6 @@
 # HU-68 — Contratos de lista de seguimiento de subastas
 
-Referencia: `Refs Nexus-Battle-VI/Nexus-Battle-Management#53`.
+Referencia: `Refs Dabji/Nexus-Battle-Management#53`.
 
 ## Alcance documentado
 
@@ -23,4 +23,4 @@ Infrastructure conserva los contratos que conectan las tareas de HU-68:
 - Añadido el contrato de eventos de cambios y cierre próximo.
 - Documentados autenticación, errores, destinatarios y semántica de replay.
 
-PR: https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/pull/130
+PR: https://github.com/Dabji/Nexus-Battle-Infrastructure/pull/130

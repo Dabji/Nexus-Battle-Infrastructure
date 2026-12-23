@@ -2,15 +2,15 @@
 
 ## Trazabilidad
 
-- **Historia:** [HU-04 — Recuperación de contraseña](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/13)
-- **Diseño:** [TASK HU-04.1](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/96)
-- **Persistencia:** [TASK HU-04.2](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/97)
-- **API y flujo:** [TASK HU-04.3](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/98)
-- **Interfaz:** [TASK HU-04.4](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/99)
-- **Pruebas:** [TASK HU-04.5](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/100)
+- **Historia:** [HU-04 — Recuperación de contraseña](https://github.com/Dabji/Nexus-Battle-Management/issues/13)
+- **Diseño:** [TASK HU-04.1](https://github.com/Dabji/Nexus-Battle-Management/issues/96)
+- **Persistencia:** [TASK HU-04.2](https://github.com/Dabji/Nexus-Battle-Management/issues/97)
+- **API y flujo:** [TASK HU-04.3](https://github.com/Dabji/Nexus-Battle-Management/issues/98)
+- **Interfaz:** [TASK HU-04.4](https://github.com/Dabji/Nexus-Battle-Management/issues/99)
+- **Pruebas:** [TASK HU-04.5](https://github.com/Dabji/Nexus-Battle-Management/issues/100)
 - **Requisito:** `RF-04`
-- **Bloqueada por:** [HU-01 — Registro de cuenta de jugador](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/10),
-  [HU-55 — Módulo de correo electrónico](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/85)
+- **Bloqueada por:** [HU-01 — Registro de cuenta de jugador](https://github.com/Dabji/Nexus-Battle-Management/issues/10),
+  [HU-55 — Módulo de correo electrónico](https://github.com/Dabji/Nexus-Battle-Management/issues/85)
 
 Fuentes UML editables:
 

@@ -1,10 +1,10 @@
 # ADR-015 — Atomicidad de Producto, auditoría y outbox en MongoDB
 
-- **Estado:** **Accepted** — aprobación del Tech Lead comunicada al equipo y registrada en [Management #282](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/282#issuecomment-5515270934)
+- **Estado:** **Accepted** — aprobación del Tech Lead comunicada al equipo y registrada en [Management #282](https://github.com/Dabji/Nexus-Battle-Management/issues/282#issuecomment-5515270934)
 - **Fecha:** 2026-09-02
 - **Fecha de aceptación:** 2026-09-02
 - **Decide:** Arquitectura
-- **Relacionado:** [HU-33](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/41), [EN-027](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/280), [EN-027.2](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/282), [ADR-005](ADR-005-data-strategy.md), [ADR-006](ADR-006-messaging.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-011](ADR-011-deployment-topology.md), [ADR-013](ADR-013-canonical-product-contract.md)
+- **Relacionado:** [HU-33](https://github.com/Dabji/Nexus-Battle-Management/issues/41), [EN-027](https://github.com/Dabji/Nexus-Battle-Management/issues/280), [EN-027.2](https://github.com/Dabji/Nexus-Battle-Management/issues/282), [ADR-005](ADR-005-data-strategy.md), [ADR-006](ADR-006-messaging.md), [ADR-007](ADR-007-aws-cost-optimized-platform.md), [ADR-011](ADR-011-deployment-topology.md), [ADR-013](ADR-013-canonical-product-contract.md)
 
 ## Contexto
 
@@ -229,12 +229,12 @@ El flujo propuesto y el estado actual están separados visualmente en
 
 ## Evidencia de aceptación y trabajo posterior
 
-- [x] Aprobación del Tech Lead registrada en [Management #282](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/282#issuecomment-5515270934).
+- [x] Aprobación del Tech Lead registrada en [Management #282](https://github.com/Dabji/Nexus-Battle-Management/issues/282#issuecomment-5515270934).
 - [x] PoC reproducida en CI #149 y en el motor local.
 - [x] Aceptada explícitamente la limitación de un solo miembro.
 - [x] Aprobados el oplog de 128 MiB, la estrategia de keyfile y los gates operativos.
 - [x] Aprobadas la auditoría sin TTL y la retención de 30 días para outbox entregado.
-- [x] Creadas las Tasks posteriores: [EN-027.5 #289](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/289), [EN-027.6 #290](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/290), [EN-027.7 #291](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/291) y [EN-027.8 #292](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/292).
+- [x] Creadas las Tasks posteriores: [EN-027.5 #289](https://github.com/Dabji/Nexus-Battle-Management/issues/289), [EN-027.6 #290](https://github.com/Dabji/Nexus-Battle-Management/issues/290), [EN-027.7 #291](https://github.com/Dabji/Nexus-Battle-Management/issues/291) y [EN-027.8 #292](https://github.com/Dabji/Nexus-Battle-Management/issues/292).
 - [x] EN-027.2 no ejecutó `terraform apply` ni modificó infraestructura productiva.
 - [x] Se aclaró que la imagen queda fuera de la transacción MongoDB y que su coordinación o compensación pertenece a EN-027.3 #283.
 

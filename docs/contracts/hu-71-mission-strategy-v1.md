@@ -2,7 +2,7 @@
 
 **Estado:** conceptual. **No implementado.** Este archivo no autoriza a marcar [service-catalog.md](service-catalog.md) como si las operaciones existieran.
 
-Trazabilidad: [HU-71 #56](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/56) y [TASK HU-71.1 #369](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/369). Diseño: [hu-71-rotaciones-habilidades.md](../architecture/hu-71-rotaciones-habilidades.md). Escenarios: [hu-71-mission-strategy-fixtures-v1.json](hu-71-mission-strategy-fixtures-v1.json).
+Trazabilidad: [HU-71 #56](https://github.com/Dabji/Nexus-Battle-Management/issues/56) y [TASK HU-71.1 #369](https://github.com/Dabji/Nexus-Battle-Management/issues/369). Diseño: [hu-71-rotaciones-habilidades.md](../architecture/hu-71-rotaciones-habilidades.md). Escenarios: [hu-71-mission-strategy-fixtures-v1.json](hu-71-mission-strategy-fixtures-v1.json).
 
 Los ejemplos usan la configuración del curso para un Guerrero Armas (§7.8.5). Los `abilityId` son legibles para el ejemplo; los reales los publica Player/Inventory.
 

@@ -2,7 +2,7 @@
 
 Estado: **implementado en Auction** (TASK EN-034.2, Management #584, Nexus-Battle-Auction#99), apagado por defecto tras `AUCTION_REALTIME_ENABLED`. La Web todavía no lo consume (TASK EN-034.4, #586). Verificado con pruebas de extremo a extremo contra PostgreSQL real; la verificación de una conexión larga a través de Caddy sigue pendiente (TASK EN-034.5, #587).
 
-Decisión de arquitectura: [ADR-024](../adr/ADR-024-realtime-auction.md), que extiende [ADR-020](../adr/ADR-020-realtime-combat.md). Diseño detallado y diagrama de secuencia: `docs/tasks/TASK-34.1-contrato-realtime.md` en `Nexus-Battle-Auction`. Enabler: [EN-034 #523](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/523).
+Decisión de arquitectura: [ADR-024](../adr/ADR-024-realtime-auction.md), que extiende [ADR-020](../adr/ADR-020-realtime-combat.md). Diseño detallado y diagrama de secuencia: `docs/tasks/TASK-34.1-contrato-realtime.md` en `Nexus-Battle-Auction`. Enabler: [EN-034 #523](https://github.com/Dabji/Nexus-Battle-Management/issues/523).
 
 ## 1. Principio
 

@@ -1,10 +1,10 @@
 # ADR-013 — Contrato canónico de Producto y compatibilidad de API
 
-- **Estado:** **Accepted** — aceptación final comunicada y registrada en [EN-027.1](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/281#issuecomment-5481069173)
+- **Estado:** **Accepted** — aceptación final comunicada y registrada en [EN-027.1](https://github.com/Dabji/Nexus-Battle-Management/issues/281#issuecomment-5481069173)
 - **Fecha:** 2026-08-30
 - **Fecha de aceptación:** 2026-08-31
 - **Decide:** Arquitectura, con validación funcional del Product Owner donde se indica
-- **Relacionado:** [HU-33](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/41), [EN-027](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/280), [ADR-005](ADR-005-data-strategy.md), [ADR-012](ADR-012-orm-odm.md)
+- **Relacionado:** [HU-33](https://github.com/Dabji/Nexus-Battle-Management/issues/41), [EN-027](https://github.com/Dabji/Nexus-Battle-Management/issues/280), [ADR-005](ADR-005-data-strategy.md), [ADR-012](ADR-012-orm-odm.md)
 
 ## Contexto
 
@@ -30,7 +30,7 @@ La revisión técnica de EN-027 aprobó estas decisiones antes de este ADR:
 8. omitir backfill: la colección desplegada `catalog.products` está vacía.
 
 El Product Owner aprobó las matrices y completó la decisión funcional
-[`PO-ATTR-01`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/286)
+[`PO-ATTR-01`](https://github.com/Dabji/Nexus-Battle-Management/issues/286)
 el 30 de agosto de 2026. La decisión corrigió la referencia equivocada de
 HU-33 a HU-12 #21, definió semántica y ownership para los seis tipos, aprobó
 ocho códigos iniciales de `heroSubtype` y cerró el catálogo mínimo de
@@ -160,7 +160,7 @@ presencia accidental de campos. Catalog rechaza la solicitud si
 ausentes y los objetos vacíos se rechazan. Una nueva propiedad o variante exige
 una nueva versión de esquema o un cambio compatible explícitamente revisado.
 
-#### Decisión funcional aprobada: [PO-ATTR-01](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/286)
+#### Decisión funcional aprobada: [PO-ATTR-01](https://github.com/Dabji/Nexus-Battle-Management/issues/286)
 
 La versión `1` materializa la matriz aprobada así:
 
@@ -243,7 +243,7 @@ creación. Catalog guarda una referencia, no el binario.
 
 Este ADR no elige proveedor, bucket, ciclo de vida ni propietario del archivo.
 Esa decisión pertenece a
-[EN-027.3](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/283).
+[EN-027.3](https://github.com/Dabji/Nexus-Battle-Management/issues/283).
 Modelar `imageUrl` puede avanzar en el Carril A; habilitar el alta completa en
 un entorno compartido requiere una referencia producida por el mecanismo que
 apruebe EN-027.3.
@@ -390,7 +390,7 @@ No hay fase de backfill: la colección de productos desplegada está vacía.
 
 - [x] PO-ATTR-01 completada y #286 cerrada con subtipos, condiciones y operador V1.
 - [x] Aprobación del Product Owner registrada en #280 y #286.
-- [x] Aceptación final del Tech Lead registrada en [#281](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/281#issuecomment-5481069173).
+- [x] Aceptación final del Tech Lead registrada en [#281](https://github.com/Dabji/Nexus-Battle-Management/issues/281#issuecomment-5481069173).
 - [x] OpenAPI `1.0.0` válido con ejemplos de `201`, `403`, `409`, `422` y `503`.
 - [x] Revisión técnica de Catalog y Commerce registrada en Infrastructure PR #48.
 - [x] Diagrama de compatibilidad validado por CI.

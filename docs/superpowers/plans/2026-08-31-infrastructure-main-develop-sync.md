@@ -35,7 +35,7 @@ Expected: exit 0. The current `main` SHA may advance only through the documentat
 
 ```powershell
 $mainSha = git rev-parse origin/main
-$run = gh run list -R Nexus-Battle-VI/Nexus-Battle-Infrastructure --commit $mainSha --workflow CI --limit 1 --json databaseId,status,conclusion | ConvertFrom-Json
+$run = gh run list -R Dabji/Nexus-Battle-Infrastructure --commit $mainSha --workflow CI --limit 1 --json databaseId,status,conclusion | ConvertFrom-Json
 if ($run.Count -ne 1 -or $run[0].status -ne 'completed' -or $run[0].conclusion -ne 'success') { throw 'main CI is not successful' }
 ```
 
@@ -49,7 +49,7 @@ Expected: exit 0 with one completed successful CI run.
 - [ ] **Step 1: Execute the guarded reference update**
 
 ```powershell
-$repo = 'Nexus-Battle-VI/Nexus-Battle-Infrastructure'
+$repo = 'Dabji/Nexus-Battle-Infrastructure'
 $rulesetId = 21879173
 $archive = 'archive/develop-before-sync-2026-08-31'
 $mainSha = git rev-parse origin/main
@@ -80,7 +80,7 @@ $mainSha = git rev-parse origin/main
 $developSha = git rev-parse origin/develop
 $mainTree = git rev-parse 'origin/main^{tree}'
 $developTree = git rev-parse 'origin/develop^{tree}'
-$enforcement = gh api "repos/Nexus-Battle-VI/Nexus-Battle-Infrastructure/rulesets/21879173" --jq '.enforcement'
+$enforcement = gh api "repos/Dabji/Nexus-Battle-Infrastructure/rulesets/21879173" --jq '.enforcement'
 if ($mainSha -ne $developSha -or $mainTree -ne $developTree -or $enforcement -ne 'active') { throw 'final verification failed' }
 ```
 

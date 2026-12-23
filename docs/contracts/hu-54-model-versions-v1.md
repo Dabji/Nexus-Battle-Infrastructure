@@ -1,12 +1,12 @@
 # Contrato HU-54 — Versiones, validación y prueba A/B del modelo (v1)
 
 - **Estado:** contrato de TASK HU-54.1. Lo implementan TASK HU-54.2 (entrenar y promover) y TASK HU-54.3 (reparto y precisión). El panel es TASK HU-54.4.
-- **Historia:** [HU-54 #84](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/84) · **Tasks:** [#525](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/525), [#526](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/526), [#527](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/527) · Team Alfa.
-- **Consulta que anota:** [hu-47-conversation-v1](hu-47-conversation-v1.md). **Diccionario:** [hu-53-knowledge-base-v1](hu-53-knowledge-base-v1.md). **Historial y valoración:** [HU-51 #81](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/81).
+- **Historia:** [HU-54 #84](https://github.com/Dabji/Nexus-Battle-Management/issues/84) · **Tasks:** [#525](https://github.com/Dabji/Nexus-Battle-Management/issues/525), [#526](https://github.com/Dabji/Nexus-Battle-Management/issues/526), [#527](https://github.com/Dabji/Nexus-Battle-Management/issues/527) · Team Alfa.
+- **Consulta que anota:** [hu-47-conversation-v1](hu-47-conversation-v1.md). **Diccionario:** [hu-53-knowledge-base-v1](hu-53-knowledge-base-v1.md). **Historial y valoración:** [HU-51 #81](https://github.com/Dabji/Nexus-Battle-Management/issues/81).
 
 ## 1. Motor, ya aprobado
 
-La HU-54 no exige un algoritmo. El motor del Sprint 3 ya está cerrado en [ADR-022](../adr/ADR-022-sprint-3-bounded-contexts.md) (`Accepted`, 2026-09-30), que es la decisión que pide [EN-025 #204](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/204): necesidad, alternativas y justificación antes de adoptarlo.
+La HU-54 no exige un algoritmo. El motor del Sprint 3 ya está cerrado en [ADR-022](../adr/ADR-022-sprint-3-bounded-contexts.md) (`Accepted`, 2026-09-30), que es la decisión que pide [EN-025 #204](https://github.com/Dabji/Nexus-Battle-Management/issues/204): necesidad, alternativas y justificación antes de adoptarlo.
 
 El documento del curso recomienda un motor de lenguaje natural y un marco de entrenamiento, y no nombra biblioteca. ADR-022 compara un modelo gestionado, una base vectorial, un clasificador escrito a mano y un bot de palabras clave, y se queda con el clasificador propio: n-gramas de caracteres y regresión logística, en Python con scikit-learn. Cambiar ese motor es otro ADR. No es un criterio de aceptación de esta historia.
 

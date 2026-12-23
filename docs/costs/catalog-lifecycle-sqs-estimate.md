@@ -1,6 +1,6 @@
 # Estimación de coste — Eventos de ciclo de vida de Producto en SQS
 
-> Estimación para [ADR-018](../adr/ADR-018-catalog-lifecycle-events-transport.md) / [Management #314](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/314). No autoriza provisionar recursos: la estimación acompaña la aprobación de la decisión, no un `terraform apply`.
+> Estimación para [ADR-018](../adr/ADR-018-catalog-lifecycle-events-transport.md) / [Management #314](https://github.com/Dabji/Nexus-Battle-Management/issues/314). No autoriza provisionar recursos: la estimación acompaña la aprobación de la decisión, no un `terraform apply`.
 
 Misma metodología que
 [catalog-events-sqs-estimate.md](catalog-events-sqs-estimate.md) (ADR-017);

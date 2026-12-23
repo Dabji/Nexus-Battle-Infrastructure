@@ -1,6 +1,6 @@
 # EN-011 — Estado de cierre
 
-Analiza qué parte de [EN-011](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/197)
+Analiza qué parte de [EN-011](https://github.com/Dabji/Nexus-Battle-Management/issues/197)
 queda satisfecha por este PR (puramente documental) y qué queda delegado a
 HU-43/HU-45 o a una Task futura de Account, a partir de los criterios de
 aceptación reales de EN-011. Corrige una imprecisión de la primera versión de

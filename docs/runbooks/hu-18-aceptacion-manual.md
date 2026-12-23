@@ -10,7 +10,7 @@ Complementa la validación automatizada de **protocolo** y **contrato**:
 
 Esas pruebas **no** demuestran lo que ven **dos navegadores reales**; este procedimiento sí, y es lo
 que falta para cerrar la Task #412 (Management #412) y la HU-18 (#62). Contrato:
-[`hu-18-basic-attack-v1.md`](https://github.com/Nexus-Battle-VI/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-18-basic-attack-v1.md).
+[`hu-18-basic-attack-v1.md`](https://github.com/Dabji/Nexus-Battle-Infrastructure/blob/develop/docs/contracts/hu-18-basic-attack-v1.md).
 
 **No es una automatización de navegador** (el proyecto no incluye Playwright ni Cypress y esta Task
 no lo instala). Es un procedimiento reproducible con evidencia documentada. Si el proyecto decide

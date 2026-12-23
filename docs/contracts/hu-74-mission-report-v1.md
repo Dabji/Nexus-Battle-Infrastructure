@@ -2,7 +2,7 @@
 
 **Estado:** conceptual. **No implementado.** Este archivo no autoriza a marcar [service-catalog.md](service-catalog.md) como si las operaciones existieran. Los bloques que dependen de las propuestas de HU-72 y HU-73 son **provisionales** (ver el [diseño](../architecture/hu-74-reporte-mision.md#campos-y-quién-los-produce)).
 
-Trazabilidad: [HU-74 #59](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/59) y [TASK HU-74.1 #379](https://github.com/Nexus-Battle-VI/Nexus-Battle-Management/issues/379). Escenarios: [hu-74-mission-report-fixtures-v1.json](hu-74-mission-report-fixtures-v1.json).
+Trazabilidad: [HU-74 #59](https://github.com/Dabji/Nexus-Battle-Management/issues/59) y [TASK HU-74.1 #379](https://github.com/Dabji/Nexus-Battle-Management/issues/379). Escenarios: [hu-74-mission-report-fixtures-v1.json](hu-74-mission-report-fixtures-v1.json).
 
 ## Vocabulario
 
